@@ -12,3 +12,9 @@
 All 29 Node checks, four distribution checks and 16 Chromium tests passed. The browser suite includes opening a pair from a profile, retaining three choices on reload, switching modes, comparing totals, navigating suggestions, reverse containment, inaccessible pair recovery, duplicate selections, mobile layouts and an automated accessibility scan of the new comparison view.
 
 Across 135 targets, 97 have a complementary pair covering all selected topics, 32 have partial suggestions and six have no qualifying pair. These counts describe the selected tags only. All 24 CyberLAB entries retain 899 PLN and display approximately 217 USD. This update changes the Atlas only.
+
+## Four syllabus comparisons · 22 December 2026
+
+The revised snapshot supersedes the earlier suggestion counts above. Across 135 targets, 122 have a qualifying complementary pair covering all mapped topics, 10 have partial suggestions and three have no qualifying pair. The [coverage report](../syllabus-coverage.md) also considers pairs where one member contributes no unique target topic.
+
+Local checks passed for 41 Node tests, four distribution tests and 19 Chromium tests. The new tests check source editions, section order, evidence, objective identifiers, topic sets and reverse comparisons. Browser checks cover the four direct links in both directions, including at a width of 320 pixels. Link assertions check the generated destinations. They do not verify deployment of the corresponding syllabus revisions.

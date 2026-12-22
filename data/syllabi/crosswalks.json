@@ -1,0 +1,358 @@
+[
+  {
+    "target": "comptia-security-plus",
+    "candidate": "fundamentals",
+    "edition": "SY0-801 • objectives v2.0",
+    "sections": [
+      {
+        "title": "1.1–1.3 · Security principles, controls, change and encryption",
+        "ids": [
+          "1.1",
+          "1.2",
+          "1.3"
+        ],
+        "evidence": "Choose controls for an electronic transaction, assess a change and distinguish encryption, hashing, digital signatures and certificate trust."
+      },
+      {
+        "title": "2.1–2.6 · Threat indicators, weaknesses and AI exposure",
+        "ids": [
+          "2.1",
+          "2.2",
+          "2.3",
+          "2.4",
+          "2.5",
+          "2.6"
+        ],
+        "evidence": "Assess exposure, distinguish likely threat sources and recognize suspicious activity. Decide how to handle sensitive material and unreliable output in an AI service."
+      },
+      {
+        "title": "3.1–3.2 · Infrastructure choices and protection of access paths",
+        "ids": [
+          "3.1",
+          "3.2"
+        ],
+        "evidence": "Identify who protects a workload, place trust boundaries and justify access decisions using segmentation, identity and device state."
+      },
+      {
+        "title": "3.3–3.4 · Protecting information and planning for disruption",
+        "ids": [
+          "3.3",
+          "3.4"
+        ],
+        "evidence": "Classify information, select safeguards for its lifecycle and evaluate recovery tests against business tolerances."
+      },
+      {
+        "title": "4.1–4.2 · Hardening, filtering and application safeguards",
+        "ids": [
+          "4.1",
+          "4.2"
+        ],
+        "evidence": "Check workstation settings, firewall rules, wireless security and application safeguards. Track ownership, support periods and disposal."
+      },
+      {
+        "title": "4.3–4.4 · Vulnerability management, reporting and monitoring",
+        "ids": [
+          "4.3",
+          "4.4"
+        ],
+        "evidence": "Reconcile code review findings and vulnerability reports with affected assets. Prioritize fixes, verify remediation and interpret monitoring evidence."
+      },
+      {
+        "title": "4.5–4.6 · Identity, authentication and automated operations",
+        "ids": [
+          "4.5",
+          "4.6"
+        ],
+        "evidence": "Select authentication methods and privileges, then set approval and rollback conditions for automated actions."
+      },
+      {
+        "title": "4.7–4.8 · Response, evidence preservation and investigation",
+        "ids": [
+          "4.7",
+          "4.8"
+        ],
+        "evidence": "Select containment and restoration steps. Reconstruct the timeline from logs and network observations while preserving evidence integrity and custody."
+      },
+      {
+        "title": "5.1–5.6 · Policy, organizational and supplier risk, compliance and assurance",
+        "ids": [
+          "5.1",
+          "5.2",
+          "5.3",
+          "5.4",
+          "5.5",
+          "5.6"
+        ],
+        "evidence": "Assign policy ownership, review supplier and organizational risks, document privacy and compliance controls and measure whether staff training works."
+      }
+    ]
+  },
+  {
+    "target": "cisco-ccst-cybersecurity",
+    "candidate": "network",
+    "edition": "CCST Cybersecurity · 100-160 · Certiport objective domains (2025)",
+    "sections": [
+      {
+        "title": "1.1–1.2 · Security concepts and common threats",
+        "ids": [
+          "1.3",
+          "6.3",
+          "8.1"
+        ],
+        "evidence": "A trust-boundary diagram connects confidentiality, integrity and availability to layered safeguards. Candidates distinguish common threats from service faults and correct an endpoint baseline."
+      },
+      {
+        "title": "1.3–1.4 · Access, credentials and data protection",
+        "ids": [
+          "4.1",
+          "4.2",
+          "4.3"
+        ],
+        "evidence": "An access decision connects RADIUS, MFA, permission scope and accounting to a session. Candidates assess gateway identity and select protections for data in transit, at rest and in use."
+      },
+      {
+        "title": "2.1–2.3 · Protocols, addressing and infrastructure",
+        "ids": [
+          "1.2",
+          "2.1",
+          "2.3",
+          "3.1"
+        ],
+        "evidence": "Candidates diagnose service dependencies and protocol limitations, interpret IPv4, IPv6 and NAT, and locate boundary controls across physical, virtual and cloud segments."
+      },
+      {
+        "title": "2.4–2.5 · Wireless and remote access safeguards",
+        "ids": [
+          "3.2",
+          "4.4",
+          "5.1",
+          "5.2"
+        ],
+        "evidence": "A small-office exercise combines Wi-Fi configuration and guest isolation with ACLs, firewall policies, NAC and VPN access checks."
+      },
+      {
+        "title": "3.1–3.3 · Operating system safeguards and endpoint compliance",
+        "ids": [
+          "4.1",
+          "6.1",
+          "8.1",
+          "9.2"
+        ],
+        "evidence": "Workstation reviews compare operating-system controls, network diagnostic output and device inventories against access policies, BYOD safeguards and applicable requirements."
+      },
+      {
+        "title": "3.4–3.6 · Updates, system event analysis and remediation",
+        "ids": [
+          "6.2",
+          "7.2",
+          "8.2"
+        ],
+        "evidence": "Candidates correlate operating-system and application events, plan staged updates and use scan and quarantine reports to decide when an endpoint may reconnect."
+      },
+      {
+        "title": "4.1–4.2 · Weakness identification, intelligence and communication",
+        "ids": [
+          "8.2",
+          "10.3",
+          "10.4"
+        ],
+        "evidence": "Candidates validate supplied exposure findings against asset versions and threat advisories, prioritize fixes and communicate revised recommendations through controlled reports."
+      },
+      {
+        "title": "4.3–4.4 · Risk decisions and continuity planning",
+        "ids": [
+          "7.1",
+          "7.3",
+          "8.4"
+        ],
+        "evidence": "A risk register connects data sensitivity and residual risk with continuity arrangements, recovery priorities and measured restoration times."
+      },
+      {
+        "title": "5.1 · Event monitoring and escalation",
+        "ids": [
+          "6.1",
+          "6.2",
+          "6.3",
+          "6.4"
+        ],
+        "evidence": "Packet and log observations inform SIEM triage, thresholds for escalation and the boundary between automated and human response decisions."
+      },
+      {
+        "title": "5.2 · Forensic reasoning and evidence handling",
+        "ids": [
+          "9.1",
+          "9.3",
+          "9.4"
+        ],
+        "evidence": "Candidates preserve a traffic capture, reconcile host and network artifacts, document custody and use multiple analytical models to qualify attribution."
+      },
+      {
+        "title": "5.3–5.4 · Notification duties and response processes",
+        "ids": [
+          "7.2",
+          "7.4",
+          "9.2",
+          "10.4"
+        ],
+        "evidence": "Incident exercises cover containment, recovery and follow-up. Candidates identify applicable reporting rules, recipients and deadlines from an organizational case file."
+      }
+    ]
+  },
+  {
+    "target": "giac-gicsp",
+    "candidate": "ot",
+    "edition": "GICSP · 10 outcomes",
+    "sections": [
+      {
+        "title": "1. Industrial endpoint protection",
+        "ids": [
+          "3.3",
+          "3.4",
+          "3.5"
+        ],
+        "evidence": "Review Windows and Unix baselines, accounts, services and application controls. Evaluate update tests, vendor constraints, timing and rollback."
+      },
+      {
+        "title": "2. Control system architecture",
+        "ids": [
+          "2.1",
+          "2.3"
+        ],
+        "evidence": "Locate field, control, supervisory and operational services on Purdue levels 0–3. Justify separate protection zones by function and impact."
+      },
+      {
+        "title": "3. Industrial security concepts",
+        "ids": [
+          "1.3",
+          "1.5"
+        ],
+        "evidence": "Distinguish control and safety functions, and weigh IT maintenance deadlines against plant safety and the authority of the operator."
+      },
+      {
+        "title": "4. Policies for industrial environments",
+        "ids": [
+          "1.5"
+        ],
+        "evidence": "Translate an organization-wide policy into an auditable ICS rule with an owner, a risk decision and a time-limited exception."
+      },
+      {
+        "title": "5. Intelligence and threat models",
+        "ids": [
+          "1.4"
+        ],
+        "evidence": "Check a vendor advisory against the installed version, model a threat across trust boundaries and assess consequences and barriers in a process hazard analysis."
+      },
+      {
+        "title": "6. Lower control layers",
+        "ids": [
+          "1.3"
+        ],
+        "evidence": "Trace a sensor, PLC and actuator on a control diagram. Identify the effect of signal loss, a shared dependency and the conditions for independent protection."
+      },
+      {
+        "title": "7. Supervisory control layers",
+        "ids": [
+          "2.3"
+        ],
+        "evidence": "Evaluate the effect of stale data and excessive access on HMI, SCADA, historians and production services. Define acceptance criteria for a corrected boundary."
+      },
+      {
+        "title": "8. Industrial communication risks",
+        "ids": [
+          "2.2",
+          "4.1"
+        ],
+        "evidence": "Interpret passive TCP/IP observations, compare Modbus/TCP and OPC UA protections and distinguish application identity, message integrity and confidentiality."
+      },
+      {
+        "title": "9. Risk-driven restoration and response",
+        "ids": [
+          "1.5",
+          "4.4",
+          "5.2",
+          "5.3"
+        ],
+        "evidence": "Weigh containment against human safety and production risk. Document operator approval, stop conditions, restoration order and evidence of readiness."
+      },
+      {
+        "title": "10. Wireless industrial risks",
+        "ids": [
+          "2.6"
+        ],
+        "evidence": "Assess Wi-Fi and industrial sensor networks for interference, authentication, key protection, gateway failure and loss of redundant paths."
+      }
+    ]
+  },
+  {
+    "target": "comptia-cysa-plus",
+    "candidate": "soc-noc",
+    "edition": "CS0-004 • objectives v2.0",
+    "sections": [
+      {
+        "title": "1.1–1.3 · Indicators across systems, logs, network traffic and suspicious files",
+        "ids": [
+          "1.1",
+          "1.3",
+          "1.4",
+          "2.1",
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.5"
+        ],
+        "evidence": "Correlate identity and system records, network flows and email traces. Compare a file report with endpoint process evidence before judging harmful activity."
+      },
+      {
+        "title": "1.4–1.6 · Intelligence, hunting and oversight of AI in operations",
+        "ids": [
+          "1.6",
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.4",
+          "5.3"
+        ],
+        "evidence": "Model threats at trust boundaries, test a hunting hypothesis and validate automation. Check AI output against source data and apply sharing restrictions and human approval rules."
+      },
+      {
+        "title": "2.1–2.2 · Planning scans and interpreting web and infrastructure findings",
+        "ids": [
+          "2.3",
+          "2.5"
+        ],
+        "evidence": "Choose an authorized review method, scope and stop conditions. Reconcile supplied web application, server, cloud and dependency reports with deployed versions."
+      },
+      {
+        "title": "2.3–2.4 · Risk prioritization, safeguards and remediation",
+        "ids": [
+          "2.4",
+          "4.5"
+        ],
+        "evidence": "Prioritize exposure by service impact and exploitation likelihood, select compensating controls and require a time-bound fix with verification."
+      },
+      {
+        "title": "3.1–3.3 · Incident analysis, evidence handling and restoration",
+        "ids": [
+          "2.2",
+          "2.6",
+          "3.6",
+          "4.4",
+          "5.1",
+          "5.2",
+          "5.5"
+        ],
+        "evidence": "Triage and escalate an incident, preserve evidence and reconstruct the timeline. Weigh isolation, document the handoff and validate service recovery."
+      },
+      {
+        "title": "4.1–4.2 · Communicating assessment and incident findings",
+        "ids": [
+          "4.5",
+          "5.2",
+          "5.4",
+          "5.6"
+        ],
+        "evidence": "Brief decision makers on service impact, overdue fixes, risk and operational metrics. Tailor communication to each recipient and record the next shift’s actions."
+      }
+    ]
+  }
+]

@@ -4,6 +4,8 @@ import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import { preview } from 'vite'
 import { records, priceText, find } from '../../src/catalog.ts'
+import crosswalks from '../../data/syllabi/crosswalks.json' with { type: 'json' }
+import rankings from '../../data/syllabi/results.json' with { type: 'json' }
 
 let server, browser, base
 before(async () => {
@@ -114,6 +116,63 @@ test('compare, prevent self-comparison and recalculate directional coverage afte
   await page.locator('.info-box').waitFor()
   assert.equal(await page.getByLabel('Target certification').inputValue(), 'fundamentals')
   await assertSingleCoverage(page, 'fundamentals', 'network')
+})
+
+test('all four syllabus crosswalks link to the cited objectives in both directions on mobile', async (t) => {
+  const page = await visit(t, '', 320)
+  assert.equal(crosswalks.length, 4)
+  assert.equal(new Set(crosswalks.flatMap((p) => [p.target, p.candidate])).size, 8)
+  for (const pair of crosswalks) {
+    const vendor = find(pair.target)
+    const academy = find(pair.candidate)
+    const destination = '#/compare?target=' + vendor.slug + '&candidate=' + academy.slug
+    for (const item of [vendor, academy]) {
+      await page.goto(base + '#/certification/' + item.slug)
+      await page.getByRole('heading', { name: item.name, exact: true }).waitFor()
+      const link = page.locator('.source-proof a').filter({ hasText: 'Compare sections with' })
+      assert.equal(await link.getAttribute('href'), destination)
+      if (item === academy) await link.click()
+    }
+    for (const [target, alternative] of [[vendor, academy], [academy, vendor]]) {
+      await page.waitForURL(base + '#/compare?target=' + target.slug + '&candidate=' + alternative.slug)
+      await page.waitForFunction(
+        (slug) => document.querySelector('select[aria-label="Target certification"]')?.value === slug,
+        target.slug,
+      )
+      await assertSingleCoverage(page, target.slug, alternative.slug)
+      const details = page.locator('.trace details').filter({ hasText: 'sections with CyberLAB objectives' })
+      await details.locator('summary').press('Enter')
+      await details.locator('.trace-item').first().waitFor()
+      assert.equal(await details.locator('a.external').first().getAttribute('href'), vendor.evidence.url)
+      assert.equal(pair.sections.length, vendor.evidence.sections.length)
+      const rows = await details.locator('.trace-item').evaluateAll((nodes) =>
+        nodes.map((node) => ({
+          title: node.querySelector('strong').textContent,
+          evidence: node.querySelector('p').textContent,
+          links: [...node.querySelectorAll('a')].map((a) => a.href),
+        })),
+      )
+      assert.deepEqual(
+        rows,
+        pair.sections.map(({ ids, evidence }, i) => ({
+          title: vendor.evidence.sections[i].title,
+          evidence,
+          links: ids.map((id) => academy.syllabus.split('#')[0] + '#cel-' + id.replace('.', '-')),
+        })),
+      )
+      assert.ok(rows.every((row) => row.links.length > 0 && row.evidence.trim().length > 0))
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), target.slug)
+      if (target === vendor) await page.getByRole('button', { name: 'Swap certifications' }).click()
+    }
+  }
+  await page.goto(base + '#/compare?target=network&candidate=cloud')
+  await page.waitForFunction(
+    () => document.querySelector('select[aria-label="Target certification"]')?.value === 'network',
+  )
+  assert.equal(
+    await page.locator('.trace summary').filter({ hasText: 'sections with CyberLAB objectives' }).count(),
+    0,
+  )
 })
 
 test('saved credentials persist locally, can be removed and navigation works on a phone', async (t) => {
@@ -334,7 +393,8 @@ test('partial pairs explain gaps, support navigation and find the cheapest equal
   await card.getByLabel('Previous pair').click()
   assert.equal(await card.locator('.pair-open').getAttribute('href'), original)
   await card.getByLabel('Order top pairs').selectOption('cost')
-  assert.match(await card.innerText(), /≈\$466 USD/)
+  assert.match(await card.innerText(), /≈\$434 USD/)
+  assert.match(await card.locator('.pair-open').getAttribute('href'), /candidate=soc-noc&second=analiza-zagrozen/)
   assert.match(await card.innerText(), /≈\$217/)
   assert.match(await card.innerText(), /90\.9%/)
   await card.locator('.pair-open').click()
@@ -392,7 +452,11 @@ test('coverage report filters 135 targets, ranks all pairs and shows sources for
   await filters.locator('select').first().selectOption('CyberLAB Academy')
   assert.equal(await rows.count(), 24)
   await filters.locator('select').last().selectOption('improved')
-  assert.equal(await rows.count(), 17)
+  const gains = rankings.filter((r) => find(r.slug).provider === 'CyberLAB Academy' && r.combined > r.hits)
+  assert.deepEqual(
+    await rows.evaluateAll((items) => items.map((li) => li.dataset.target).sort()),
+    gains.map((r) => r.slug).sort(),
+  )
   await filters.getByRole('button', { name: 'Reset' }).click()
   await filters.locator('input').fill('PNPT')
   assert.equal(await rows.count(), 1)
@@ -420,7 +484,12 @@ test('coverage report filters 135 targets, ranks all pairs and shows sources for
 
 test('declared NICE breakdown remains separate from the topic percentage and ECSF context', async (t) => {
   const page = await visit(t, '#/compare?target=fundamentals&candidate=cloud&second=iam', 320)
-  assert.match(await page.locator('.pair-summary').innerText(), /61\.5%/)
+  const topics = find('fundamentals').topics
+  const union = new Set([...find('cloud').topics, ...find('iam').topics])
+  const shared = topics.filter((id) => union.has(id)).length
+  const summary = await page.locator('.pair-summary').innerText()
+  assert.ok(summary.includes(shared + ' of ' + topics.length))
+  assert.ok(summary.includes(Math.round((1000 * shared) / topics.length) / 10 + '%'))
   const panel = page.locator('.code-matches')
   assert.match(await panel.innerText(), /25\.6%.*20%.*26\.1%/s)
   await panel.locator('summary').click()
