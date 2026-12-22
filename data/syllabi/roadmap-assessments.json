@@ -53,5 +53,34 @@
   ],
   "iam": [
     ["S0485", ["2.1", "2.2", "2.3"], "Plan registration, replacement and recovery of authenticators in a case exercise. This is not a verified production deployment."]
+  ],
+  "security-operations-foundations": [
+    ["S0607", ["4.1"], "Collect a scoped subset of simulated Windows events, retain the original and document the source, collection time and chain of custody. This exercise uses a CSV file and excludes live disk or memory capture."],
+    ["K0744", ["4.1", "4.3"], "Distinguish Windows memory and disk records from evidence of execution."],
+    ["K1087", ["3.3"], "Identify pressure and impersonation in a payment request and separate the observed facts from a suspicion."]
+  ],
+  "ai-security-foundations": [
+    ["K0898", ["1.2", "1.5"], "Compare local and hosted service boundaries and identify provider responsibilities."],
+    ["K1321", ["1.1", "1.2"], "Match classification, generation and rule-based processing to a support task."],
+    ["K1334", ["1.4"], "Use an excerpt from the NIST AI RMF when reviewing an AI pilot."],
+    ["S0686", ["1.4"], "Assess the impact and priority of two AI risks and evaluate evidence of mitigation."],
+    ["K1318", ["2.3", "2.4"], "Separate training, validation and evaluation sets and review proposed updates."],
+    ["K1317", ["3.2"], "Compare group error rates and recognize possible sampling bias."],
+    ["S0805", ["5.1"], "Propose initial containment, ownership and review timing in a disclosure scenario."]
+  ],
+  "threat-and-evidence-foundations": [
+    ["S0856", ["1.2", "1.3"], "Interpret browser profile traces against other sources and assess their independence."],
+    ["K0744", ["3.3", "3.4"], "Explain file activity and Windows event sources in a supplied timeline."],
+    ["S0482", ["4.1", "4.2", "4.3"], "Assess competing explanations for cloud synchronization, user attribution and removable device activity."]
+  ],
+  "secure-design-foundations": [
+    ["T1508", ["5.1", "5.2"], "Plan the architectural transition to per-service access, including pilot selection, rollout and rollback."]
+  ],
+  "cyber-risk-foundations": [
+    ["K1318", ["1.3"], "Separate training, independent validation, approval and monitoring in a retraining decision."],
+    ["K1317", ["2.2"], "Distinguish sample selection and labelling bias in a routing model."],
+    ["T1083", ["3.1"], "Select input, data and human approval controls for a document assistant."],
+    ["S0097", ["3.3"], "Apply role and retention rules on a sample settings sheet and specify confirmation tests."],
+    ["T1547", ["4.3"], "Compare the proposed use of stored data with the supplied obligations and privacy review criteria."]
   ]
 }

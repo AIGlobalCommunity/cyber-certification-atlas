@@ -8,12 +8,12 @@ The report compares 135 targets from 21 providers. For each target it considers 
 
 | Population | Targets | Single covers all mapped topics | Pair covers all mapped topics | Best pair improves on best single |
 | --- | ---: | ---: | ---: | ---: |
-| Entire catalog | 135 | 73 | 128 | 60 |
-| CyberLAB targets | 24 | 4 | 24 | 20 |
+| Entire catalog | 135 | 75 | 128 | 58 |
+| CyberLAB targets | 24 | 3 | 24 | 21 |
 
 A complete topic match can still miss a required test format, tool, level of difficulty or credential-specific knowledge. The number of topics is the denominator. A narrow outline with few topics can be particularly easy to match. Compare the source sections before acting on the results.
 
-## Reviewing fourteen individual comparisons
+## Reviewing nineteen individual comparisons
 
 Each row in the [section guide](../data/syllabi/crosswalks.json) identifies the edition, an Atlas summary of a source section and the relevant numbered CyberLAB objectives. Open either credential and follow **Compare sections** to inspect the evidence and links. The guide keeps the vendor section order in either direction. It does not participate in scoring or ranking.
 
@@ -33,16 +33,23 @@ Each row in the [section guide](../data/syllabi/crosswalks.json) identifies the 
 | ISACA CISA | Cybersecurity Auditor | 5 | 25/25 | 25/27 |
 | ISC2 CSSLP | Application Security Specialist | 14 | 36/36 | 36/39 |
 | Microsoft SC-300 | Identity & Access Specialist | 4 | 8/8 | 8/22 |
+| CyberDefenders CCDL1 | Security Operations Foundations | 6 | 11/11 | 11/14 |
+| CSA TAISE | AI Security Foundations | 10 | 14/14 | 14/20 |
+| GIAC GCFE | Threat & Evidence Foundations | 10 | 3/3 | 3/8 |
+| CSA CCZT | Secure Design Foundations | 4 | 3/3 | 3/20 |
+| ISC2 CGRC | Cyber Risk Foundations | 10 | 19/19 | 19/21 |
 
-The latest five guides cover 38 source sections, including ten references to ISC2 AI guidance. SC-300 includes product-specific work and the CyberLAB identity exercises use configuration evidence. Neither the number of sections nor the presence of a topic determines assessment depth.
+The five Foundations guides add 40 rows and 113 links. The six CCDL1 domains include a scoped exercise collecting records from a simulated CSV log. Two of the ten TAISE modules supply context only. For GCFE the three shared topics were already present. The ten rows now show the specific evidence and the limits of the exercises. The four CCZT sections map to three distinct topics. CGRC includes seven domains and three references to ISC2 AI guidance without additional weight.
 
-The 137 rows include 63 individually reviewed GIAC outcomes across the previous five programs. For those five guides, a scope note explains what the CyberLAB exercises evaluate. GCIH is a useful example. CyberLAB assesses defensive decisions using supplied evidence, and several GCIH outcomes also require hands-on actions. A match for an authentication topic alone cannot establish that the practical tasks are equivalent.
+Programs ten through fourteen cover 38 source sections, including ten references to ISC2 AI guidance. SC-300 includes product-specific work and the CyberLAB identity exercises use configuration evidence. Neither the number of sections nor the presence of a topic determines assessment depth.
+
+The 177 rows include 63 individually reviewed GIAC outcomes across programs five through nine. For those five guides, a scope note explains what the CyberLAB exercises evaluate. GCIH is a useful example. CyberLAB assesses defensive decisions using supplied evidence, and several GCIH outcomes also require hands-on actions. A match for an authentication topic alone cannot establish that the practical tasks are equivalent.
 
 The other rows use the editorial groupings in the source register. A single section can include multiple issuer objectives, and one CyberLAB objective may support several sections. The figures describe the common topic vocabulary. They do not establish coverage of every subtask, a match in assessment depth, or mutual recognition. The guide must be reviewed again if the edition, sections or numbered objectives change.
 
 ## Evidence and limits
 
-The [international register](../data/syllabi/international.json) and [CyberLAB register](../data/syllabi/cyberlab.json) record source links, editions where known, scope notes and editorial section summaries. The 25 supplementary links include examination documents and separate guidance. The 921 sections provide 2,015 distinct credential–topic associations across 73 [topic definitions](../data/stage-03/topics.json).
+The [international register](../data/syllabi/international.json) and [CyberLAB register](../data/syllabi/cyberlab.json) record source links, editions where known, scope notes and editorial section summaries. The 25 supplementary links include examination documents and separate guidance. The 921 sections provide 2,036 distinct credential–topic associations across 73 [topic definitions](../data/stage-03/topics.json).
 
 - For 115 entries the primary evidence is published exam objectives, required tasks or other exam requirements. These can vary in granularity. For 20 entries the report uses a public outline, course syllabus or a combination of course and exam material. These are flagged.
 - Nineteen sections across 13 programs and three additional objectives in one CyberLAB program fall outside the common vocabulary. They remain visible and do not enter the topic denominator. Unconfirmed topics may be present in the exam even if the public material does not identify them.
@@ -81,6 +88,6 @@ After an evidence change, run `node scripts/coverage.mjs` to refresh the summary
 
 The standalone [map](../public/roadmap.html) displays the same topic sets as the classic portal. Its separate editorial model (0.5) also compares mapped NICE knowledge, skills and tasks and ECSF roles. Empty denominators have no percentage. A certificate with no mapped task in the reference register provides no basis for comparing tasks.
 
-The [review log](../data/syllabi/roadmap-assessments.json) records selected direct associations for ten revised programs. Each entry contains an identifier, one or more numbered goals and the reason for the association. The map links those identifiers to the goals. These editorial links describe activities in the syllabus, including case-based decisions. They do not change CyberLAB issuer declarations, demonstrate practical execution or confer recognition. For instance, the cloud response exercise involves a documented scenario.
+The [review log](../data/syllabi/roadmap-assessments.json) records selected direct associations for fifteen revised programs. Each entry contains an identifier, one or more numbered goals and the reason for the association. The map links those identifiers to the goals. These editorial links describe activities in the syllabus, including case-based decisions. They do not change CyberLAB issuer declarations, demonstrate practical execution or confer recognition. For instance, the cloud response exercise involves a documented scenario.
 
 Use `node scripts/roadmap.mjs` to refresh the embedded data and `node scripts/roadmap.mjs --check` to verify it. The script reuses the map’s established topic and role associations. It stops for an ambiguous knowledge ID, unfamiliar job context or removed topic that needs review. The previous map’s overall single, overall pair and two budget choices were reproduced for all 135 credentials before updating the evidence. Price screening treats a foundational target according to the explicit tier field. Scores are directional. Published deployments must include the corresponding Academy pages for the numbered links to show the revised text.

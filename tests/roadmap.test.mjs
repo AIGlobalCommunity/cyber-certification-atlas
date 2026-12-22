@@ -42,7 +42,7 @@ test('recompute every non-empty roadmap summary score and fee with plain sets', 
 test('editorial additions point to numbered source goals without changing issuer declarations', () => {
   const snapshot = readMap()
   const reviewed = snapshot.items.filter(item => item.evidence.sections.some(s => s.examples))
-  assert.equal(reviewed.length, 10)
+  assert.equal(reviewed.length, 15)
   for (const item of reviewed) {
     const source = find(item.slug)
     for (const [i, section] of item.evidence.sections.entries()) {

@@ -27,10 +27,16 @@ All 41 Node checks, four distribution tests and 19 Chromium tests passed. The br
 
 ## Bilingual roadmap integration
 
-The default entry point now leads to the PL/EN roadmap from the main branch. Legacy portal tests enter through the explicit roadmap hash. The default-route test exercises fourteen comparison links, both directions, Polish and English labels, evidence destinations and the budget screen. The static data checks compare both topic registers and independently verify fees and dimension totals for the suggested alternatives. Reproducing the current snapshot is documented in [the coverage review](../syllabus-coverage.md).
+The default entry point now leads to the PL/EN roadmap from the main branch. Legacy portal tests enter through the explicit roadmap hash. The default-route test exercises nineteen comparison links, both directions, Polish and English labels, evidence destinations and the budget screen. The static data checks compare both topic registers and independently verify fees and dimension totals for the suggested alternatives. Reproducing the current snapshot is documented in [the coverage review](../syllabus-coverage.md).
 
 ## Operations, risk, audit, secure development and identity · 22 December 2026
 
 The five SSCP, CRISC, CISA, CSSLP and SC-300 guides add 38 rows and 168 links. Across all fourteen guides, 434 links reached the corresponding numbered goal on the matching local Academy revision. The bilingual map adds nine editorial NICE associations with goal references. A missing reference denominator, such as tasks for SSCP, still has no score.
 
 The updated profile suggestions include 123 complete, nine partial and three empty results. An independent union check identified AI Security Architecture as the target that moved from partial to complete. These counts apply to complementary profile suggestions, which have additional eligibility rules compared with the full coverage report. All 44 Node tests, four distribution tests and 20 Chromium tests passed locally.
+
+## Five Foundations comparisons · 22 December 2026
+
+CCDL1, TAISE, GCFE, CCZT and CGRC add 40 section rows with 113 links and 19 editorial NICE associations. The bilingual roadmap and comparison portal now cover 19 pairs. All 547 links in 177 rows resolved to the expected 438 distinct objectives on the matching local Academy revision. The additional Windows collection exercise uses a simulated training log. It does not evaluate acquisition from a running machine.
+
+Across all 135 credentials, 75 have a full single topic match and 128 have a full two-credential match under the coverage method. The more restrictive complementary suggestions remain at 123 complete, nine partial and three empty. Topic overlap alone does not establish practical equivalence. All 44 Node tests, four distribution tests and 20 Chromium tests passed locally.

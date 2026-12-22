@@ -33,13 +33,14 @@ function topicReferences(items) {
       }
     }
   }
-  // The operations syllabus adds four reviewed contexts to the original snapshot.
+  // The revised syllabi add reviewed contexts to the original snapshot.
   // Keep the existing associations for the same topic in other job profiles.
   for (const [key, role] of Object.entries({
     'Cyber Incident Responder/ai-testing': 'Cyber Incident Responder',
     'Cyber Incident Responder/api': 'Cybersecurity Implementer',
     'Cyber Incident Responder/privacy': 'Cyber Legal, Policy & Compliance Officer',
-    'Cyber Incident Responder/wireless': 'Cybersecurity Implementer'
+    'Cyber Incident Responder/wireless': 'Cybersecurity Implementer',
+    'Cybersecurity Researcher/zero-trust': 'Cybersecurity Architect'
   })) {
     if (roles.has(key)) assert.equal(roles.get(key), role, key)
     roles.set(key, role)

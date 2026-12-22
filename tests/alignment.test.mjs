@@ -66,6 +66,21 @@ const scopeCases = [
   ['microsoft-sc-300', 'iam', 8, [
     'awareness', 'containment', 'continuity', 'controls', 'crypto', 'evidence', 'governance', 'incident', 'management', 'privacy', 'recovery', 'response-analysis', 'supply-chain', 'triage',
   ]],
+  ['cyberdefenders-ccdl1', 'security-operations-foundations', 11, [
+    'awareness', 'data', 'remediation',
+  ]],
+  ['csa-taise', 'ai-security-foundations', 14, [
+    'access', 'ai-testing', 'architecture', 'awareness', 'logs', 'supply-chain',
+  ]],
+  ['giac-gcfe', 'threat-and-evidence-foundations', 3, [
+    'incident', 'intel', 'reporting', 'risk', 'triage',
+  ]],
+  ['csa-cczt', 'secure-design-foundations', 3, [
+    'access', 'api', 'authentication', 'continuity', 'controls', 'crypto', 'data', 'governance', 'monitoring', 'privacy', 'recovery', 'reporting', 'risk', 'segmentation', 'supply-chain', 'testing', 'threat-model',
+  ]],
+  ['isc2-cgrc', 'cyber-risk-foundations', 19, [
+    'remediation', 'supply-chain',
+  ]],
 ]
 
 test('section guides refer to the reviewed editions and cover only documented syllabus topics', () => {

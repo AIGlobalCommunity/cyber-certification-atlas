@@ -118,10 +118,10 @@ test('compare, prevent self-comparison and recalculate directional coverage afte
   await assertSingleCoverage(page, 'fundamentals', 'network')
 })
 
-test('all fourteen syllabus crosswalks link to the cited objectives in both directions on mobile', async (t) => {
+test('all nineteen syllabus crosswalks link to the cited objectives in both directions on mobile', async (t) => {
   const page = await visit(t, '', 320)
-  assert.equal(crosswalks.length, 14)
-  assert.equal(new Set(crosswalks.flatMap((p) => [p.target, p.candidate])).size, 28)
+  assert.equal(crosswalks.length, 19)
+  assert.equal(new Set(crosswalks.flatMap((p) => [p.target, p.candidate])).size, 38)
   for (const pair of crosswalks) {
     const vendor = find(pair.target)
     const academy = find(pair.candidate)
