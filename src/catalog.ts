@@ -57,11 +57,12 @@ export function issuerUrl(provider: string, value: string) {
     throw new Error('Unapproved issuer URL for ' + provider)
   return url.href
 }
-export function convertUSD(amount: number, currency: string) {
+export function convertUSD(amount: number, currency: string, precision: 'dollar' | 'cent' = 'cent') {
   const rate = fx.pln[currency]
   if (!Number.isFinite(amount) || amount < 0 || !rate || !Number.isFinite(rate))
     throw new Error('Missing or invalid fee / currency')
-  return Math.round((100 * amount * rate) / fx.pln.USD!) / 100
+  const scale = precision === 'dollar' ? 1 : 100
+  return Math.round((scale * amount * rate) / fx.pln.USD!) / scale
 }
 export function band(usd: number) {
   return usd < 300 ? 'low' : usd < 600 ? 'mid' : 'high'
@@ -107,7 +108,7 @@ function credential(row: Source, tier: string = '', objectives: number | null = 
     objectives,
     reviewed,
     domain: domainLabels[domainId]!,
-    usd: convertUSD(row.amount, row.currency),
+    usd: convertUSD(row.amount, row.currency, provider === issuer ? 'dollar' : 'cent'),
     profile: issuerUrl(provider, row.profile),
     syllabus: issuerUrl(provider, row.syllabus),
     priceUrl: issuerUrl(provider, row.priceUrl),

@@ -4,13 +4,26 @@
 
 The 22 December 2026 snapshot covers 111 international entries from 20 issuers and 24 CyberLAB Academy credentials. Three Qualys entries are free product certification courses. The portal uses local JSON and hash routes. The roadmap groups by security domain and USD fee. Select CyberLAB to see its own tiers. Price bands convey cost alone.
 
-## Method 0.2
+## Method 0.3
 
 The catalog maps 683 selected topic occurrences to 69 distinct skills. Each profile links to the issuer and any separate syllabus. Tags summarize selected public topics. They are editorial judgments and are incomplete. A missing tag remains unconfirmed.
 
 For target T and candidate C, count distinct shared topics against the size of T. Show the topics unique to each side separately. Reversing the direction changes the denominator. CyberLAB Fundamentals and CompTIA Security+ share controls, cryptography and vulnerability assessment among six selected topics each.
 
-Discovery requires at least one shared topic within the same domain or three across domains. Sort by shared count, then issuer, label and slug. The drawer shows three options and the full profile lists every match. Manual comparison accepts any two different entries. Cost and provider reputation do not affect overlap.
+Single-certificate discovery requires at least one shared topic within the same domain or three across domains. Sort by shared count, then issuer, label and slug. The drawer shows three options and the full profile lists every match. Manual comparison accepts any two different entries. Cost and provider reputation do not affect overlap.
+
+## One target and two alternatives
+
+The pair covers the union of the two selected topic sets. Count each target topic once, even if both alternatives list it. The table shows topics found only in the first, only in the second, in both and in neither. Additional topics are outside the target list. Distinguish identical sets from inclusion in either direction and partial overlap. A dash means unconfirmed.
+
+PNPT lists four selected topics. PJPT contributes two unique ones, PORP contributes one and both include reporting. The two sides have the same four selected topics. That observation does not establish equivalence of exam content, format or difficulty.
+
+For automatic suggestions, each alternative must contribute at least one unique target topic and match at least two target topics, or one in the same domain. The default order maximizes distinct target topics, then favors pairs with no additional topics, more same-domain credentials, fewer additional topics and a more even split of unique contributions. Break ties alphabetically by provider, label and slug.
+
+- **Closest fit** shows the highest coverage group in the default order.
+- **Lowest cost** sorts that group by total displayed fees. Rounding applies to each credential before summing. The total is illustrative because regions and bundle terms vary.
+- **Within target** shows eligible pairs with no additional topics, where available.
+- **One vs two** lets readers compare any three distinct credentials, even when automatic suggestions are unavailable or one alternative adds nothing.
 
 ## Assessment depth
 
@@ -22,4 +35,4 @@ The experimental calculation in src/alignment.ts requires approved target scope.
 
 ## Price maintenance
 
-Use the issuer's standard listed fee or the specified package. Preserve regional terms, discounts, extra fees and prerequisites in the notes. Thirteen CyberLAB prices come from program pages and eleven use the general tariff pending confirmation. The fixed NBP rates and source are in src/catalog.ts. Update the snapshot date, rates and source notes together after reviewing all issuers. Run `node scripts/prices.mjs` to regenerate the guide. The test suite checks it for drift.
+Use the issuer's standard listed fee or the specified package. Preserve regional terms, discounts, extra fees and prerequisites in the notes. Thirteen CyberLAB prices come from program pages and eleven use the general tariff pending confirmation. CyberLAB prices round to the nearest whole USD while retaining the source amount in PLN. Other converted fees round to cents. The fixed NBP rates and source are in src/catalog.ts. Update the snapshot date, rates and source notes together after reviewing all issuers. Run `node scripts/prices.mjs` to regenerate the guide. The test suite checks it for drift.

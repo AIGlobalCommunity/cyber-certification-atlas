@@ -34,7 +34,7 @@ const lines = [
   '',
   'Compare the terms before budgeting. Some prices include training, labs or multiple attempts. Taxes, prerequisites, application fees and renewals can increase the total. Check the price for your region before booking.',
   '',
-  `**≈** marks estimates using ${link('NBP table ' + fx.table, fx.source)} of ${fx.date}. Rates used are ${rates.join(', ')}. We convert the original fee to PLN, divide by the USD rate and round once to the nearest cent.`,
+  `**≈** marks estimates using ${link('NBP table ' + fx.table, fx.source)} of ${fx.date}. Rates used are ${rates.join(', ')}. We convert the original fee to PLN and divide by the USD rate. We round CyberLAB Academy fees to the nearest dollar and other estimates to the nearest cent.`,
   '',
   '## Find a provider',
   '',

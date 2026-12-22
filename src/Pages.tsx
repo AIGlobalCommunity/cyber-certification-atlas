@@ -1,3 +1,5 @@
+import { comparePair } from './pairs.ts'
+import { PairBreakdown } from './PairView.tsx'
 import {
   ArrowLeftRight,
   ArrowRight,
@@ -27,11 +29,13 @@ function Pick({
   label,
   item,
   other,
+  also,
   onChange,
 }: {
   label: string
   item?: Credential
   other?: Credential
+  also?: Credential
   onChange: (value: string) => void
 }) {
   return (
@@ -41,7 +45,7 @@ function Pick({
         <select aria-label={label} value={item?.slug ?? ''} onChange={(e) => onChange(e.target.value)}>
           <option value="">Select a certification</option>
           {records.map((c) => (
-            <option key={c.slug} value={c.slug} disabled={c.slug === other?.slug}>
+            <option key={c.slug} value={c.slug} disabled={c.slug === other?.slug || c.slug === also?.slug}>
               {c.provider} · {c.label}
             </option>
           ))}
@@ -115,41 +119,71 @@ function Comparison({ params }: { params: URLSearchParams }) {
   const target = find(params.get('target') ?? '')
   const candidate = find(params.get('candidate') ?? '')
   const other = candidate === target ? undefined : candidate
-  const setPair = (a = '', b = '') => {
-    location.hash = link('compare', { target: a, candidate: b })
+  const two = params.get('mode') === 'pair' || !!params.get('second')
+  const choice = find(params.get('second') ?? '')
+  const second = choice === target || choice === other ? undefined : choice
+  const comparison = two && target && other && second ? comparePair(target, other, second) : null
+  const setPair = (a = '', b = '', c = '', pairMode = two) => {
+    location.hash = link('compare', { target: a, candidate: b, second: c, mode: pairMode ? 'pair' : '' })
   }
   return (
     <>
       <h1>Compare certifications</h1>
-      <p>Select a target and an alternative to compare topics, prices and exam requirements.</p>
-      <div className="comparison">
+      <p>Compare the topics and prices of a target certification against one or two alternatives.</p>
+      <div className="compare-mode" role="group" aria-label="Comparison mode">
+        <button aria-pressed={!two} onClick={() => setPair(target?.slug, other?.slug, '', false)}>
+          One vs one
+        </button>
+        <button aria-pressed={two} onClick={() => setPair(target?.slug, other?.slug, second?.slug, true)}>
+          One vs two
+        </button>
+      </div>
+      <div className={'comparison' + (two ? ' three-picks' : '')}>
         <Pick
           item={target}
           other={other}
+          also={second}
           label="Target certification"
-          onChange={(v) => setPair(v, other?.slug)}
+          onChange={(v) => setPair(v, other?.slug, second?.slug)}
         />
-        <button
-          className="icon-btn swap"
-          title="Swap certifications"
-          aria-label="Swap certifications"
-          disabled={!target && !other}
-          onClick={() => setPair(other?.slug, target?.slug)}
-        >
-          <ArrowLeftRight size={20} />
-        </button>
+        {!two && (
+          <button
+            className="icon-btn swap"
+            title="Swap certifications"
+            aria-label="Swap certifications"
+            disabled={!target && !other}
+            onClick={() => setPair(other?.slug, target?.slug)}
+          >
+            <ArrowLeftRight size={20} />
+          </button>
+        )}
         <Pick
           item={other}
           other={target}
-          label="Alternative certification"
-          onChange={(v) => setPair(target?.slug, v)}
+          also={second}
+          label={two ? 'First alternative' : 'Alternative certification'}
+          onChange={(v) => setPair(target?.slug, v, second?.slug)}
         />
+        {two && (
+          <Pick
+            item={second}
+            other={target}
+            also={other}
+            label="Second alternative"
+            onChange={(v) => setPair(target?.slug, other?.slug, v)}
+          />
+        )}
       </div>
-      {target && other && <Alignment target={target} candidate={other} />}
-      {(target || other) && (
-        <div className="pair-details">
+      {two && !comparison && (
+        <p role="status">Select three different certifications to see the combined coverage.</p>
+      )}
+      {comparison && target && <PairBreakdown target={target} pair={comparison} />}
+      {!two && target && other && <Alignment target={target} candidate={other} />}
+      {(target || other || second) && (
+        <div className={'pair-details' + (two ? ' three-picks' : '')}>
           {target && <CompareFacts item={target} />}
           {other && <CompareFacts item={other} />}
+          {second && <CompareFacts item={second} />}
         </div>
       )}
     </>
@@ -256,6 +290,27 @@ function Resources({ page }: { page: string }) {
             are leads for further review. No issuer gets a preference, including CyberLAB Academy, which
             develops this site.
           </p>
+          <h2>One target and two alternatives</h2>
+          <p>
+            We combine the topics listed for the two alternatives and count each topic once. The result shows
+            which target topics appear only in the first, only in the second, in both or in neither. We also
+            flag additional topics outside the selected target list. Matching all listed target topics does
+            not establish that exams are interchangeable.
+          </p>
+          <p>
+            To appear in a suggested pair, each certificate must contribute at least one target topic that the
+            other lacks. Each needs two target topics in common, or one when it belongs to the target domain.
+            We show pairs with the greatest number of distinct target topics. Closest fit favors pairs with no
+            additional topics, then the same domain, then fewer additional topics, then a more even split of
+            unique contributions. Provider and title break remaining ties alphabetically.
+          </p>
+          <p>
+            Within target shows pairs whose combined topic list fits entirely inside the target, even if it is
+            shorter. Lowest cost sorts the pairs with maximum coverage by combined price. It adds displayed
+            USD amounts, including any rounding. A pair may include different regions or training packages.
+            Review both fee notes before budgeting. Choose One vs two to test any two distinct alternatives
+            yourself.
+          </p>
           <h2>When can a credential be recommended?</h2>
           <p>
             Reviewers must first verify exam editions, objectives, context and assessment format. Depth ranges
@@ -282,8 +337,8 @@ function Resources({ page }: { page: string }) {
           </p>
           <p>
             ≈ marks an estimate. We multiply the original amount by its PLN rate and divide by {fx.pln.USD}{' '}
-            PLN per USD. One GBP equals {fx.pln.GBP} PLN. Values are rounded to the nearest cent. The exchange
-            rate is fixed to this snapshot.
+            PLN per USD. One GBP equals {fx.pln.GBP} PLN. We round CyberLAB Academy fees to the nearest dollar
+            and other estimates to the nearest cent. The exchange rate is fixed to this snapshot.
           </p>
           <div className="source-row">
             <External url={fx.source}>
@@ -338,6 +393,11 @@ function Resources({ page }: { page: string }) {
       return (
         <article>
           <h1>Change log</h1>
+          <h2>Two-certificate comparisons</h2>
+          <p>
+            Profiles show complementary pairs, coverage by topic and combined prices. You can compare any two
+            alternatives with a target. CyberLAB prices now display in whole US dollars.
+          </p>
           <h2>International catalog · {signedDate(reviewed)}</h2>
           <p>
             Added {records.filter((c) => c.provider !== issuer).length} external credentials, issuer and

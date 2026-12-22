@@ -64,7 +64,7 @@ test('all catalog entries have a unique official profile, a USD fee, and a topic
       assert.equal(new URL(url).protocol, 'https:')
     }
     assert.ok(c.priceNote.trim() && c.name.trim() && c.label.trim())
-    assert.equal(c.usd, convertUSD(c.amount, c.currency))
+    assert.equal(c.usd, convertUSD(c.amount, c.currency, c.provider === issuer ? 'dollar' : 'cent'))
     assert.ok(c.usd >= 0 && Number.isFinite(c.usd))
     assert.ok(c.topics.length >= 2 && c.topics.every((k) => topicNames[k]))
     assert.equal(c.topics.length, new Set(c.topics).size)
@@ -78,7 +78,7 @@ test('fixed USD conversion, price bands, cents and fail-closed data checks', () 
   assert.equal(convertUSD(899, 'PLN'), 217.41)
   assert.equal(convertUSD(399, 'GBP'), 510.19)
   assert.equal(convertUSD(439, 'USD'), 439)
-  assert.equal(priceText(find('fundamentals')), '≈$217.41')
+  assert.equal(priceText(find('fundamentals')), '≈$217')
   assert.deepEqual([0, 299.99, 300, 599.99, 600].map(band), ['low', 'low', 'mid', 'mid', 'high'])
   for (const value of [-1, NaN, null, Infinity]) assert.throws(() => convertUSD(value, 'USD'))
   assert.throws(() => convertUSD(1, 'unknown'))
@@ -95,4 +95,17 @@ test('fixed USD conversion, price bands, cents and fail-closed data checks', () 
     'comptia-security-plus',
   )
   assert.equal(filterCatalog(records, 'SY0-801', '', '', 'CompTIA', 'high', 'crypto').length, 0)
+})
+
+test('only CyberLAB fees are rounded to whole dollars and retain the original PLN tariff', () => {
+  for (const item of records.filter((c) => c.provider === issuer)) {
+    assert.equal(item.amount, 899)
+    assert.equal(item.currency, 'PLN')
+    assert.equal(item.usd, 217)
+    assert.equal(priceText(item), '≈$217')
+  }
+  assert.equal(convertUSD(100.499, 'USD', 'dollar'), 100)
+  assert.equal(convertUSD(100.5, 'USD', 'dollar'), 101)
+  assert.equal(priceText(records.find((c) => c.currency === 'GBP' && c.amount === 399)), '≈$510.19')
+  assert.equal(priceText(records.find((c) => c.currency === 'USD' && c.amount === 70.5)), '$70.50')
 })

@@ -1,6 +1,6 @@
 import { byIssuer, type Credential } from './catalog.ts'
 
-export const method = '0.2'
+export const method = '0.3'
 
 // These are selected syllabus topics. Never cast them to assessed depth.
 export function compareTopics(target: Credential, candidate: Credential) {

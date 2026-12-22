@@ -6,3 +6,9 @@
 - Tested viewport widths from 320 to 1920 pixels. Captured local screenshots and checked keyboard focus at 390, 768, 1024 and 1440 pixels. Verified the standalone preview offline at 390 and 1440 pixels.
 - Checked 180 distinct catalog and maintenance URLs after removing fragments. Three temporary errors cleared on retry. Eleven AWS, Cisco and Google endpoints blocked direct HTTP checks and were reviewed separately via web retrieval. Checked the NBP endpoint separately. Regional checkout prices and individual anchor positions may vary.
 - The branch keeps the manual main-only Pages workflow unchanged. No production deployment or database changes.
+
+## Two-certificate comparison update
+
+All 29 Node checks, four distribution checks and 16 Chromium tests passed. The browser suite includes opening a pair from a profile, retaining three choices on reload, switching modes, comparing totals, navigating suggestions, reverse containment, inaccessible pair recovery, duplicate selections, mobile layouts and an automated accessibility scan of the new comparison view.
+
+Across 135 targets, 97 have a complementary pair covering all selected topics, 32 have partial suggestions and six have no qualifying pair. These counts describe the selected tags only. All 24 CyberLAB entries retain 899 PLN and display approximately 217 USD. This update changes the Atlas only.

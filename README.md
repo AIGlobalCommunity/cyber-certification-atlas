@@ -2,9 +2,9 @@
 
 An English-language, vendor-neutral cybersecurity certification roadmap and evidence-based comparison project, developed by CyberLAB Academy.
 
-**Stage 03 · Local preview** — [Catalog and methodology](docs/stage-03/README.md) · [USD prices and official links](docs/stage-03/prices.md) · [Tests](docs/stage-03/review.md)
+**[Cyber Certification Atlas](https://aiglobalcommunity.github.io/cyber-certification-atlas/)** — [Catalog and methodology](docs/stage-03/README.md) · [USD prices and official links](docs/stage-03/prices.md) · [Tests](docs/stage-03/review.md)
 
-Browse 135 entries from 21 providers across 20 domains. Compare selected syllabus topics and prices, then save credentials locally.
+Browse 135 entries from 21 providers across 20 domains. Compare selected syllabus topics and prices for one or two alternatives, then save credentials locally. [View the PNPT, PJPT and PORP example](https://aiglobalcommunity.github.io/cyber-certification-atlas/#/compare?target=tcm-pnpt&candidate=tcm-pjpt&second=tcm-porp&mode=pair).
 
 ## Quick start
 
@@ -43,4 +43,4 @@ Explore certifications by cybersecurity domain, difficulty and provider; select 
 
 ## Status and boundaries
 
-Stage 03 is a feature branch preview. The public Stage 02 site remains unchanged. No database or Academy integration is required. Topic matches do not establish equivalence.
+No database or Academy integration is required. Topic matches do not establish equivalence.

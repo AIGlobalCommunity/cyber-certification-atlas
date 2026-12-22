@@ -1,3 +1,4 @@
+import { PairPreview } from './PairView.tsx'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Bookmark, ExternalLink, X, ArrowLeftRight, ArrowUpRight, CircleHelp } from 'lucide-react'
 import { type Credential, signedDate, titleCase, records, priceText, topicNames, fx } from './catalog.ts'
@@ -164,6 +165,7 @@ export function Profile({
         <Heading id="profile-name">{item.name}</Heading>
         <Save item={item} marks={marks} />
       </div>
+      <PairPreview key={item.slug} target={item} />
       <Facts item={item} />
       <div className="actions flex flex-wrap gap-3">
         <a className="primary" href={link('compare', { target: item.slug })}>

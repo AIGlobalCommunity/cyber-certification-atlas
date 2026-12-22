@@ -150,6 +150,7 @@ test('automated WCAG A/AA scan of portal views and mobile dialog', async (t) => 
     'roadmap',
     'explore',
     'compare?target=network&candidate=cloud',
+    'compare?target=tcm-pnpt&candidate=tcm-pjpt&second=tcm-porp&mode=pair',
     'career-paths',
     'frameworks',
     'methodology',
@@ -272,7 +273,86 @@ test('related links compare topics and prices across issuers on a narrow phone',
   await page.locator('.differences').waitFor()
   assert.match(await page.locator('.info-box [role=status]').innerText(), /3 of 6/)
   assert.equal(await page.locator('.fee-title').count(), 2)
-  assert.match(await page.locator('main').innerText(), /≈\$217.41 USD/)
+  assert.match(await page.locator('main').innerText(), /≈\$217 USD/)
   assert.match(await page.locator('main').innerText(), /\$439 USD/)
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+})
+
+test('opening PNPT reveals PJPT + PORP, a combined price, and a shareable topic matrix', async (t) => {
+  const page = await visit(t, '', 390)
+  await page.getByLabel('Search certifications').fill('PNPT')
+  await page.locator('.tile-name').click()
+  const card = page.locator('dialog .pair-preview')
+  assert.match(await card.innerText(), /Same topic set/)
+  assert.deepEqual(await card.locator('.pair-name strong').allTextContents(), ['PJPT', 'PORP'])
+  assert.match(await card.innerText(), /\$648 USD/)
+  await card.getByRole('link', { name: 'View breakdown' }).click()
+  await page.waitForURL(/target=tcm-pnpt&candidate=tcm-pjpt&second=tcm-porp/)
+  await page.reload()
+  await page.locator('.topic-grid').waitFor()
+  assert.equal(await page.locator('.topic-grid tbody tr').count(), 4)
+  assert.equal(await page.locator('.topic-grid .present').count(), 9)
+  assert.match(await page.locator('.pair-summary').innerText(), /4 of 4/)
+  assert.equal(await page.locator('.pair-details .fee-title').count(), 3)
+  assert.equal(await page.locator('.pair-details a').filter({ hasText: 'Price source' }).count(), 3)
+  for (const w of [320, 390, 768, 860, 1280]) {
+    await page.setViewportSize({ width: w, height: 820 })
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  }
+})
+
+test('partial pairs explain gaps, support navigation and find the cheapest equal-coverage pair', async (t) => {
+  const page = await visit(t, '#/certification/fundamentals', 320)
+  const card = page.locator('.pair-preview')
+  const original = await card.locator('.pair-open').getAttribute('href')
+  assert.match(await card.innerText(), /5 of 6/)
+  assert.match(await card.innerText(), /≈\$217/)
+  await card.getByLabel('Next pair').click()
+  assert.notEqual(await card.locator('.pair-open').getAttribute('href'), original)
+  await card.getByLabel('Previous pair').click()
+  assert.equal(await card.locator('.pair-open').getAttribute('href'), original)
+  await card.getByLabel('Order top pairs').selectOption('cost')
+  assert.match(await card.innerText(), /\$569 USD/)
+  await card.locator('.pair-open').click()
+  await page.locator('.topic-grid').waitFor()
+  assert.equal(await page.locator('.gap-row').count(), 1)
+  assert.match(await page.locator('.pair-summary').innerText(), /5 of 6/)
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+})
+
+test('within target mode exposes reverse containment even when another pair covers more', async (t) => {
+  const page = await visit(t, '#/certification/giac-gcfr')
+  await page.getByLabel('Order top pairs').selectOption('inside')
+  await page.locator('.pair-open').click()
+  await page.locator('.topic-grid').waitFor()
+  assert.equal(await page.locator('.extra-row').count(), 0)
+  assert.match(
+    await page.locator('.pair-summary').innerText(),
+    /target covers every topic listed for the pair/,
+  )
+})
+
+test('manual pair entry handles missing suggestions, duplicate links and switching modes', async (t) => {
+  const page = await visit(t, '#/certification/tcm-pjpt')
+  await page.getByText('Choose two certificates').click()
+  const a = page.getByLabel('First alternative'),
+    b = page.getByLabel('Second alternative')
+  assert.ok(await a.locator('option[value="tcm-pjpt"]').isDisabled())
+  await a.selectOption('fundamentals')
+  assert.ok(await b.locator('option[value="fundamentals"]').isDisabled())
+  await b.selectOption('network')
+  await page.locator('.topic-grid').waitFor()
+  assert.equal(await page.locator('.pair-cost strong').innerText(), '≈$434 USD')
+  await page.getByText('One vs one', { exact: true }).click()
+  await page.locator('.differences').waitFor()
+  assert.equal(await page.getByLabel('Alternative certification').inputValue(), 'fundamentals')
+  await page.getByText('One vs two', { exact: true }).click()
+  await b.waitFor()
+  assert.equal(await b.inputValue(), '')
+  await page.goto(base + '#/compare?target=network&candidate=fundamentals&second=network')
+  await page.waitForFunction(
+    () => document.querySelector('select[aria-label="Target certification"]').value === 'network',
+  )
+  assert.equal(await b.inputValue(), '')
+  assert.equal(await page.locator('.topic-grid').count(), 0)
 })
