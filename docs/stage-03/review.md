@@ -24,3 +24,7 @@ Local checks passed for 41 Node tests, four distribution tests and 19 Chromium t
 The GCIH, GCLD, GCFA, GCTI and GDSA guides add 63 section rows and 154 links to numbered CyberLAB objectives. Each guide explains the limits of the comparison. The public topic vocabulary, scoring algorithm, international register and fee data are unchanged.
 
 All 41 Node checks, four distribution tests and 19 Chromium tests passed. The browser suite now exercises all nine guides in both directions. The additional subject mappings changed the order of the suggested BTL2 pairs. The regression test now checks the different runners-up under both cost and fit ordering.
+
+## Bilingual roadmap integration
+
+The default entry point now leads to the PL/EN roadmap from the main branch. Legacy portal tests enter through the explicit roadmap hash. The default-route test exercises nine comparison links, both directions, Polish and English labels, evidence destinations and the budget screen. The static data checks compare both topic registers and independently verify fees and dimension totals for the suggested alternatives. Reproducing the current snapshot is documented in [the coverage review](../syllabus-coverage.md).

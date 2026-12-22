@@ -36,7 +36,7 @@ async function visit(t, path = '', width = 1366) {
     await context.close()
     assert.deepEqual(errors, [], 'No runtime errors, missing assets or external requests')
   })
-  await page.goto(base + path)
+  await page.goto(base + (path || '#/roadmap'))
   await page.locator('h1').waitFor()
   return page
 }
@@ -506,4 +506,50 @@ test('declared NICE breakdown remains separate from the topic percentage and ECS
   const section = page.locator('.scope-section').first()
   await section.locator('summary').click()
   assert.match(await section.innerText(), /NICE · .+ECSF ·/s)
+})
+
+test('the default PL/EN roadmap opens each reviewed pair and shows the same objective links', async (t) => {
+  const page = await visit(t, './', 390)
+  await page.waitForURL(/roadmap\.html$/)
+  assert.equal(await page.locator('#matrix button[data-i]').count(), records.length)
+  const data = await page.locator('#data').evaluate(el => JSON.parse(el.textContent))
+  const index = slug => data.items.findIndex(c => c.slug === slug)
+  await page.locator('#pl').click()
+  for (const g of crosswalks) {
+    const vendor = index(g.target), academy = index(g.candidate)
+    await page.goto(base + 'roadmap.html#map')
+    await page.locator('#matrix button[data-i="' + academy + '"]').click()
+    const pair = page.locator('#detail .guide-link a')
+    assert.equal(await pair.getAttribute('href'), '#compare/' + vendor + '/' + academy)
+    await pair.click()
+    const panel = page.locator('details.guide')
+    await panel.locator('summary').click()
+    assert.match(await panel.locator('summary').innerText(), /Porównaj zakresy programów/)
+    assert.equal(await panel.locator('.source').count(), g.sections.length)
+    const vendorCount = find(g.target).topics.length
+    assert.match(await page.locator('.metrics b').first().innerText(), /^100%$/)
+    const expected = g.sections.flatMap(s => s.ids.map(id =>
+      find(g.candidate).syllabus.split('#')[0] + '#cel-' + id.replace('.', '-')))
+    assert.deepEqual(await panel.locator('.guide-goals a').evaluateAll(nodes => nodes.map(a => a.href)), expected)
+    assert.match(await panel.locator('.guide-goals a').first().innerText(), /^Cel /)
+    const editorial = data.items[academy].evidence.sections.flatMap(s =>
+      s.direct.flatMap(code => s.examples?.[code] ?? []))
+    const profileProof = page.locator('.proof').last()
+    const sources = await profileProof.locator('.guide-goals a').evaluateAll(nodes => nodes.map(a => a.href))
+    assert.deepEqual(sources, editorial.map(id =>
+      find(g.candidate).syllabus.split('#')[0] + '#cel-' + id.replace('.', '-')))
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+    await page.goto(base + 'roadmap.html#compare/' + academy + '/' + vendor)
+    await page.waitForFunction(i => document.querySelector('.choices select')?.value === String(i), academy)
+    assert.equal(await panel.count(), 1)
+    assert.equal(await page.locator('.metrics b').first().innerText(),
+      (Math.round(1000 * vendorCount / find(g.candidate).topics.length) / 10) + '%')
+  }
+  await page.locator('#en').click()
+  assert.match(await page.locator('.guide summary').innerText(), /Compare syllabus sections/)
+  await page.goto(base + 'roadmap.html#budget')
+  await page.getByText('With a cheaper option', { exact: true }).waitFor()
+  const eligible = data.items.filter(item => !item.tier && item.usd >= 900)
+  const qualified = eligible.filter(item => data.summary[item.target].slice(2).some(Boolean))
+  assert.equal(await page.locator('.metrics b').nth(1).innerText(), String(qualified.length))
 })

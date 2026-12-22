@@ -1,0 +1,38 @@
+{
+  "koordynacja-reagowania": [
+    ["T0510", ["1.2"], "Assign response roles and decision authority."],
+    ["T1250", ["1.7"], "Prioritize suspicious login reports against normal account use."],
+    ["S0589", ["2.3"], "Verify the integrity of evidence received for investigation."],
+    ["S0833", ["2.5","2.6"], "Correlate file, host and service records against independent observations."],
+    ["S0572", ["2.6","2.8"], "Determine whether supplied host and network records support an intrusion finding."],
+    ["S0874", ["2.8"], "Compare flow data with sensor and service logs."],
+    ["T1386", ["2.8"], "Evaluate a network anomaly and an alternative explanation."],
+    ["S0806", ["3.2"], "Decide how to isolate an infected host and verify the outcome."]
+  ],
+  "cloud": [
+    ["K1369", ["4.1"], "Identify configuration drift and define a recurring cloud policy check."],
+    ["T0084", ["4.1"], "Verify a configuration correction across two policy evaluations."],
+    ["S0833", ["5.2"], "Reconcile login, permission and data access events."],
+    ["S0806", ["5.2","5.4","5.5"], "Assess a response scenario covering evidence preservation, isolation and recovery checks. Live execution is not established."],
+    ["S0874", ["5.3"], "Interpret cloud flow and packet evidence."],
+    ["S0589", ["5.4"], "Document the integrity and controlled release of a tenant evidence copy."]
+  ],
+  "dochodzenia-cyfrowe": [
+    ["K0796", ["1.3","1.8"], "Determine preservation priorities and authorization for volatile and third-party data."],
+    ["S0589", ["2.2","2.4"], "Check copy integrity and distinguish capture limitations from later changes."],
+    ["S0607", ["2.4"], "Evaluate the acquisition record and document the collection window."],
+    ["K0744", ["3.1","3.2"], "Interpret Windows file metadata, registry and execution traces."],
+    ["S0856", ["4.4","4.5"], "Compare captured processes and drivers with independent file evidence."]
+  ],
+  "analiza-zagrozen": [
+    ["S0910", ["3.1","3.3","3.6"], "Assess competing campaign explanations, source independence and the intelligence value of a sample report."],
+    ["S0874", ["3.5"], "Examine flow direction and timing against supplied DNS and TLS records."]
+  ],
+  "standardy-zabezpieczen": [
+    ["S0428", ["1.3","1.7"], "Design hybrid service boundaries and compare layered designs."],
+    ["T1508", ["1.7"], "Plan independent protective layers and document trade-offs."],
+    ["S0569", ["2.3","2.4"], "Design enforcement points and access rules for services and devices."],
+    ["S0880", ["4.4"], "Assess traffic visibility and the placement of boundary controls."],
+    ["T0309", ["5.3"], "Review the acceptance evidence for network segmentation controls."]
+  ]
+}

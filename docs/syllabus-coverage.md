@@ -69,3 +69,11 @@ node scripts/offline-preview.mjs ../Cyber-Certification-Atlas-Coverage.html
 ```
 
 After an evidence change, run `node scripts/coverage.mjs` to refresh the summary and `node scripts/prices.mjs` if an issuer URL changes. Repeat the checks and review the snapshot counts above. An independent set-union test checks all individual scores, pair scores and unique contributions. Browser tests cover the source details, distinctions between the two measures, filtering, comparison mode, mobile layout and automated accessibility checks.
+
+## Bilingual roadmap
+
+The standalone [map](../public/roadmap.html) displays the same topic sets as the classic portal. Its separate editorial model (0.5) also compares mapped NICE knowledge, skills and tasks and ECSF roles. Empty denominators have no percentage. A certificate with no mapped task in the reference register provides no basis for comparing tasks.
+
+The [review log](../data/syllabi/roadmap-assessments.json) records selected direct associations for five revised programs. Each entry contains an identifier, one or more numbered goals and the reason for the association. The map links those identifiers to the goals. These editorial links describe activities in the syllabus, including case-based decisions. They do not change CyberLAB issuer declarations, demonstrate practical execution or confer recognition. For instance, the cloud response exercise involves a documented scenario.
+
+Use `node scripts/roadmap.mjs` to refresh the embedded data and `node scripts/roadmap.mjs --check` to verify it. The script reuses the map’s established topic and role associations. It stops for an ambiguous knowledge ID, unfamiliar job context or removed topic that needs review. The previous map’s overall single, overall pair and two budget choices were reproduced for all 135 credentials before updating the evidence. Price screening treats a foundational target according to the explicit tier field. Scores are directional. Published deployments must include the corresponding Academy pages for the numbered links to show the revised text.
