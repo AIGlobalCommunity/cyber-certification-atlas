@@ -11,15 +11,7 @@
     "currency": "USD",
     "priceUrl": "https://aws.amazon.com/certification/certified-security-specialty/",
     "priceNote": "Standard specialty exam fee. Local taxes may apply.",
-    "exam": "SCS-C03",
-    "topics": [
-      "cloud",
-      "identity",
-      "access",
-      "data",
-      "detection",
-      "incident"
-    ]
+    "exam": "SCS-C03"
   },
   {
     "slug": "centri-btl1",
@@ -33,15 +25,7 @@
     "currency": "GBP",
     "priceUrl": "https://www.centri.org/certifications/blue-team-level-1",
     "priceNote": "Standard training and exam bundle. Promotional rates excluded. Check local VAT at checkout.",
-    "exam": null,
-    "topics": [
-      "forensics",
-      "evidence",
-      "logs",
-      "traffic",
-      "intel",
-      "detection"
-    ]
+    "exam": null
   },
   {
     "slug": "centri-btl2",
@@ -55,15 +39,7 @@
     "currency": "GBP",
     "priceUrl": "https://www.centri.org/certifications/blue-team-level-2",
     "priceNote": "Standard training and exam bundle. Promotional rates excluded. Check local VAT at checkout.",
-    "exam": null,
-    "topics": [
-      "hunting",
-      "malware",
-      "vuln",
-      "remediation",
-      "detection",
-      "monitoring"
-    ]
+    "exam": null
   },
   {
     "slug": "centri-cdea",
@@ -77,13 +53,7 @@
     "currency": "GBP",
     "priceUrl": "https://www.centri.org/certifications/certified-detection-engineering-associate",
     "priceNote": "Standard training and exam bundle. Promotional rates excluded. Check local VAT at checkout.",
-    "exam": null,
-    "topics": [
-      "detection",
-      "traffic",
-      "intel",
-      "malware"
-    ]
+    "exam": null
   },
   {
     "slug": "centri-cpta",
@@ -97,14 +67,7 @@
     "currency": "GBP",
     "priceUrl": "https://www.centri.org/certifications/certified-penetration-testing-associate-cpta",
     "priceNote": "Standard training and exam bundle. Promotional rates excluded. Check local VAT at checkout.",
-    "exam": null,
-    "topics": [
-      "pentest",
-      "testing",
-      "web",
-      "vuln",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "centri-csom",
@@ -118,13 +81,7 @@
     "currency": "GBP",
     "priceUrl": "https://www.centri.org/certifications/certified-security-operations-manager",
     "priceNote": "Standard training and exam bundle. Promotional rates excluded. Check local VAT at checkout.",
-    "exam": null,
-    "topics": [
-      "management",
-      "risk",
-      "governance",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "cisco-ccie-security",
@@ -133,20 +90,12 @@
     "provider": "Cisco",
     "domainId": "network-security",
     "profile": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/security/ccie-security/index.html",
-    "syllabus": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/security/ccie-security/index.html",
+    "syllabus": "https://learningcontent.cisco.com/documents/marketing/exam-topics/CCIE_Security_v6.1_Blueprint.pdf",
     "amount": 2000,
     "currency": "USD",
     "priceUrl": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/security/ccie-security/exams-and-training.html",
     "priceNote": "US total before tax for a $400 core exam and a $1,600 standard lab. Travel is excluded.",
-    "exam": "350-701 SCOR + CCIE Security lab v6.1",
-    "topics": [
-      "network",
-      "cloud",
-      "endpoint",
-      "detection",
-      "access",
-      "architecture"
-    ]
+    "exam": "350-701 SCOR + CCIE Security lab v6.1"
   },
   {
     "slug": "cisco-ccna-cybersecurity",
@@ -155,19 +104,12 @@
     "provider": "Cisco",
     "domainId": "security-operations",
     "profile": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/ccna-cybersecurity/index.html",
-    "syllabus": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/ccna-cybersecurity/index.html",
+    "syllabus": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf",
     "amount": 300,
     "currency": "USD",
     "priceUrl": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/ccna-cybersecurity/index.html",
     "priceNote": "One US exam before tax.",
-    "exam": "200-201 CCNACBR",
-    "topics": [
-      "principles",
-      "monitoring",
-      "traffic",
-      "detection",
-      "incident"
-    ]
+    "exam": "200-201 CCNACBR"
   },
   {
     "slug": "cisco-ccnp-cybersecurity",
@@ -176,19 +118,12 @@
     "provider": "Cisco",
     "domainId": "security-operations",
     "profile": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/ccnp-cybersecurity/index.html",
-    "syllabus": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/ccnp-cybersecurity/index.html",
+    "syllabus": "https://learningcontent.cisco.com/documents/marketing/exam-topics/350-201-CBRCOR-v1.2_02July2025.pdf",
     "amount": 700,
     "currency": "USD",
     "priceUrl": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/ccnp-cybersecurity/index.html",
     "priceNote": "US total before tax for a $400 core exam and one $300 concentration. Additional topics vary by concentration.",
-    "exam": "350-201 CBRCOR + one concentration",
-    "topics": [
-      "principles",
-      "detection",
-      "incident",
-      "remediation",
-      "cloud"
-    ]
+    "exam": "350-201 CBRCOR + one concentration"
   },
   {
     "slug": "cisco-ccnp-security",
@@ -197,19 +132,12 @@
     "provider": "Cisco",
     "domainId": "network-security",
     "profile": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/security/ccnp-security/index.html",
-    "syllabus": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/security/ccnp-security/index.html",
+    "syllabus": "https://learningcontent.cisco.com/documents/marketing/exam-topics/350-701-SCOR-v2.0.pdf",
     "amount": 700,
     "currency": "USD",
     "priceUrl": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/security/ccnp-security/index.html",
     "priceNote": "US total before tax for a $400 core exam and one $300 concentration. Additional topics vary by concentration.",
-    "exam": "350-701 SCOR + one concentration",
-    "topics": [
-      "network",
-      "cloud",
-      "endpoint",
-      "detection",
-      "access"
-    ]
+    "exam": "350-701 SCOR + one concentration"
   },
   {
     "slug": "cisco-ccst-cybersecurity",
@@ -218,20 +146,12 @@
     "provider": "Cisco",
     "domainId": "cybersecurity-foundations",
     "profile": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/support-technician/index.html",
-    "syllabus": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-cybersecurity.html",
+    "syllabus": "https://learningnetwork.cisco.com/s/ccst-cybersecurity-exam-topics",
     "amount": 125,
     "currency": "USD",
     "priceUrl": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-cybersecurity.html",
     "priceNote": "One US exam before tax.",
-    "exam": "100-160",
-    "topics": [
-      "principles",
-      "network",
-      "endpoint",
-      "vuln",
-      "risk",
-      "incident"
-    ]
+    "exam": "100-160"
   },
   {
     "slug": "csa-ccsk",
@@ -245,15 +165,7 @@
     "currency": "USD",
     "priceUrl": "https://cloudsecurityalliance.org/education/ccsk",
     "priceNote": "Exam token covers two attempts over two years.",
-    "exam": "v5",
-    "topics": [
-      "cloud",
-      "cloud-arch",
-      "identity",
-      "data",
-      "compliance",
-      "monitoring"
-    ]
+    "exam": "v5"
   },
   {
     "slug": "csa-cczt",
@@ -267,12 +179,7 @@
     "currency": "USD",
     "priceUrl": "https://cloudsecurityalliance.org/education/cczt",
     "priceNote": "Exam token covers two attempts over two years.",
-    "exam": null,
-    "topics": [
-      "architecture",
-      "zero-trust",
-      "network"
-    ]
+    "exam": null
   },
   {
     "slug": "csa-taise",
@@ -286,15 +193,7 @@
     "currency": "USD",
     "priceUrl": "https://cloudsecurityalliance.org/education/taise",
     "priceNote": "Training bundle with two exam attempts.",
-    "exam": null,
-    "topics": [
-      "ai",
-      "ai-risk",
-      "ai-governance",
-      "privacy",
-      "compliance",
-      "cloud"
-    ]
+    "exam": null
   },
   {
     "slug": "comptia-cysa-plus",
@@ -308,15 +207,7 @@
     "currency": "USD",
     "priceUrl": "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4/#buy-now",
     "priceNote": "US single-exam voucher. Training and retake assurance are excluded.",
-    "exam": "CS0-004",
-    "topics": [
-      "detection",
-      "monitoring",
-      "vuln",
-      "remediation",
-      "incident",
-      "reporting"
-    ]
+    "exam": "CS0-004"
   },
   {
     "slug": "comptia-pentest-plus",
@@ -330,15 +221,7 @@
     "currency": "USD",
     "priceUrl": "https://www.comptia.org/en-us/certifications/pentest/#buy-now",
     "priceNote": "US single-exam voucher. Training and retake assurance are excluded.",
-    "exam": "PT0-003",
-    "topics": [
-      "pentest",
-      "testing",
-      "web",
-      "vuln",
-      "remediation",
-      "reporting"
-    ]
+    "exam": "PT0-003"
   },
   {
     "slug": "comptia-secai-plus",
@@ -352,15 +235,7 @@
     "currency": "USD",
     "priceUrl": "https://www.comptia.org/en-us/certifications/secai/#buy-now",
     "priceNote": "US single-exam voucher. Training and retake assurance are excluded.",
-    "exam": "CY0-001",
-    "topics": [
-      "ai",
-      "ai-governance",
-      "controls",
-      "data",
-      "incident",
-      "devsecops"
-    ]
+    "exam": "CY0-001"
   },
   {
     "slug": "comptia-security-plus",
@@ -374,15 +249,7 @@
     "currency": "USD",
     "priceUrl": "https://www.comptia.org/en-us/certifications/security/v8/#buy-now",
     "priceNote": "US single-exam voucher. Training and retake assurance are excluded.",
-    "exam": "SY0-801",
-    "topics": [
-      "controls",
-      "access",
-      "crypto",
-      "vuln",
-      "incident",
-      "risk"
-    ]
+    "exam": "SY0-801"
   },
   {
     "slug": "comptia-securityx",
@@ -396,15 +263,7 @@
     "currency": "USD",
     "priceUrl": "https://www.comptia.org/en-us/certifications/securityx/#buy-now",
     "priceNote": "US single-exam voucher. Training and retake assurance are excluded.",
-    "exam": "CAS-005",
-    "topics": [
-      "architecture",
-      "threat-model",
-      "cloud",
-      "risk",
-      "crypto",
-      "incident"
-    ]
+    "exam": "CAS-005"
   },
   {
     "slug": "cyberdefenders-ccdl1",
@@ -418,15 +277,7 @@
     "currency": "USD",
     "priceUrl": "https://cyberdefenders.org/pricing/",
     "priceNote": "One-time bundle with four months of training and labs, plus two exam attempts. Exam-only pricing may differ.",
-    "exam": null,
-    "topics": [
-      "triage",
-      "detection",
-      "logs",
-      "reporting",
-      "forensics",
-      "evidence"
-    ]
+    "exam": null
   },
   {
     "slug": "cyberdefenders-ccdl2",
@@ -440,15 +291,7 @@
     "currency": "USD",
     "priceUrl": "https://cyberdefenders.org/pricing/",
     "priceNote": "One-time bundle with four months of training and labs, plus two exam attempts. Exam-only pricing may differ.",
-    "exam": null,
-    "topics": [
-      "hunting",
-      "forensics",
-      "evidence",
-      "traffic",
-      "logs",
-      "detection"
-    ]
+    "exam": null
   },
   {
     "slug": "elastic-siem-analyst",
@@ -457,17 +300,12 @@
     "provider": "Elastic",
     "domainId": "security-operations",
     "profile": "https://www.elastic.co/training/elastic-certified-siem-analyst-exam",
-    "syllabus": "https://www.elastic.co/training/elastic-certified-siem-analyst-exam",
+    "syllabus": "https://www.elastic.co/cn/training/elastic-certified-siem-analyst-exam",
     "amount": 400,
     "currency": "USD",
     "priceUrl": "https://www.elastic.co/training/certification/faq",
     "priceNote": "Single exam attempt. Training is optional.",
-    "exam": "Elasticsearch 8.15",
-    "topics": [
-      "monitoring",
-      "detection",
-      "triage"
-    ]
+    "exam": "Elasticsearch 8.15"
   },
   {
     "slug": "giac-gaips",
@@ -481,15 +319,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "ai",
-      "ai-risk",
-      "llm",
-      "threat-model",
-      "devsecops",
-      "supply-chain"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gawn",
@@ -503,13 +333,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "wifi-test",
-      "wireless",
-      "protocols",
-      "traffic"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gccc",
@@ -523,15 +347,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "controls",
-      "governance",
-      "vuln",
-      "data",
-      "access",
-      "incident"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gcda",
@@ -545,13 +361,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "monitoring",
-      "logs",
-      "detection",
-      "protocols"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gcfa",
@@ -565,13 +375,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "forensics",
-      "evidence",
-      "detection",
-      "incident"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gcfe",
@@ -585,12 +389,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "forensics",
-      "evidence",
-      "logs"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gcfr",
@@ -604,15 +403,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "forensics",
-      "evidence",
-      "cloud",
-      "logs",
-      "detection",
-      "incident"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gcia",
@@ -626,13 +417,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "traffic",
-      "protocols",
-      "detection",
-      "forensics"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gcih",
@@ -646,15 +431,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "incident",
-      "detection",
-      "logs",
-      "malware",
-      "traffic",
-      "endpoint"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gcld",
@@ -668,15 +445,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "cloud",
-      "access",
-      "network",
-      "data",
-      "monitoring",
-      "compliance"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gcsa",
@@ -690,15 +459,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "devsecops",
-      "cloud",
-      "containers",
-      "supply-chain",
-      "compliance",
-      "remediation"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gctd",
@@ -712,15 +473,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "cloud",
-      "monitoring",
-      "detection",
-      "logs",
-      "intel",
-      "vuln"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gcti",
@@ -734,12 +487,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "intel",
-      "malware",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gdsa",
@@ -753,15 +501,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "architecture",
-      "cloud-arch",
-      "network",
-      "firewalls",
-      "endpoint",
-      "data"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gfact",
@@ -775,14 +515,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "principles",
-      "protocols",
-      "access",
-      "crypto",
-      "forensics"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gicsp",
@@ -796,15 +529,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "ot",
-      "ot-risk",
-      "hardening",
-      "architecture",
-      "protocols",
-      "threat-model"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gisf",
@@ -818,15 +543,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "principles",
-      "network",
-      "risk",
-      "data",
-      "identity",
-      "crypto"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gmon",
@@ -840,15 +557,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "monitoring",
-      "detection",
-      "network",
-      "firewalls",
-      "vuln",
-      "hardening"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gpcs",
@@ -862,13 +571,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "cloud",
-      "access",
-      "identity",
-      "data"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gpen",
@@ -882,13 +585,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "pentest",
-      "vuln",
-      "testing",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-grid",
@@ -902,15 +599,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "ot",
-      "incident",
-      "detection",
-      "monitoring",
-      "hunting",
-      "intel"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gsec",
@@ -924,15 +613,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "network",
-      "access",
-      "endpoint",
-      "crypto",
-      "incident",
-      "logs"
-    ]
+    "exam": null
   },
   {
     "slug": "giac-gweb",
@@ -946,15 +627,7 @@
     "currency": "USD",
     "priceUrl": "https://www.giac.org/pricing",
     "priceNote": "One certification attempt before sales tax. Training and retakes are separate.",
-    "exam": null,
-    "topics": [
-      "web",
-      "api",
-      "authentication",
-      "access",
-      "threat-model",
-      "crypto"
-    ]
+    "exam": null
   },
   {
     "slug": "google-cloud-security-engineer",
@@ -968,15 +641,7 @@
     "currency": "USD",
     "priceUrl": "https://cloud.google.com/learn/certification/cloud-security-engineer",
     "priceNote": "Standard exam registration fee before applicable tax.",
-    "exam": null,
-    "topics": [
-      "cloud",
-      "access",
-      "data",
-      "network",
-      "monitoring",
-      "compliance"
-    ]
+    "exam": null
   },
   {
     "slug": "google-security-operations-engineer",
@@ -990,15 +655,7 @@
     "currency": "USD",
     "priceUrl": "https://cloud.google.com/learn/certification/security-operations-engineer",
     "priceNote": "Standard exam registration fee before applicable tax.",
-    "exam": null,
-    "topics": [
-      "hunting",
-      "logs",
-      "detection",
-      "incident",
-      "monitoring",
-      "intel"
-    ]
+    "exam": null
   },
   {
     "slug": "htb-cape",
@@ -1012,13 +669,7 @@
     "currency": "USD",
     "priceUrl": "https://help.hackthebox.com/en/articles/13677074-academy-subscriptions",
     "priceNote": "Voucher only. Required Academy path access may cost extra.",
-    "exam": null,
-    "topics": [
-      "ad-review",
-      "pentest",
-      "vuln",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "htb-cdep",
@@ -1032,14 +683,7 @@
     "currency": "USD",
     "priceUrl": "https://help.hackthebox.com/en/articles/13677074-academy-subscriptions",
     "priceNote": "Voucher only. Required Academy path access may cost extra.",
-    "exam": null,
-    "topics": [
-      "detection",
-      "monitoring",
-      "logs",
-      "reporting",
-      "malware"
-    ]
+    "exam": null
   },
   {
     "slug": "htb-cdsa",
@@ -1053,15 +697,7 @@
     "currency": "USD",
     "priceUrl": "https://help.hackthebox.com/en/articles/13677074-academy-subscriptions",
     "priceNote": "Voucher only. Required Academy path access may cost extra.",
-    "exam": null,
-    "topics": [
-      "monitoring",
-      "logs",
-      "detection",
-      "forensics",
-      "reporting",
-      "traffic"
-    ]
+    "exam": null
   },
   {
     "slug": "htb-cjca",
@@ -1075,12 +711,7 @@
     "currency": "USD",
     "priceUrl": "https://help.hackthebox.com/en/articles/13677074-academy-subscriptions",
     "priceNote": "Voucher only. Required Academy path access may cost extra.",
-    "exam": null,
-    "topics": [
-      "vuln",
-      "detection",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "htb-coae",
@@ -1094,14 +725,7 @@
     "currency": "USD",
     "priceUrl": "https://help.hackthebox.com/en/articles/13677074-academy-subscriptions",
     "priceNote": "Voucher only. Required Academy path access may cost extra.",
-    "exam": null,
-    "topics": [
-      "ai",
-      "ai-testing",
-      "vuln",
-      "privacy",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "htb-cpts",
@@ -1115,13 +739,7 @@
     "currency": "USD",
     "priceUrl": "https://help.hackthebox.com/en/articles/13677074-academy-subscriptions",
     "priceNote": "Voucher only. Required Academy path access may cost extra.",
-    "exam": null,
-    "topics": [
-      "pentest",
-      "vuln",
-      "risk",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "htb-cwee",
@@ -1135,14 +753,7 @@
     "currency": "USD",
     "priceUrl": "https://help.hackthebox.com/en/articles/13677074-academy-subscriptions",
     "priceNote": "Voucher only. Required Academy path access may cost extra.",
-    "exam": null,
-    "topics": [
-      "web",
-      "pentest",
-      "code-review",
-      "vuln",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "htb-cwes",
@@ -1156,13 +767,7 @@
     "currency": "USD",
     "priceUrl": "https://help.hackthebox.com/en/articles/13677074-academy-subscriptions",
     "priceNote": "Voucher only. Required Academy path access may cost extra.",
-    "exam": null,
-    "topics": [
-      "web",
-      "pentest",
-      "vuln",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "htb-cwpe",
@@ -1176,12 +781,7 @@
     "currency": "USD",
     "priceUrl": "https://help.hackthebox.com/en/articles/13677074-academy-subscriptions",
     "priceNote": "Voucher only. Required Academy path access may cost extra.",
-    "exam": null,
-    "topics": [
-      "wifi-test",
-      "pentest",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "hashicorp-vault-advanced",
@@ -1195,14 +795,7 @@
     "currency": "USD",
     "priceUrl": "https://developer.hashicorp.com/certifications/vault-advanced",
     "priceNote": "Before local taxes and fees. One free retake included.",
-    "exam": "Vault 1.16",
-    "topics": [
-      "access",
-      "authentication",
-      "data",
-      "hardening",
-      "monitoring"
-    ]
+    "exam": "Vault 1.16"
   },
   {
     "slug": "hashicorp-vault-associate",
@@ -1216,13 +809,7 @@
     "currency": "USD",
     "priceUrl": "https://developer.hashicorp.com/certifications/vault-associate",
     "priceNote": "Before local taxes and fees. One exam attempt.",
-    "exam": "003 · Vault 1.19",
-    "topics": [
-      "access",
-      "authentication",
-      "data",
-      "crypto"
-    ]
+    "exam": "003 · Vault 1.19"
   },
   {
     "slug": "iapp-aigp",
@@ -1231,17 +818,12 @@
     "provider": "IAPP",
     "domainId": "ai-security",
     "profile": "https://iapp.org/certify/aigp",
-    "syllabus": "https://iapp.org/certify/aigp",
+    "syllabus": "https://assets.contentstack.io/v3/assets/bltd4dd5b2d705252bc/blt0d33152fd20bc134/AIGP_Cert%20BOK.pdf",
     "amount": 799,
     "currency": "USD",
     "priceUrl": "https://store.iapp.org/aigp-exam/",
     "priceNote": "Nonmember exam with initial maintenance included. Members pay $649.",
-    "exam": null,
-    "topics": [
-      "ai-governance",
-      "ai-risk",
-      "compliance"
-    ]
+    "exam": null
   },
   {
     "slug": "iapp-cipm",
@@ -1250,17 +832,12 @@
     "provider": "IAPP",
     "domainId": "data-security-privacy",
     "profile": "https://iapp.org/certify/cipm",
-    "syllabus": "https://iapp.org/certify/cipm",
+    "syllabus": "https://assets.contentstack.io/v3/assets/bltd4dd5b2d705252bc/blt39d7942c0a9a9f0f/CIPM_BoK_EBP.pdf",
     "amount": 550,
     "currency": "USD",
     "priceUrl": "https://store.iapp.org/cipm-exam/",
     "priceNote": "Exam only. First-time nonmembers pay an additional $250 activation fee shared across IAPP credentials.",
-    "exam": null,
-    "topics": [
-      "privacy-program",
-      "privacy",
-      "governance"
-    ]
+    "exam": null
   },
   {
     "slug": "iapp-cipp-e",
@@ -1269,17 +846,12 @@
     "provider": "IAPP",
     "domainId": "data-security-privacy",
     "profile": "https://iapp.org/certify/cippe",
-    "syllabus": "https://iapp.org/certify/cippe",
+    "syllabus": "https://assets.contentstack.io/v3/assets/bltd4dd5b2d705252bc/blte39ae9567661b3d2/IAPP_Training-CIPPE_BOK.pdf",
     "amount": 550,
     "currency": "USD",
     "priceUrl": "https://store.iapp.org/cipp-e-exam/",
     "priceNote": "Exam only. First-time nonmembers pay an additional $250 activation fee shared across IAPP credentials.",
-    "exam": null,
-    "topics": [
-      "privacy",
-      "compliance",
-      "eu-privacy"
-    ]
+    "exam": null
   },
   {
     "slug": "iapp-cipp-us",
@@ -1288,17 +860,12 @@
     "provider": "IAPP",
     "domainId": "data-security-privacy",
     "profile": "https://iapp.org/certify/cippus",
-    "syllabus": "https://iapp.org/certify/cippus",
+    "syllabus": "https://assets.contentstack.io/v3/assets/bltd4dd5b2d705252bc/blt5ce0594463e20917/IAPP_Training-CIPPUS_BOK.pdf",
     "amount": 550,
     "currency": "USD",
     "priceUrl": "https://store.iapp.org/cipp-us-exam/",
     "priceNote": "Exam only. First-time nonmembers pay an additional $250 activation fee shared across IAPP credentials.",
-    "exam": null,
-    "topics": [
-      "privacy",
-      "compliance",
-      "us-privacy"
-    ]
+    "exam": null
   },
   {
     "slug": "iapp-cipt",
@@ -1307,17 +874,12 @@
     "provider": "IAPP",
     "domainId": "data-security-privacy",
     "profile": "https://iapp.org/certify/cipt",
-    "syllabus": "https://iapp.org/certify/cipt",
+    "syllabus": "https://assets.contentstack.io/v3/assets/bltd4dd5b2d705252bc/bltc8fa2a80f94fbe6e/IAPP_Training-CIPT_BOK.pdf",
     "amount": 550,
     "currency": "USD",
     "priceUrl": "https://store.iapp.org/cipt-exam/",
     "priceNote": "Exam only. First-time nonmembers pay an additional $250 activation fee shared across IAPP credentials.",
-    "exam": null,
-    "topics": [
-      "privacy",
-      "data",
-      "sdlc"
-    ]
+    "exam": null
   },
   {
     "slug": "isaca-aaia",
@@ -1331,14 +893,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isaca.org/credentialing/aaia",
     "priceNote": "Nonmember exam fee. Members pay $459. The $50 application fee is separate. A qualifying designation is required.",
-    "exam": null,
-    "topics": [
-      "ai-governance",
-      "ai-risk",
-      "audit",
-      "compliance",
-      "controls"
-    ]
+    "exam": null
   },
   {
     "slug": "isaca-aair",
@@ -1352,15 +907,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isaca.org/credentialing/aair",
     "priceNote": "Nonmember exam fee. Members pay $459. The $50 application fee is separate. A qualifying designation is required.",
-    "exam": null,
-    "topics": [
-      "ai-governance",
-      "ai-risk",
-      "ai",
-      "compliance",
-      "controls",
-      "supply-chain"
-    ]
+    "exam": null
   },
   {
     "slug": "isaca-aaism",
@@ -1374,15 +921,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isaca.org/credentialing/aaism",
     "priceNote": "Nonmember exam fee. Members pay $459. The $50 application fee is separate. An active CISM or CISSP is required.",
-    "exam": null,
-    "topics": [
-      "ai-governance",
-      "ai-risk",
-      "ai",
-      "ai-testing",
-      "controls",
-      "incident"
-    ]
+    "exam": null
   },
   {
     "slug": "isaca-ccoa",
@@ -1396,15 +935,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isaca.org/credentialing/ccoa",
     "priceNote": "Nonmember exam fee. Members pay $399. The $50 application fee is separate.",
-    "exam": null,
-    "topics": [
-      "monitoring",
-      "detection",
-      "logs",
-      "triage",
-      "incident",
-      "containment"
-    ]
+    "exam": null
   },
   {
     "slug": "isaca-cdpse",
@@ -1418,15 +949,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isaca.org/credentialing/cdpse",
     "priceNote": "Nonmember exam fee. Members pay $575. The $50 application fee is separate.",
-    "exam": null,
-    "topics": [
-      "privacy",
-      "data",
-      "controls",
-      "risk",
-      "compliance",
-      "governance"
-    ]
+    "exam": null
   },
   {
     "slug": "isaca-cgeit",
@@ -1440,13 +963,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isaca.org/credentialing/cgeit",
     "priceNote": "Nonmember exam fee. Members pay $575. The $50 application fee is separate.",
-    "exam": null,
-    "topics": [
-      "governance",
-      "risk",
-      "compliance",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "isaca-cisa",
@@ -1460,15 +977,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isaca.org/credentialing/cisa",
     "priceNote": "Nonmember exam fee. Members pay $575. The $50 application fee is separate.",
-    "exam": null,
-    "topics": [
-      "audit",
-      "governance",
-      "continuity",
-      "controls",
-      "compliance",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "isaca-cism",
@@ -1482,15 +991,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isaca.org/credentialing/cism",
     "priceNote": "Nonmember exam fee. Members pay $575. The $50 application fee is separate.",
-    "exam": null,
-    "topics": [
-      "management",
-      "governance",
-      "risk",
-      "controls",
-      "incident",
-      "continuity"
-    ]
+    "exam": null
   },
   {
     "slug": "isaca-crisc",
@@ -1504,14 +1005,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isaca.org/credentialing/crisc",
     "priceNote": "Nonmember exam fee. Members pay $575. The $50 application fee is separate.",
-    "exam": null,
-    "topics": [
-      "governance",
-      "risk",
-      "controls",
-      "reporting",
-      "compliance"
-    ]
+    "exam": null
   },
   {
     "slug": "isc2-cc",
@@ -1525,15 +1019,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isc2.org/register-for-exam/isc2-exam-pricing",
     "priceNote": "US exam fee before tax. Annual maintenance is $50 for CC-only holders.",
-    "exam": "Outline effective 2026-09-01",
-    "topics": [
-      "principles",
-      "governance",
-      "identity",
-      "access",
-      "network",
-      "incident"
-    ]
+    "exam": "Outline effective 2026-09-01"
   },
   {
     "slug": "isc2-ccsp",
@@ -1547,15 +1033,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isc2.org/register-for-exam/isc2-exam-pricing",
     "priceNote": "US exam fee before tax. Annual maintenance is $135 across ISC2 certifications, payable before award.",
-    "exam": "Outline effective 2026-08-01",
-    "topics": [
-      "cloud",
-      "cloud-arch",
-      "data",
-      "controls",
-      "identity",
-      "continuity"
-    ]
+    "exam": "Outline effective 2026-08-01"
   },
   {
     "slug": "isc2-cgrc",
@@ -1569,15 +1047,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isc2.org/register-for-exam/isc2-exam-pricing",
     "priceNote": "US exam fee before tax. Annual maintenance is $135 across ISC2 certifications, payable before award.",
-    "exam": "Outline effective 2024-06-15",
-    "topics": [
-      "governance",
-      "risk",
-      "controls",
-      "audit",
-      "compliance",
-      "reporting"
-    ]
+    "exam": "Outline effective 2024-06-15"
   },
   {
     "slug": "isc2-cissp",
@@ -1591,15 +1061,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isc2.org/register-for-exam/isc2-exam-pricing",
     "priceNote": "US exam fee before tax. Annual maintenance is $135 across ISC2 certifications, payable before award.",
-    "exam": "Outline effective 2024-04-15",
-    "topics": [
-      "governance",
-      "risk",
-      "architecture",
-      "network",
-      "identity",
-      "sdlc"
-    ]
+    "exam": "Outline effective 2024-04-15"
   },
   {
     "slug": "isc2-csslp",
@@ -1613,15 +1075,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isc2.org/register-for-exam/isc2-exam-pricing",
     "priceNote": "US exam fee before tax. Annual maintenance is $135 across ISC2 certifications, payable before award.",
-    "exam": "Outline effective 2023-09-15",
-    "topics": [
-      "sdlc",
-      "architecture",
-      "threat-model",
-      "secure-code",
-      "testing",
-      "devsecops"
-    ]
+    "exam": "Outline effective 2023-09-15"
   },
   {
     "slug": "isc2-issap",
@@ -1635,15 +1089,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isc2.org/register-for-exam/isc2-exam-pricing",
     "priceNote": "US exam fee before tax. Annual maintenance is $135 across ISC2 certifications, payable before award.",
-    "exam": "Outline effective 2025-08-01",
-    "topics": [
-      "architecture",
-      "crypto",
-      "identity",
-      "authentication",
-      "access",
-      "compliance"
-    ]
+    "exam": "Outline effective 2025-08-01"
   },
   {
     "slug": "isc2-issep",
@@ -1657,14 +1103,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isc2.org/register-for-exam/isc2-exam-pricing",
     "priceNote": "US exam fee before tax. Annual maintenance is $135 across ISC2 certifications, payable before award.",
-    "exam": "Outline effective 2025-08-01",
-    "topics": [
-      "principles",
-      "architecture",
-      "risk",
-      "sdlc",
-      "testing"
-    ]
+    "exam": "Outline effective 2025-08-01"
   },
   {
     "slug": "isc2-issmp",
@@ -1678,15 +1117,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isc2.org/register-for-exam/isc2-exam-pricing",
     "priceNote": "US exam fee before tax. Annual maintenance is $135 across ISC2 certifications, payable before award.",
-    "exam": "Outline effective 2025-08-01",
-    "topics": [
-      "management",
-      "governance",
-      "risk",
-      "supply-chain",
-      "incident",
-      "continuity"
-    ]
+    "exam": "Outline effective 2025-08-01"
   },
   {
     "slug": "isc2-sscp",
@@ -1700,15 +1131,7 @@
     "currency": "USD",
     "priceUrl": "https://www.isc2.org/register-for-exam/isc2-exam-pricing",
     "priceNote": "US exam fee before tax. Annual maintenance is $135 across ISC2 certifications, payable before award.",
-    "exam": "Outline effective 2025-10-01",
-    "topics": [
-      "access",
-      "monitoring",
-      "incident",
-      "crypto",
-      "network",
-      "endpoint"
-    ]
+    "exam": "Outline effective 2025-10-01"
   },
   {
     "slug": "lf-cks",
@@ -1722,15 +1145,7 @@
     "currency": "USD",
     "priceUrl": "https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/",
     "priceNote": "Exam and one retake. Passing the separately priced CKA exam is required first.",
-    "exam": null,
-    "topics": [
-      "containers",
-      "hardening",
-      "access",
-      "monitoring",
-      "supply-chain",
-      "network"
-    ]
+    "exam": null
   },
   {
     "slug": "lf-kcsa",
@@ -1744,15 +1159,7 @@
     "currency": "USD",
     "priceUrl": "https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/",
     "priceNote": "Exam only, including one retake.",
-    "exam": null,
-    "topics": [
-      "containers",
-      "cloud",
-      "segmentation",
-      "authentication",
-      "threat-model",
-      "supply-chain"
-    ]
+    "exam": null
   },
   {
     "slug": "microsoft-sc-100",
@@ -1766,15 +1173,7 @@
     "currency": "USD",
     "priceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/cybersecurity-architect-expert/",
     "priceNote": "US exam fee only. An eligible Microsoft associate certification is also required.",
-    "exam": "SC-100",
-    "topics": [
-      "architecture",
-      "cloud-arch",
-      "identity",
-      "compliance",
-      "network",
-      "data"
-    ]
+    "exam": "SC-100"
   },
   {
     "slug": "microsoft-sc-200",
@@ -1783,19 +1182,12 @@
     "provider": "Microsoft",
     "domainId": "security-operations",
     "profile": "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/",
-    "syllabus": "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/",
+    "syllabus": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
     "amount": 165,
     "currency": "USD",
     "priceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/",
     "priceNote": "US exam fee. Regional pricing and taxes may vary.",
-    "exam": "SC-200",
-    "topics": [
-      "monitoring",
-      "triage",
-      "incident",
-      "hunting",
-      "detection"
-    ]
+    "exam": "SC-200"
   },
   {
     "slug": "microsoft-sc-300",
@@ -1809,13 +1201,7 @@
     "currency": "USD",
     "priceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/",
     "priceNote": "US exam fee. Regional pricing and taxes may vary.",
-    "exam": "SC-300",
-    "topics": [
-      "identity",
-      "authentication",
-      "access",
-      "governance"
-    ]
+    "exam": "SC-300"
   },
   {
     "slug": "microsoft-sc-401",
@@ -1829,14 +1215,7 @@
     "currency": "USD",
     "priceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/information-security-administrator/",
     "priceNote": "US exam fee. Regional pricing and taxes may vary.",
-    "exam": "SC-401",
-    "topics": [
-      "data",
-      "risk",
-      "governance",
-      "monitoring",
-      "incident"
-    ]
+    "exam": "SC-401"
   },
   {
     "slug": "microsoft-sc-500",
@@ -1850,15 +1229,7 @@
     "currency": "USD",
     "priceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/",
     "priceNote": "US exam fee. Regional pricing and taxes may vary.",
-    "exam": "SC-500",
-    "topics": [
-      "cloud",
-      "ai-risk",
-      "access",
-      "data",
-      "network",
-      "compliance"
-    ]
+    "exam": "SC-500"
   },
   {
     "slug": "microsoft-sc-900",
@@ -1872,14 +1243,7 @@
     "currency": "USD",
     "priceUrl": "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/",
     "priceNote": "US exam fee. Regional pricing and taxes may vary.",
-    "exam": "SC-900",
-    "topics": [
-      "principles",
-      "compliance",
-      "identity",
-      "authentication",
-      "access"
-    ]
+    "exam": "SC-900"
   },
   {
     "slug": "offsec-oscp-plus",
@@ -1888,19 +1252,12 @@
     "provider": "OffSec",
     "domainId": "penetration-testing",
     "profile": "https://www.offsec.com/courses/pen-200/",
-    "syllabus": "https://www.offsec.com/courses/pen-200/",
+    "syllabus": "https://manage.offsec.com/app/uploads/2026/03/PEN-200_Syllabus.pdf",
     "amount": 1699,
     "currency": "USD",
     "priceUrl": "https://www.offsec.com/products/oscp-plus/",
     "priceNote": "Standalone exam with two attempts in 90 days. No training.",
-    "exam": "PEN-200 (course ID)",
-    "topics": [
-      "pentest",
-      "vuln",
-      "ad-review",
-      "web",
-      "reporting"
-    ]
+    "exam": "PEN-200 (course ID)"
   },
   {
     "slug": "offsec-osda",
@@ -1909,20 +1266,12 @@
     "provider": "OffSec",
     "domainId": "security-operations",
     "profile": "https://www.offsec.com/courses/soc-200/",
-    "syllabus": "https://www.offsec.com/courses/soc-200/",
+    "syllabus": "https://manage.offsec.com/app/uploads/2026/03/SOC-200_Syllabus.pdf",
     "amount": 1749,
     "currency": "USD",
     "priceUrl": "https://www.offsec.com/courses/soc-200/",
     "priceNote": "Course and certification bundle with one exam attempt. Includes training and labs.",
-    "exam": "SOC-200 (course ID)",
-    "topics": [
-      "monitoring",
-      "logs",
-      "detection",
-      "triage",
-      "intel",
-      "malware"
-    ]
+    "exam": "SOC-200 (course ID)"
   },
   {
     "slug": "offsec-osed",
@@ -1931,17 +1280,12 @@
     "provider": "OffSec",
     "domainId": "penetration-testing",
     "profile": "https://www.offsec.com/courses/exp-301/",
-    "syllabus": "https://www.offsec.com/courses/exp-301/",
+    "syllabus": "https://manage.offsec.com/app/uploads/2026/03/EXP-301_Syllabus.pdf",
     "amount": 1749,
     "currency": "USD",
     "priceUrl": "https://www.offsec.com/courses/exp-301/",
     "priceNote": "Course and certification bundle with one exam attempt. Includes training and labs.",
-    "exam": "EXP-301 (course ID)",
-    "topics": [
-      "vuln",
-      "reverse",
-      "reporting"
-    ]
+    "exam": "EXP-301 (course ID)"
   },
   {
     "slug": "offsec-osep",
@@ -1950,18 +1294,12 @@
     "provider": "OffSec",
     "domainId": "penetration-testing",
     "profile": "https://www.offsec.com/courses/pen-300/",
-    "syllabus": "https://www.offsec.com/courses/pen-300/",
+    "syllabus": "https://manage.offsec.com/app/uploads/2026/03/PEN-300_Syllabus.pdf",
     "amount": 1749,
     "currency": "USD",
     "priceUrl": "https://www.offsec.com/courses/pen-300/",
     "priceNote": "Course and certification bundle with one exam attempt. Includes training and labs.",
-    "exam": "PEN-300 (course ID)",
-    "topics": [
-      "ad-review",
-      "pentest",
-      "vuln",
-      "reporting"
-    ]
+    "exam": "PEN-300 (course ID)"
   },
   {
     "slug": "offsec-oswa",
@@ -1970,18 +1308,12 @@
     "provider": "OffSec",
     "domainId": "application-security",
     "profile": "https://www.offsec.com/courses/web-200/",
-    "syllabus": "https://www.offsec.com/courses/web-200/",
+    "syllabus": "https://manage.offsec.com/app/uploads/2026/03/WEB-200_Syllabus.pdf",
     "amount": 1749,
     "currency": "USD",
     "priceUrl": "https://www.offsec.com/courses/web-200/",
     "priceNote": "Course and certification bundle with one exam attempt. Includes training and labs.",
-    "exam": "WEB-200 (course ID)",
-    "topics": [
-      "web",
-      "pentest",
-      "vuln",
-      "reporting"
-    ]
+    "exam": "WEB-200 (course ID)"
   },
   {
     "slug": "offsec-oswe",
@@ -1990,19 +1322,12 @@
     "provider": "OffSec",
     "domainId": "application-security",
     "profile": "https://www.offsec.com/courses/web-300/",
-    "syllabus": "https://www.offsec.com/courses/web-300/",
+    "syllabus": "https://manage.offsec.com/app/uploads/2026/03/WEB-300_Syllabus.pdf",
     "amount": 1749,
     "currency": "USD",
     "priceUrl": "https://www.offsec.com/courses/web-300/",
     "priceNote": "Course and certification bundle with one exam attempt. Includes training and labs.",
-    "exam": "WEB-300 (course ID)",
-    "topics": [
-      "web",
-      "code-review",
-      "pentest",
-      "vuln",
-      "reporting"
-    ]
+    "exam": "WEB-300 (course ID)"
   },
   {
     "slug": "qualys-endpoint-detection-and-response",
@@ -2016,13 +1341,7 @@
     "currency": "USD",
     "priceUrl": "https://docs.qualys.com/en/vm/latest/getting_started/support.htm",
     "priceNote": "Free self-paced product certification course. Qualys Academy registration required.",
-    "exam": null,
-    "topics": [
-      "endpoint",
-      "monitoring",
-      "detection",
-      "hunting"
-    ]
+    "exam": null
   },
   {
     "slug": "qualys-policy-audit",
@@ -2036,13 +1355,7 @@
     "currency": "USD",
     "priceUrl": "https://docs.qualys.com/en/vm/latest/getting_started/support.htm",
     "priceNote": "Free self-paced product certification course. Qualys Academy registration required.",
-    "exam": null,
-    "topics": [
-      "controls",
-      "audit",
-      "compliance",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "qualys-vmdr",
@@ -2056,13 +1369,7 @@
     "currency": "USD",
     "priceUrl": "https://docs.qualys.com/en/vm/latest/getting_started/support.htm",
     "priceNote": "Free self-paced product certification course. Qualys Academy registration required.",
-    "exam": null,
-    "topics": [
-      "vuln",
-      "remediation",
-      "reporting",
-      "access"
-    ]
+    "exam": null
   },
   {
     "slug": "splunk-cybersecurity-defense-analyst",
@@ -2076,15 +1383,7 @@
     "currency": "USD",
     "priceUrl": "https://www.splunk.com/en_us/training/certification-track/splunk-certified-cybersecurity-defense-analyst.html",
     "priceNote": "Single exam attempt. No prerequisite exams.",
-    "exam": null,
-    "topics": [
-      "principles",
-      "intel",
-      "monitoring",
-      "triage",
-      "detection",
-      "hunting"
-    ]
+    "exam": null
   },
   {
     "slug": "tcm-papa",
@@ -2098,13 +1397,7 @@
     "currency": "USD",
     "priceUrl": "https://certifications.tcm-sec.com/papa/",
     "priceNote": "Standard voucher with training access and one free retake.",
-    "exam": null,
-    "topics": [
-      "ai",
-      "ai-testing",
-      "pentest",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "tcm-pipa",
@@ -2118,12 +1411,7 @@
     "currency": "USD",
     "priceUrl": "https://certifications.tcm-sec.com/pipa/",
     "priceNote": "Standard voucher with training access and one free retake.",
-    "exam": null,
-    "topics": [
-      "firmware",
-      "vuln",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "tcm-pjpt",
@@ -2137,12 +1425,7 @@
     "currency": "USD",
     "priceUrl": "https://certifications.tcm-sec.com/pjpt/",
     "priceNote": "Standard voucher with training access and one free retake.",
-    "exam": null,
-    "topics": [
-      "ad-review",
-      "pentest",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "tcm-pmpa",
@@ -2156,13 +1439,7 @@
     "currency": "USD",
     "priceUrl": "https://certifications.tcm-sec.com/pmpa/",
     "priceNote": "Standard voucher with training access and one free retake.",
-    "exam": null,
-    "topics": [
-      "mobile-test",
-      "web",
-      "pentest",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "tcm-pmrp",
@@ -2176,13 +1453,7 @@
     "currency": "USD",
     "priceUrl": "https://certifications.tcm-sec.com/pmrp/",
     "priceNote": "Standard voucher with training access and one free retake.",
-    "exam": null,
-    "topics": [
-      "malware",
-      "detection",
-      "reporting",
-      "reverse"
-    ]
+    "exam": null
   },
   {
     "slug": "tcm-pnpt",
@@ -2196,13 +1467,7 @@
     "currency": "USD",
     "priceUrl": "https://certifications.tcm-sec.com/pnpt/",
     "priceNote": "Standard voucher with training access and one free retake.",
-    "exam": null,
-    "topics": [
-      "ad-review",
-      "pentest",
-      "osint",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "tcm-porp",
@@ -2216,11 +1481,7 @@
     "currency": "USD",
     "priceUrl": "https://certifications.tcm-sec.com/porp/",
     "priceNote": "Standard voucher with training access and one free retake.",
-    "exam": null,
-    "topics": [
-      "osint",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "tcm-psaa",
@@ -2234,15 +1495,7 @@
     "currency": "USD",
     "priceUrl": "https://certifications.tcm-sec.com/psaa/",
     "priceNote": "Standard voucher with training access and one free retake.",
-    "exam": null,
-    "topics": [
-      "monitoring",
-      "detection",
-      "traffic",
-      "response-analysis",
-      "reporting",
-      "forensics"
-    ]
+    "exam": null
   },
   {
     "slug": "tcm-psap",
@@ -2256,14 +1509,7 @@
     "currency": "USD",
     "priceUrl": "https://certifications.tcm-sec.com/psap/",
     "priceNote": "Standard voucher with training access and one free retake.",
-    "exam": null,
-    "topics": [
-      "hunting",
-      "evidence",
-      "forensics",
-      "response-analysis",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "tcm-pwpa",
@@ -2277,12 +1523,7 @@
     "currency": "USD",
     "priceUrl": "https://certifications.tcm-sec.com/pwpa/",
     "priceNote": "Standard voucher with training access and one free retake.",
-    "exam": null,
-    "topics": [
-      "web",
-      "pentest",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "tcm-pwpe",
@@ -2296,13 +1537,7 @@
     "currency": "USD",
     "priceUrl": "https://certifications.tcm-sec.com/pwpe/",
     "priceNote": "Standard voucher with training access and one free retake.",
-    "exam": null,
-    "topics": [
-      "web",
-      "vuln",
-      "pentest",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "tcm-pwpp",
@@ -2316,12 +1551,6 @@
     "currency": "USD",
     "priceUrl": "https://certifications.tcm-sec.com/pwpp/",
     "priceNote": "Standard voucher with training access and one free retake.",
-    "exam": null,
-    "topics": [
-      "web",
-      "api",
-      "pentest",
-      "reporting"
-    ]
+    "exam": null
   }
 ]

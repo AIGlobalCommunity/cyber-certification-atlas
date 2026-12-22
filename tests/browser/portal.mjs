@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import { preview } from 'vite'
-import { records, priceText } from '../../src/catalog.ts'
+import { records, priceText, find } from '../../src/catalog.ts'
 
 let server, browser, base
 before(async () => {
@@ -91,18 +91,29 @@ test('all profile routes resolve at the Pages base path, missing profile has rec
   await page.locator('.matrix').waitFor()
 })
 
-test('compare, prevent self-comparison, reverse direction, reload and withhold scores', async (t) => {
+// Independent check against the deduplicated skill sets, without using the display helper.
+async function assertSingleCoverage(page, targetSlug, candidateSlug) {
+  const target = find(targetSlug)
+  const candidate = find(candidateSlug)
+  const shared = target.topics.filter((id) => candidate.topics.includes(id)).length
+  const status = await page.locator('.info-box [role=status]').innerText()
+  assert.ok(status.includes(shared + ' of ' + target.topics.length), status)
+  assert.ok(status.includes(Math.round((1000 * shared) / target.topics.length) / 10 + '%'), status)
+}
+
+test('compare, prevent self-comparison and recalculate directional coverage after reversal and reload', async (t) => {
   const page = await visit(t, '#/compare?target=network')
   const option = page.getByLabel('Alternative certification')
   assert.equal(await option.locator('option[value="network"]').isDisabled(), true)
   await option.selectOption('fundamentals')
-  await page.getByText(/There is not enough verified evidence/).waitFor()
+  await assertSingleCoverage(page, 'network', 'fundamentals')
+  assert.notEqual(find('network').topics.length, find('fundamentals').topics.length)
   await page.getByRole('button', { name: 'Swap certifications' }).click()
   await page.waitForURL(/target=fundamentals&candidate=network/)
   await page.reload()
   await page.locator('.info-box').waitFor()
   assert.equal(await page.getByLabel('Target certification').inputValue(), 'fundamentals')
-  assert.doesNotMatch(await page.locator('main').innerText(), /\d+%/)
+  await assertSingleCoverage(page, 'fundamentals', 'network')
 })
 
 test('saved credentials persist locally, can be removed and navigation works on a phone', async (t) => {
@@ -130,6 +141,7 @@ test('no viewport overflow on small and large screens or with long selections', 
       ['roadmap', 'Certification roadmap'],
       ['explore?domain=identity-access-management&tier=specialist', 'Explore certifications'],
       ['compare?target=security-operations-foundations&candidate=appsec', 'Compare certifications'],
+      ['coverage', 'Syllabus coverage'],
       ['frameworks', 'Skills frameworks'],
       ['methodology', 'Methodology'],
     ]) {
@@ -151,6 +163,7 @@ test('automated WCAG A/AA scan of portal views and mobile dialog', async (t) => 
     'explore',
     'compare?target=network&candidate=cloud',
     'compare?target=tcm-pnpt&candidate=tcm-pjpt&second=tcm-porp&mode=pair',
+    'coverage',
     'career-paths',
     'frameworks',
     'methodology',
@@ -169,7 +182,8 @@ test('automated WCAG A/AA scan of portal views and mobile dialog', async (t) => 
         document.title.startsWith(document.querySelector('main h1').textContent) &&
         (expected.startsWith('certification/')
           ? !!document.querySelector('.profile')
-          : !!document.querySelector('a[href="#/' + expected + '"][aria-current="page"]') ||
+          : (expected === 'coverage' && !!document.querySelector('.coverage-results li')) ||
+            !!document.querySelector('a[href="#/' + expected + '"][aria-current="page"]') ||
             { providers: 'Providers', about: 'About the Atlas', changes: 'Change log' }[expected] ===
               document.querySelector('h1').textContent)
       )
@@ -271,28 +285,33 @@ test('related links compare topics and prices across issuers on a narrow phone',
   const page = await visit(t, '#/certification/fundamentals', 320)
   await page.locator('.related a[href*="candidate=comptia-security-plus"]').click()
   await page.locator('.differences').waitFor()
-  assert.match(await page.locator('.info-box [role=status]').innerText(), /3 of 6/)
+  await assertSingleCoverage(page, 'fundamentals', 'comptia-security-plus')
   assert.equal(await page.locator('.fee-title').count(), 2)
   assert.match(await page.locator('main').innerText(), /≈\$217 USD/)
   assert.match(await page.locator('main').innerText(), /\$439 USD/)
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
 })
 
-test('opening PNPT reveals PJPT + PORP, a combined price, and a shareable topic matrix', async (t) => {
+test('PNPT compared with PJPT + PORP shows 80% coverage, the missing briefing, price and shareable matrix', async (t) => {
   const page = await visit(t, '', 390)
   await page.getByLabel('Search certifications').fill('PNPT')
   await page.locator('.tile-name').click()
   const card = page.locator('dialog .pair-preview')
-  assert.match(await card.innerText(), /Same topic set/)
+  await card.getByLabel('Order top pairs').selectOption('inside')
+  assert.match(await card.innerText(), /4 of 5 topics/)
+  assert.match(await card.innerText(), /80%/)
   assert.deepEqual(await card.locator('.pair-name strong').allTextContents(), ['PJPT', 'PORP'])
   assert.match(await card.innerText(), /\$648 USD/)
   await card.getByRole('link', { name: 'View breakdown' }).click()
   await page.waitForURL(/target=tcm-pnpt&candidate=tcm-pjpt&second=tcm-porp/)
   await page.reload()
   await page.locator('.topic-grid').waitFor()
-  assert.equal(await page.locator('.topic-grid tbody tr').count(), 4)
-  assert.equal(await page.locator('.topic-grid .present').count(), 9)
-  assert.match(await page.locator('.pair-summary').innerText(), /4 of 4/)
+  assert.equal(await page.locator('.topic-grid tbody tr').count(), 5)
+  assert.equal(await page.locator('.topic-grid .present').count(), 10)
+  assert.equal(await page.locator('.topic-grid .gap-row').count(), 1)
+  assert.match(await page.locator('.topic-grid .gap-row').innerText(), /present assessment findings/i)
+  assert.match(await page.locator('.pair-summary').innerText(), /4 of 5/)
+  assert.match(await page.locator('.pair-summary').innerText(), /80%/)
   assert.equal(await page.locator('.pair-details .fee-title').count(), 3)
   assert.equal(await page.locator('.pair-details a').filter({ hasText: 'Price source' }).count(), 3)
   for (const w of [320, 390, 768, 860, 1280]) {
@@ -302,21 +321,27 @@ test('opening PNPT reveals PJPT + PORP, a combined price, and a shareable topic 
 })
 
 test('partial pairs explain gaps, support navigation and find the cheapest equal-coverage pair', async (t) => {
-  const page = await visit(t, '#/certification/fundamentals', 320)
+  const page = await visit(t, '#/certification/centri-btl2', 320)
   const card = page.locator('.pair-preview')
   const original = await card.locator('.pair-open').getAttribute('href')
-  assert.match(await card.innerText(), /5 of 6/)
-  assert.match(await card.innerText(), /≈\$217/)
+  assert.match(await card.innerText(), /10 of 11 topics/)
+  assert.match(await card.innerText(), /90\.9%/)
+  assert.match(await card.innerText(), /\$1,150 USD/)
+  assert.match(original, /candidate=cisco-ccnp-cybersecurity&second=htb-cdep/)
   await card.getByLabel('Next pair').click()
   assert.notEqual(await card.locator('.pair-open').getAttribute('href'), original)
+  assert.match(await card.innerText(), /≈\$917 USD/)
   await card.getByLabel('Previous pair').click()
   assert.equal(await card.locator('.pair-open').getAttribute('href'), original)
   await card.getByLabel('Order top pairs').selectOption('cost')
-  assert.match(await card.innerText(), /\$569 USD/)
+  assert.match(await card.innerText(), /≈\$466 USD/)
+  assert.match(await card.innerText(), /≈\$217/)
+  assert.match(await card.innerText(), /90\.9%/)
   await card.locator('.pair-open').click()
   await page.locator('.topic-grid').waitFor()
   assert.equal(await page.locator('.gap-row').count(), 1)
-  assert.match(await page.locator('.pair-summary').innerText(), /5 of 6/)
+  assert.match(await page.locator('.pair-summary').innerText(), /10 of 11/)
+  assert.match(await page.locator('.pair-summary').innerText(), /90\.9%/)
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
 })
 
@@ -326,6 +351,8 @@ test('within target mode exposes reverse containment even when another pair cove
   await page.locator('.pair-open').click()
   await page.locator('.topic-grid').waitFor()
   assert.equal(await page.locator('.extra-row').count(), 0)
+  assert.match(await page.locator('.pair-summary').innerText(), /8 of 12/)
+  assert.match(await page.locator('.pair-summary').innerText(), /66\.7%/)
   assert.match(
     await page.locator('.pair-summary').innerText(),
     /target covers every topic listed for the pair/,
@@ -333,11 +360,11 @@ test('within target mode exposes reverse containment even when another pair cove
 })
 
 test('manual pair entry handles missing suggestions, duplicate links and switching modes', async (t) => {
-  const page = await visit(t, '#/certification/tcm-pjpt')
+  const page = await visit(t, '#/certification/tcm-porp')
   await page.getByText('Choose two certificates').click()
   const a = page.getByLabel('First alternative'),
     b = page.getByLabel('Second alternative')
-  assert.ok(await a.locator('option[value="tcm-pjpt"]').isDisabled())
+  assert.ok(await a.locator('option[value="tcm-porp"]').isDisabled())
   await a.selectOption('fundamentals')
   assert.ok(await b.locator('option[value="fundamentals"]').isDisabled())
   await b.selectOption('network')
@@ -355,4 +382,54 @@ test('manual pair entry handles missing suggestions, duplicate links and switchi
   )
   assert.equal(await b.inputValue(), '')
   assert.equal(await page.locator('.topic-grid').count(), 0)
+})
+
+test('coverage report filters 135 targets, ranks all pairs and shows sources for each matched topic', async (t) => {
+  const page = await visit(t, '#/coverage', 390)
+  const rows = page.locator('.coverage-results li')
+  assert.equal(await rows.count(), 135)
+  const filters = page.locator('.coverage-filters')
+  await filters.locator('select').first().selectOption('CyberLAB Academy')
+  assert.equal(await rows.count(), 24)
+  await filters.locator('select').last().selectOption('improved')
+  assert.equal(await rows.count(), 17)
+  await filters.getByRole('button', { name: 'Reset' }).click()
+  await filters.locator('input').fill('PNPT')
+  assert.equal(await rows.count(), 1)
+  await rows.locator('.target-name .external').click()
+  const list = page.locator('.ranking-list li')
+  await list.first().waitFor()
+  await page.getByRole('button', { name: 'Singles (134)' }).waitFor()
+  await page.getByRole('button', { name: 'Pairs (8,911)' }).click()
+  await page.getByRole('button', { name: 'Next results' }).click()
+  assert.match(await page.locator('.result-count').innerText(), /41–80 of 8,911/)
+  await page.getByRole('checkbox', { name: /Exclude/ }).check()
+  await page.getByRole('checkbox', { name: /Both add/ }).check()
+  assert.doesNotMatch(await page.locator('.ranking-list').innerText(), /TCM Security|No gain/)
+  await filters.getByRole('button', { name: 'Reset' }).click()
+  await filters.locator('input[type=search]').fill('PJPT PORP')
+  assert.equal(await list.count(), 1)
+  await list.locator('.result-link').click()
+  await page.locator('.trace summary').click()
+  await page.locator('.trace-item').first().waitFor()
+  assert.equal(await page.locator('.trace-item').count(), 5)
+  assert.match(await page.locator('.trace-item').last().innerText(), /Live 15-minute/)
+  assert.equal(await page.locator('.code-matches').count(), 0)
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+})
+
+test('declared NICE breakdown remains separate from the topic percentage and ECSF context', async (t) => {
+  const page = await visit(t, '#/compare?target=fundamentals&candidate=cloud&second=iam', 320)
+  assert.match(await page.locator('.pair-summary').innerText(), /61\.5%/)
+  const panel = page.locator('.code-matches')
+  assert.match(await panel.innerText(), /25\.6%.*20%.*26\.1%/s)
+  await panel.locator('summary').click()
+  assert.match(await panel.innerText(), /Shared ECSF roles/)
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await page.getByLabel('First alternative').selectOption('isc2-cissp')
+  assert.equal(await panel.count(), 0)
+  await page.locator('.pair-details .source-proof').first().locator('summary').first().click()
+  const section = page.locator('.scope-section').first()
+  await section.locator('summary').click()
+  assert.match(await section.innerText(), /NICE · .+ECSF ·/s)
 })

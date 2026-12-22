@@ -4,6 +4,23 @@ import local from '../data/stage-03/cyberlab.json' with { type: 'json' }
 import topics from '../data/stage-03/topics.json' with { type: 'json' }
 import hosts from '../data/stage-03/issuers.json' with { type: 'json' }
 
+import programs from '../data/syllabi/international.json' with { type: 'json' }
+import academyPrograms from '../data/syllabi/cyberlab.json' with { type: 'json' }
+
+export type Objective = { id: string; nice: string[]; ecsf: string[]; topics: string[] }
+export type Evidence = {
+  slug: string
+  url: string
+  examUrl?: string
+  kind: string
+  edition: string
+  note: string
+  sections: { title: string; topics: string[]; objectives?: Objective[] }[]
+}
+const reports: Evidence[] = [...programs, ...academyPrograms]
+const evidenceBySlug = new Map(reports.map((item) => [item.slug, item]))
+if (reports.length !== evidenceBySlug.size || reports.length !== external.length + local.length)
+  throw Error('Incorrect source register')
 export const topicNames: Record<string, string> = topics
 export const reviewed = '2026-12-22'
 export const issuer = 'CyberLAB Academy'
@@ -90,11 +107,18 @@ type Source = {
   priceUrl: string
   priceNote: string
   exam: string | null
-  topics: string[]
 }
 
 function credential(row: Source, tier: string = '', objectives: number | null = null) {
-  const { provider, domainId, topics } = row
+  const { provider, domainId } = row
+  const evidence = evidenceBySlug.get(row.slug)
+  if (!evidence || evidence.url !== row.syllabus || !['objectives', 'outline'].includes(evidence.kind))
+    throw Error('Missing syllabus for ' + row.slug)
+  if (evidence.examUrl) issuerUrl(provider, evidence.examUrl)
+  const topics = [...new Set(evidence.sections.flatMap((s) => s.topics))]
+  const objectivesList = evidence.sections.flatMap((s) => s.objectives ?? [])
+  const nice = [...new Set(objectivesList.flatMap((o) => o.nice))].sort()
+  const ecsf = [...new Set(objectivesList.flatMap((o) => o.ecsf))].sort()
   if (
     !Object.hasOwn(domainLabels, domainId) ||
     !topics.length ||
@@ -104,6 +128,10 @@ function credential(row: Source, tier: string = '', objectives: number | null = 
     throw new Error('Invalid mapping for ' + row.slug)
   return {
     ...row,
+    topics,
+    evidence,
+    nice,
+    ecsf,
     tier,
     objectives,
     reviewed,

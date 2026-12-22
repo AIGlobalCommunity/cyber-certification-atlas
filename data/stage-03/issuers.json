@@ -7,12 +7,18 @@
     "www.centri.org"
   ],
   "Cisco": [
-    "www.cisco.com"
+    "learningcontent.cisco.com",
+    "learningnetwork.cisco.com",
+    "www.cisco.com",
+    "www.pearson.com"
   ],
   "Cloud Security Alliance": [
-    "cloudsecurityalliance.org"
+    "cloudsecurityalliance.org",
+    "exams.cloudsecurityalliance.org"
   ],
   "CompTIA": [
+    "assets.ctfassets.net",
+    "lecbyo.files.cmp.optimizely.com",
     "www.comptia.org"
   ],
   "CyberDefenders": [
@@ -39,6 +45,7 @@
     "developer.hashicorp.com"
   ],
   "IAPP": [
+    "assets.contentstack.io",
     "iapp.org",
     "store.iapp.org"
   ],
@@ -46,6 +53,7 @@
     "www.isaca.org"
   ],
   "ISC2": [
+    "edge.sitecorecloud.io",
     "www.isc2.org"
   ],
   "Linux Foundation / CNCF": [
@@ -55,6 +63,8 @@
     "learn.microsoft.com"
   ],
   "OffSec": [
+    "help.offsec.com",
+    "manage.offsec.com",
     "www.offsec.com"
   ],
   "Qualys": [

@@ -7,15 +7,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/certyfikaty/fundamentals.html",
     "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
-    "exam": null,
-    "topics": [
-      "principles",
-      "controls",
-      "crypto",
-      "data",
-      "vuln",
-      "detection"
-    ]
+    "exam": null
   },
   {
     "slug": "network",
@@ -25,15 +17,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/?section=pricing",
     "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
-    "exam": null,
-    "topics": [
-      "network",
-      "segmentation",
-      "firewalls",
-      "access",
-      "traffic",
-      "protocols"
-    ]
+    "exam": null
   },
   {
     "slug": "security-operations-foundations",
@@ -43,15 +27,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/?section=pricing",
     "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
-    "exam": null,
-    "topics": [
-      "monitoring",
-      "logs",
-      "detection",
-      "triage",
-      "evidence",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "ai-security-foundations",
@@ -61,15 +37,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/?section=pricing",
     "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
-    "exam": null,
-    "topics": [
-      "ai",
-      "ai-risk",
-      "data",
-      "access",
-      "llm",
-      "ai-testing"
-    ]
+    "exam": null
   },
   {
     "slug": "threat-and-evidence-foundations",
@@ -79,14 +47,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/?section=pricing",
     "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
-    "exam": null,
-    "topics": [
-      "intel",
-      "forensics",
-      "evidence",
-      "risk",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "secure-design-foundations",
@@ -96,15 +57,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/?section=pricing",
     "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
-    "exam": null,
-    "topics": [
-      "architecture",
-      "threat-model",
-      "controls",
-      "authentication",
-      "privacy",
-      "continuity"
-    ]
+    "exam": null
   },
   {
     "slug": "cyber-risk-foundations",
@@ -114,14 +67,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/?section=pricing",
     "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
-    "exam": null,
-    "topics": [
-      "risk",
-      "governance",
-      "controls",
-      "supply-chain",
-      "continuity"
-    ]
+    "exam": null
   },
   {
     "slug": "security-testing-foundations",
@@ -131,15 +77,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/?section=pricing",
     "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
-    "exam": null,
-    "topics": [
-      "testing",
-      "controls",
-      "evidence",
-      "access",
-      "remediation",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "soc-noc",
@@ -149,15 +87,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/certyfikaty/soc-noc.html",
     "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
-    "exam": null,
-    "topics": [
-      "monitoring",
-      "logs",
-      "detection",
-      "triage",
-      "intel",
-      "containment"
-    ]
+    "exam": null
   },
   {
     "slug": "koordynacja-reagowania",
@@ -167,14 +97,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/certyfikaty/koordynacja-reagowania.html",
     "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
-    "exam": null,
-    "topics": [
-      "incident",
-      "containment",
-      "recovery",
-      "evidence",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "analiza-zagrozen",
@@ -184,13 +107,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/certyfikaty/analiza-zagrozen.html",
     "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
-    "exam": null,
-    "topics": [
-      "intel",
-      "threat-model",
-      "controls",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "dochodzenia-cyfrowe",
@@ -200,13 +117,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/certyfikaty/dochodzenia-cyfrowe.html",
     "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
-    "exam": null,
-    "topics": [
-      "evidence",
-      "forensics",
-      "logs",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "standardy-zabezpieczen",
@@ -216,15 +127,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/certyfikaty/standardy-zabezpieczen.html",
     "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
-    "exam": null,
-    "topics": [
-      "architecture",
-      "threat-model",
-      "segmentation",
-      "privacy",
-      "risk",
-      "continuity"
-    ]
+    "exam": null
   },
   {
     "slug": "utrzymanie-systemow",
@@ -234,14 +137,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/certyfikaty/utrzymanie-systemow.html",
     "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
-    "exam": null,
-    "topics": [
-      "hardening",
-      "remediation",
-      "access",
-      "monitoring",
-      "recovery"
-    ]
+    "exam": null
   },
   {
     "slug": "ryzyko-i-odpornosc",
@@ -251,15 +147,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/certyfikaty/ryzyko-i-odpornosc.html",
     "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
-    "exam": null,
-    "topics": [
-      "risk",
-      "governance",
-      "controls",
-      "supply-chain",
-      "continuity",
-      "management"
-    ]
+    "exam": null
   },
   {
     "slug": "nadzor-bezpieczenstwa",
@@ -269,15 +157,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/certyfikaty/nadzor-bezpieczenstwa.html",
     "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
-    "exam": null,
-    "topics": [
-      "audit",
-      "compliance",
-      "controls",
-      "evidence",
-      "privacy",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "ai-governance-risk",
@@ -287,15 +167,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/?section=pricing",
     "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
-    "exam": null,
-    "topics": [
-      "ai-governance",
-      "ai-risk",
-      "ai-testing",
-      "controls",
-      "data",
-      "reporting"
-    ]
+    "exam": null
   },
   {
     "slug": "llm-rag-application-security",
@@ -305,15 +177,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/?section=pricing",
     "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
-    "exam": null,
-    "topics": [
-      "llm",
-      "ai-risk",
-      "threat-model",
-      "access",
-      "data",
-      "ai-testing"
-    ]
+    "exam": null
   },
   {
     "slug": "ot",
@@ -323,15 +187,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/certyfikaty/ot.html",
     "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
-    "exam": null,
-    "topics": [
-      "ot",
-      "ot-risk",
-      "segmentation",
-      "access",
-      "monitoring",
-      "recovery"
-    ]
+    "exam": null
   },
   {
     "slug": "cloud",
@@ -341,15 +197,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/certyfikaty/cloud.html",
     "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
-    "exam": null,
-    "topics": [
-      "cloud",
-      "access",
-      "identity",
-      "data",
-      "network",
-      "logs"
-    ]
+    "exam": null
   },
   {
     "slug": "appsec",
@@ -359,15 +207,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/certyfikaty/appsec.html",
     "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
-    "exam": null,
-    "topics": [
-      "secure-code",
-      "sdlc",
-      "threat-model",
-      "testing",
-      "remediation",
-      "devsecops"
-    ]
+    "exam": null
   },
   {
     "slug": "iam",
@@ -377,13 +217,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/certyfikaty/iam.html",
     "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
-    "exam": null,
-    "topics": [
-      "identity",
-      "access",
-      "authentication",
-      "detection"
-    ]
+    "exam": null
   },
   {
     "slug": "ai-security-architecture",
@@ -393,15 +227,7 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/?section=pricing",
     "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
-    "exam": null,
-    "topics": [
-      "architecture",
-      "llm",
-      "threat-model",
-      "access",
-      "authentication",
-      "supply-chain"
-    ]
+    "exam": null
   },
   {
     "slug": "ai-red-teaming",
@@ -411,14 +237,6 @@
     "currency": "PLN",
     "priceUrl": "https://thegenesisera.com/?section=pricing",
     "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
-    "exam": null,
-    "topics": [
-      "ai-testing",
-      "ai",
-      "testing",
-      "evidence",
-      "remediation",
-      "reporting"
-    ]
+    "exam": null
   }
 ]

@@ -1,3 +1,5 @@
+import { Trace } from './Evidence.tsx'
+import { percent } from './metrics.ts'
 import { useMemo, useState } from 'react'
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react'
 import { type Credential, priceText, records, topicNames } from './catalog.ts'
@@ -58,7 +60,7 @@ export function PairPreview({ target }: { target: Credential }) {
       <div aria-live="polite" aria-atomic="true">
         <div className="match-line">
           <b>
-            {covered} of {target.topics.length} topics
+            {percent(covered, target.topics.length)} · {covered} of {target.topics.length} topics
           </b>
           <span>
             {missing.length
@@ -82,6 +84,13 @@ export function PairPreview({ target }: { target: Credential }) {
               <div>
                 <small>{c.provider}</small>
                 <strong>{c.label}</strong>
+                <small>
+                  {percent(
+                    pair.both.length + (i === 0 ? pair.firstOnly : pair.secondOnly).length,
+                    target.topics.length,
+                  )}{' '}
+                  individually
+                </small>
               </div>
               <span>{priceText(c)}</span>
             </div>
@@ -167,6 +176,7 @@ export function PairBreakdown({ target, pair }: { target: Credential; pair: Pair
         <div>
           <h2 id="breakdown-title">{summary}</h2>
           <p role="status">
+            <b className="coverage-percent">{percent(covered, target.topics.length)}</b>{' '}
             <strong>
               {covered} of {target.topics.length}
             </strong>{' '}
@@ -179,6 +189,12 @@ export function PairBreakdown({ target, pair }: { target: Credential; pair: Pair
         </div>
       </div>
       <TopicBar pair={pair} />
+      <p className="individual-results">
+        <b>{first.label}</b> {percent(firstOnly.length + both.length, target.topics.length)} (
+        {firstOnly.length + both.length}/{target.topics.length}) · <b>{second.label}</b>{' '}
+        {percent(secondOnly.length + both.length, target.topics.length)} ({secondOnly.length + both.length}/
+        {target.topics.length}). Shared topics count once.
+      </p>
       <div className="pair-stats">
         <span>
           <b>{firstOnly.length}</b> {first.label} only
@@ -238,6 +254,7 @@ export function PairBreakdown({ target, pair }: { target: Credential; pair: Pair
         exam depth or formal equivalence. Prices add the displayed fees and may exclude prerequisites, taxes
         and renewals.
       </p>
+      <Trace key={target.slug + first.slug + second.slug} target={target} others={[first, second]} />
       <a href="#/methodology" className="external mt-3">
         How we compare pairs <ArrowRight size={16} />
       </a>

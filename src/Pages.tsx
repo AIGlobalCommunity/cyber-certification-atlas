@@ -1,3 +1,6 @@
+import { Coverage } from './Coverage.tsx'
+import { FrameworkExamples, Trace } from './Evidence.tsx'
+import { percent } from './metrics.ts'
 import { comparePair } from './pairs.ts'
 import { PairBreakdown } from './PairView.tsx'
 import {
@@ -86,13 +89,14 @@ function Alignment({ target, candidate }: { target: Credential; candidate: Crede
   return (
     <section className="info-box" aria-labelledby="alignment">
       <div>
-        <h2 id="alignment">Competency alignment</h2>
+        <h2 id="alignment">Mapped topic coverage</h2>
         <p role="status">
+          <b className="coverage-percent">{percent(result.overlap.length, target.topics.length)}</b>{' '}
           {candidate.label} shares{' '}
           <strong>
             {result.overlap.length} of {target.topics.length}
           </strong>{' '}
-          selected topics with {target.label}. Unconfirmed topics may still be covered.
+          mapped topics with {target.label}. Unconfirmed topics may still be covered.
         </p>
         <div className="differences">
           {sections.map((s) => (
@@ -102,9 +106,10 @@ function Alignment({ target, candidate }: { target: Credential; candidate: Crede
             </section>
           ))}
         </div>
+        <Trace key={target.slug + candidate.slug} target={target} others={[candidate]} />
         <p className="note">
-          There is not enough verified evidence to score assessment depth or recommend a substitute. Check the
-          original objectives and any required practical exams.
+          Topic coverage cannot establish assessment depth or formal equivalence. Check the original
+          objectives and any required practical exams.
         </p>
         <a href="#/methodology" className="external mt-3">
           How we assess alignment
@@ -130,6 +135,14 @@ function Comparison({ params }: { params: URLSearchParams }) {
     <>
       <h1>Compare certifications</h1>
       <p>Compare the topics and prices of a target certification against one or two alternatives.</p>
+      {target && (
+        <a
+          className="external mb-4"
+          href={link('coverage', { target: target.slug, mode: two ? 'pair' : '' })}
+        >
+          All comparisons for {target.label} <ArrowRight size={14} />
+        </a>
+      )}
       <div className="compare-mode" role="group" aria-label="Comparison mode">
         <button aria-pressed={!two} onClick={() => setPair(target?.slug, other?.slug, '', false)}>
           One vs one
@@ -235,16 +248,16 @@ function Resources({ page }: { page: string }) {
         <>
           <h1>Skills frameworks</h1>
           <p>
-            The Atlas will use two frameworks to describe the work a certification covers. Role mappings are
-            pending review.
+            Use these references to interpret a mapped topic. Similar roles alone never increase coverage.
           </p>
           <div className="resource-grid">
             <section>
               <Network size={24} />
               <h2>NIST NICE</h2>
               <p>
-                Work roles, tasks, knowledge and skills. The planned starting point is NICE Framework
-                Components 2.2.0.
+                NICE Framework Components 2.2.0 describe work roles, tasks, knowledge and skills. When all
+                participants have publisher mappings, we also count distinct shared identifiers separately by
+                type.
               </p>
               <External url="https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center/nice-framework-current-versions">
                 NIST reference
@@ -255,13 +268,15 @@ function Resources({ page }: { page: string }) {
               <h2>ENISA ECSF</h2>
               <p>
                 The European Cybersecurity Skills Framework describes 12 professional role profiles and the
-                competencies each one requires.
+                competencies each one requires. A shared role can include different skills and levels of
+                responsibility.
               </p>
               <External url="https://www.enisa.europa.eu/topics/skills-and-competences/skills-development/european-cybersecurity-skills-framework-ecsf">
                 ENISA reference
               </External>
             </section>
           </div>
+          <FrameworkExamples />
         </>
       )
     case 'methodology':
@@ -269,19 +284,57 @@ function Resources({ page }: { page: string }) {
         <article>
           <h1>Methodology</h1>
           <p>
-            The Atlas asks how much of a target certification’s assessed scope is also covered by another
-            credential. Changing the target can change the answer.
+            Choose the credential you want to understand as the target. Each percentage describes how much of
+            its mapped syllabus appears elsewhere. Reversing the comparison changes the denominator.
           </p>
-          <h2>Topic comparison · version {method}</h2>
+          <h2>Mapped topic coverage · version {method}</h2>
           <p>
-            We tag a selection of skills described in each issuer’s published materials. Each skill counts
-            once. Open an issuer profile or syllabus to check the original scope. A shared tag indicates a
-            topic in common. It cannot establish the depth of assessment.
+            We group public issuer material into 73 common topics. Each mapped target topic counts once. We
+            divide the number of shared topics by the number of mapped target topics, multiply by 100 and
+            round to one decimal place. A pair uses the union of both alternatives. Extra topics do not
+            increase the result.
           </p>
           <p>
-            For a target with six selected topics, a credential sharing three displays “3 of 6”. If the second
-            credential lists four topics, reversing the comparison gives “3 of 4”. An unlisted topic is
-            unknown unless the issuer explicitly rules it out.
+            For example, PJPT shares three of the five mapped PNPT topics (60%). PORP shares two (40%). They
+            have one target topic in common, so together they cover four of five (80%). The live briefing
+            remains unconfirmed in this pair.
+          </p>
+          <h2>How to read the evidence</h2>
+          <p>
+            Exam requirements include published objectives, official exam domains and required tasks. Outline
+            / course marks broader descriptions or training material. Check the edition and notes for every
+            participant. The topic list is selective. Unmapped objectives and sections are outside the
+            denominator. A missing match means unconfirmed coverage.
+          </p>
+          <p>
+            One broad topic may represent different tools, levels or workloads. Exam weights, fees, test
+            formats and practical depth do not affect these percentages. A 100% result can still leave
+            important requirements untested. Review each topic against the original sources.
+          </p>
+          <h2>All comparisons</h2>
+          <p>
+            The{' '}
+            <a className="external" href="#/coverage">
+              coverage report
+            </a>{' '}
+            compares every target against every other credential and every unordered pair of two other
+            credentials. Scores sort from highest to lowest. Ties favor pairs with a unique contribution from
+            each member, then fewer extra topics, more alternatives in the target domain and alphabetical
+            provider and title. The gain compares the best pair to the best single. Profiles use the narrower
+            suggestion rules below.
+          </p>
+          <h2>NICE and ECSF</h2>
+          <p>
+            Our{' '}
+            <a className="external" href="#/frameworks">
+              framework examples
+            </a>{' '}
+            give context for the 73 topics. They have no numerical weight. The 24 CyberLAB programs also
+            declare NICE identifiers and ECSF roles per objective. For comparisons entirely within that set,
+            we report separate overlaps for knowledge, skills and tasks using the same target-based formula
+            with distinct issuer IDs. A valid identifier does not establish that the issuer has mapped the
+            objective correctly. We do not infer IDs for other credentials or translate job titles into
+            points.
           </p>
           <h2>Which profiles appear together?</h2>
           <p>
@@ -311,11 +364,12 @@ function Resources({ page }: { page: string }) {
             Review both fee notes before budgeting. Choose One vs two to test any two distinct alternatives
             yourself.
           </p>
-          <h2>When can a credential be recommended?</h2>
+          <h2>Separate proposal for future depth review</h2>
           <p>
-            Reviewers must first verify exam editions, objectives, context and assessment format. Depth ranges
-            from 1 for explanation to 2 for application and 3 for analysis or design. Each target skill
-            receives its share of published objective weights, or equal weight when no weights are available.
+            This proposed model is inactive. Reviewers would first verify exam editions, objectives, context
+            and assessment format. Depth ranges from 1 for explanation to 2 for application and 3 for analysis
+            or design. Each target skill receives its share of published objective weights, or equal weight
+            when no weights are available.
           </p>
           <p>
             Divide candidate depth by required depth and cap each contribution at one. A confirmed gap
@@ -374,7 +428,7 @@ function Resources({ page }: { page: string }) {
             Cyber Certification Atlas is a free reference developed by CyberLAB Academy. It helps you explore
             certification scope and compare available information.
           </p>
-          <h2>What this preview includes</h2>
+          <h2>What the Atlas includes</h2>
           <p>
             Compare {records.length} credentials from {providers.length} providers by selected skills and
             listed fees. Independent validation of assessment depth is pending.
@@ -393,6 +447,11 @@ function Resources({ page }: { page: string }) {
       return (
         <article>
           <h1>Change log</h1>
+          <h2>Syllabus coverage · 22 Dec 2026</h2>
+          <p>
+            Added source sections, single and pair percentages, coverage rankings and framework references.
+            Publisher-declared NICE overlaps are shown separately when available.
+          </p>
           <h2>Two-certificate comparisons</h2>
           <p>
             Profiles show complementary pairs, coverage by topic and combined prices. You can compare any two
@@ -427,25 +486,32 @@ function Resources({ page }: { page: string }) {
 }
 
 export default function Pages({
+  replace,
   page,
   slug,
   params,
   marks,
 }: {
+  replace: (value: string) => void
   page: string
   slug: string
   params: URLSearchParams
   marks: Bookmarks
 }) {
+  const drilldown = page === 'coverage' && !!params.get('target')
   const item = page === 'certification' ? find(slug) : undefined
   return (
-    <div className={'wrap inner ' + (page === 'compare' ? 'wide' : '')}>
-      <a className="back" href="#/roadmap">
+    <div
+      className={'wrap inner ' + (page === 'compare' ? 'wide' : page === 'coverage' ? 'coverage-wrap' : '')}
+    >
+      <a className="back" href={drilldown ? '#/coverage' : '#/roadmap'}>
         <ChevronLeft size={17} />
-        Roadmap
+        {drilldown ? 'All targets' : 'Roadmap'}
       </a>
       {item ? (
         <Profile item={item} marks={marks} full />
+      ) : page === 'coverage' ? (
+        <Coverage params={params} replace={replace} />
       ) : page === 'compare' ? (
         <Comparison params={params} />
       ) : (
