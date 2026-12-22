@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import crosswalks from '../data/syllabi/crosswalks.json' with { type: 'json' }
 import { records, find } from '../src/catalog.ts'
 import { related, compareTopics, coverage } from '../src/alignment.ts'
 
@@ -27,24 +28,105 @@ test('all ordered pairs partition the two topic sets without inferring gaps or a
   }
   assert.equal(pairs, 18090)
 })
-test('CyberLAB Fundamentals vs Security+ V8 partitions mapped topics without assessing depth', () => {
-  const a = find('fundamentals'),
-    b = find('comptia-security-plus')
-  assert.deepEqual(compareTopics(a, b), {
-    overlap: [
-      'principles', 'controls', 'crypto', 'vuln', 'detection', 'ai', 'architecture', 'network',
-      'data', 'continuity', 'recovery', 'remediation', 'monitoring', 'identity', 'access',
-      'incident', 'forensics', 'governance', 'risk', 'supply-chain', 'compliance', 'audit', 'awareness',
-    ],
-    unconfirmed: ['intel', 'threat-model', 'testing'],
-    additional: [
-      'ai-risk', 'cloud', 'segmentation', 'zero-trust', 'endpoint', 'hardening', 'firewalls',
-      'wireless', 'secure-code', 'code-review', 'reporting', 'authentication', 'containment',
-      'evidence', 'response-analysis', 'logs', 'traffic', 'privacy',
-    ],
-  })
-  const c = records.find((c) => c.topics.length !== a.topics.length && compareTopics(a, c).overlap.length)
-  assert.notEqual(compareTopics(a, c).unconfirmed.length, compareTopics(c, a).unconfirmed.length)
+const scopeCases = [
+  ['comptia-security-plus', 'fundamentals', 41, ['intel', 'testing', 'threat-model']],
+  ['cisco-ccst-cybersecurity', 'network', 27, ['containment', 'controls', 'recovery', 'testing']],
+  ['giac-gicsp', 'ot', 12, [
+    'access', 'containment', 'continuity', 'controls', 'detection', 'evidence', 'firewalls',
+    'monitoring', 'network', 'remediation', 'reporting', 'segmentation', 'supply-chain', 'testing', 'triage',
+  ]],
+  ['comptia-cysa-plus', 'soc-noc', 25, ['data']],
+  ['giac-gcih', 'koordynacja-reagowania', 15, [
+    'compliance', 'containment', 'continuity', 'evidence', 'intel', 'recovery', 'remediation', 'reporting', 'triage',
+  ]],
+  ['giac-gcld', 'cloud', 15, [
+    'authentication', 'containers', 'continuity', 'crypto', 'devsecops', 'evidence', 'hardening', 'logs', 'recovery', 'reporting', 'response-analysis', 'sdlc', 'segmentation', 'supply-chain', 'triage',
+  ]],
+  ['giac-gcfa', 'dochodzenia-cyfrowe', 5, [
+    'data', 'logs', 'malware', 'reporting',
+  ]],
+  ['giac-gcti', 'analiza-zagrozen', 3, [
+    'briefing', 'compliance', 'controls', 'hunting', 'incident', 'logs', 'monitoring', 'osint', 'threat-model', 'traffic',
+  ]],
+  ['giac-gdsa', 'standardy-zabezpieczen', 11, [
+    'access', 'authentication', 'compliance', 'containment', 'continuity', 'controls', 'devsecops', 'identity', 'monitoring', 'ot', 'privacy', 'recovery', 'reporting', 'risk', 'supply-chain', 'testing', 'threat-model',
+  ]],
+  ['isc2-sscp', 'utrzymanie-systemow', 41, [
+    'governance', 'ot', 'response-analysis', 'secure-code',
+  ]],
+  ['isaca-crisc', 'ryzyko-i-odpornosc', 13, [
+    'management', 'recovery',
+  ]],
+  ['isaca-cisa', 'nadzor-bezpieczenstwa', 25, [
+    'privacy', 'remediation',
+  ]],
+  ['isc2-csslp', 'appsec', 36, [
+    'briefing', 'crypto', 'recovery',
+  ]],
+  ['microsoft-sc-300', 'iam', 8, [
+    'awareness', 'containment', 'continuity', 'controls', 'crypto', 'evidence', 'governance', 'incident', 'management', 'privacy', 'recovery', 'response-analysis', 'supply-chain', 'triage',
+  ]],
+  ['cyberdefenders-ccdl1', 'security-operations-foundations', 11, [
+    'awareness', 'data', 'remediation',
+  ]],
+  ['csa-taise', 'ai-security-foundations', 14, [
+    'access', 'ai-testing', 'architecture', 'awareness', 'logs', 'supply-chain',
+  ]],
+  ['giac-gcfe', 'threat-and-evidence-foundations', 3, [
+    'incident', 'intel', 'reporting', 'risk', 'triage',
+  ]],
+  ['csa-cczt', 'secure-design-foundations', 3, [
+    'access', 'api', 'authentication', 'continuity', 'controls', 'crypto', 'data', 'governance', 'monitoring', 'privacy', 'recovery', 'reporting', 'risk', 'segmentation', 'supply-chain', 'testing', 'threat-model',
+  ]],
+  ['isc2-cgrc', 'cyber-risk-foundations', 19, [
+    'remediation', 'supply-chain',
+  ]],
+  ['qualys-vmdr', 'security-testing-foundations', 4, [
+    'controls', 'evidence', 'logs', 'monitoring', 'recovery', 'risk', 'testing', 'triage',
+  ]],
+  ['giac-gaips', 'llm-rag-application-security', 13, [
+    'access', 'containment', 'crypto', 'detection', 'evidence', 'logs', 'monitoring', 'recovery', 'remediation', 'reporting', 'response-analysis', 'sdlc', 'secure-code', 'testing',
+  ]],
+  ['iapp-aigp', 'ai-governance-risk', 6, [
+    'access', 'ai-testing', 'audit', 'containment', 'continuity', 'controls', 'data', 'evidence', 'governance', 'incident', 'logs', 'recovery', 'remediation', 'reporting', 'response-analysis', 'risk',
+  ]],
+  ['comptia-secai-plus', 'ai-security-architecture', 21, [
+    'architecture', 'authentication', 'briefing', 'containment', 'continuity', 'identity', 'logs', 'network', 'recovery', 'reporting', 'segmentation', 'supply-chain', 'testing',
+  ]],
+  ['htb-coae', 'ai-red-teaming', 7, [
+    'access', 'ai-governance', 'ai-risk', 'briefing', 'data', 'detection', 'evidence', 'forensics', 'incident', 'supply-chain', 'testing',
+  ]],
+]
+
+test('section guides refer to the reviewed editions and cover only documented syllabus topics', () => {
+  assert.equal(crosswalks.length, scopeCases.length)
+  for (const [target, candidate, count, extras] of scopeCases) {
+    const guide = crosswalks.find((p) => p.target === target && p.candidate === candidate)
+    const vendor = find(target)
+    const academy = find(candidate)
+    assert.ok(guide, target)
+    assert.equal(guide.edition, vendor.evidence.edition)
+    if (!['giac-gicsp', 'comptia-cysa-plus', 'comptia-security-plus', 'cisco-ccst-cybersecurity'].includes(target)) assert.ok(guide.scopeNote.trim())
+    assert.deepEqual(guide.sections.map((s) => s.title), vendor.evidence.sections.map((s) => s.title))
+    const goals = new Map(academy.evidence.sections.flatMap((s) => s.objectives.map((o) => [o.id, o.topics])))
+    for (const [i, row] of guide.sections.entries()) {
+      assert.ok(row.evidence.trim() && row.ids.length, row.title)
+      assert.equal(new Set(row.ids).size, row.ids.length)
+      for (const id of row.ids) assert.ok(goals.has(id), candidate + ' ' + id)
+      const documented = new Set(row.ids.flatMap((id) => goals.get(id)))
+      for (const topic of vendor.evidence.sections[i].topics)
+        assert.ok(documented.has(topic), row.title + ' / ' + topic)
+    }
+    const forward = compareTopics(vendor, academy)
+    const reverse = compareTopics(academy, vendor)
+    assert.equal(vendor.topics.length, count)
+    assert.deepEqual(forward.overlap, vendor.topics)
+    assert.deepEqual(forward.unconfirmed, [])
+    assert.deepEqual(forward.additional.sort(), extras)
+    assert.deepEqual(reverse.unconfirmed.sort(), extras)
+    assert.deepEqual(reverse.additional, [])
+    assert.deepEqual(new Set(reverse.overlap), new Set(vendor.topics))
+  }
 })
 
 const review = {

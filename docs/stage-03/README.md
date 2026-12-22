@@ -8,7 +8,7 @@ The 22 December 2026 snapshot covers 111 international entries from 20 issuers a
 
 The catalog maps 683 selected topic occurrences to 69 distinct skills. Each profile links to the issuer and any separate syllabus. Tags summarize selected public topics. They are editorial judgments and are incomplete. A missing tag remains unconfirmed.
 
-For target T and candidate C, count distinct shared topics against the size of T. Show the topics unique to each side separately. Reversing the direction changes the denominator. CyberLAB Fundamentals and CompTIA Security+ share controls, cryptography and vulnerability assessment among six selected topics each.
+For target T and candidate C, count distinct shared topics against the size of T. Show the topics unique to each side separately. Reversing the direction changes the denominator. The [section review](../syllabus-coverage.md) traces the Security+ SY0-801 comparison to CyberLAB Fundamentals. The intersection contains 41 distinct topics, out of 41 mapped for Security+ and 44 mapped for Fundamentals.
 
 Single-certificate discovery requires at least one shared topic within the same domain or three across domains. Sort by shared count, then issuer, label and slug. The drawer shows three options and the full profile lists every match. Manual comparison accepts any two different entries. Cost and provider reputation do not affect overlap.
 

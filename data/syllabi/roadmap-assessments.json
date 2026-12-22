@@ -1,0 +1,104 @@
+{
+  "koordynacja-reagowania": [
+    ["T0510", ["1.2"], "Assign response roles and decision authority."],
+    ["T1250", ["1.7"], "Prioritize suspicious login reports against normal account use."],
+    ["S0589", ["2.3"], "Verify the integrity of evidence received for investigation."],
+    ["S0833", ["2.5","2.6"], "Correlate file, host and service records against independent observations."],
+    ["S0572", ["2.6","2.8"], "Determine whether supplied host and network records support an intrusion finding."],
+    ["S0874", ["2.8"], "Compare flow data with sensor and service logs."],
+    ["T1386", ["2.8"], "Evaluate a network anomaly and an alternative explanation."],
+    ["S0806", ["3.2"], "Decide how to isolate an infected host and verify the outcome."]
+  ],
+  "cloud": [
+    ["K1369", ["4.1"], "Identify configuration drift and define a recurring cloud policy check."],
+    ["T0084", ["4.1"], "Verify a configuration correction across two policy evaluations."],
+    ["S0833", ["5.2"], "Reconcile login, permission and data access events."],
+    ["S0806", ["5.2","5.4","5.5"], "Assess a response scenario covering evidence preservation, isolation and recovery checks. Live execution is not established."],
+    ["S0874", ["5.3"], "Interpret cloud flow and packet evidence."],
+    ["S0589", ["5.4"], "Document the integrity and controlled release of a tenant evidence copy."]
+  ],
+  "dochodzenia-cyfrowe": [
+    ["K0796", ["1.3","1.8"], "Determine preservation priorities and authorization for volatile and third-party data."],
+    ["S0589", ["2.2","2.4"], "Check copy integrity and distinguish capture limitations from later changes."],
+    ["S0607", ["2.4"], "Evaluate the acquisition record and document the collection window."],
+    ["K0744", ["3.1","3.2"], "Interpret Windows file metadata, registry and execution traces."],
+    ["S0856", ["4.4","4.5"], "Compare captured processes and drivers with independent file evidence."]
+  ],
+  "analiza-zagrozen": [
+    ["S0910", ["3.1","3.3","3.6"], "Assess competing campaign explanations, source independence and the intelligence value of a sample report."],
+    ["S0874", ["3.5"], "Examine flow direction and timing against supplied DNS and TLS records."]
+  ],
+  "standardy-zabezpieczen": [
+    ["S0428", ["1.3","1.7"], "Design hybrid service boundaries and compare layered designs."],
+    ["T1508", ["1.7"], "Plan independent protective layers and document trade-offs."],
+    ["S0569", ["2.3","2.4"], "Design enforcement points and access rules for services and devices."],
+    ["S0880", ["4.4"], "Assess traffic visibility and the placement of boundary controls."],
+    ["T0309", ["5.3"], "Review the acceptance evidence for network segmentation controls."]
+  ],
+  "utrzymanie-systemow": [
+    ["S0686", ["2.4"], "Evaluate exposure, service impact and existing protection against risk tolerance."]
+  ],
+  "ryzyko-i-odpornosc": [
+    ["S0686", ["2.4", "2.5", "2.6"], "Estimate loss frequency, impact, uncertainty and residual risk."],
+    ["S0667", ["2.6"], "Compare the design and observed effects of two interdependent controls."],
+    ["T0309", ["5.8"], "Independently retest whether the correction remains effective after another deployment."]
+  ],
+  "nadzor-bezpieczenstwa": [
+    ["S0619", ["3.4", "3.5"], "Audit network access decisions and reconcile endpoint activity with monitoring records."],
+    ["S0667", ["2.7"], "Examine the design of a control separately from its operating effectiveness."],
+    ["T1279", ["5.1", "5.5"], "Draft findings and a scoped opinion for the audit audience."]
+  ],
+  "appsec": [
+    ["K1318", ["4.3", "4.5"], "Relate model retraining, dataset versions and independent evaluation to release criteria."]
+  ],
+  "iam": [
+    ["S0485", ["2.1", "2.2", "2.3"], "Plan registration, replacement and recovery of authenticators in a case exercise. This is not a verified production deployment."]
+  ],
+  "security-operations-foundations": [
+    ["S0607", ["4.1"], "Collect a scoped subset of simulated Windows events, retain the original and document the source, collection time and chain of custody. This exercise uses a CSV file and excludes live disk or memory capture."],
+    ["K0744", ["4.1", "4.3"], "Distinguish Windows memory and disk records from evidence of execution."],
+    ["K1087", ["3.3"], "Identify pressure and impersonation in a payment request and separate the observed facts from a suspicion."]
+  ],
+  "ai-security-foundations": [
+    ["K0898", ["1.2", "1.5"], "Compare local and hosted service boundaries and identify provider responsibilities."],
+    ["K1321", ["1.1", "1.2"], "Match classification, generation and rule-based processing to a support task."],
+    ["K1334", ["1.4"], "Use an excerpt from the NIST AI RMF when reviewing an AI pilot."],
+    ["S0686", ["1.4"], "Assess the impact and priority of two AI risks and evaluate evidence of mitigation."],
+    ["K1318", ["2.3", "2.4"], "Separate training, validation and evaluation sets and review proposed updates."],
+    ["K1317", ["3.2"], "Compare group error rates and recognize possible sampling bias."],
+    ["S0805", ["5.1"], "Propose initial containment, ownership and review timing in a disclosure scenario."]
+  ],
+  "threat-and-evidence-foundations": [
+    ["S0856", ["1.2", "1.3"], "Interpret browser profile traces against other sources and assess their independence."],
+    ["K0744", ["3.3", "3.4"], "Explain file activity and Windows event sources in a supplied timeline."],
+    ["S0482", ["4.1", "4.2", "4.3"], "Assess competing explanations for cloud synchronization, user attribution and removable device activity."]
+  ],
+  "secure-design-foundations": [
+    ["T1508", ["5.1", "5.2"], "Plan the architectural transition to per-service access, including pilot selection, rollout and rollback."]
+  ],
+  "cyber-risk-foundations": [
+    ["K1318", ["1.3"], "Separate training, independent validation, approval and monitoring in a retraining decision."],
+    ["K1317", ["2.2"], "Distinguish sample selection and labelling bias in a routing model."],
+    ["T1083", ["3.1"], "Select input, data and human approval controls for a document assistant."],
+    ["S0097", ["3.3"], "Apply role and retention rules on a sample settings sheet and specify confirmation tests."],
+    ["T1547", ["4.3"], "Compare the proposed use of stored data with the supplied obligations and privacy review criteria."]
+  ],
+  "security-testing-foundations": [
+    ["T1119", ["5.1", "5.2"], "Recommend remediation priorities and temporary safeguards. Determine which findings can be closed from the two supplied release records."]
+  ],
+  "llm-rag-application-security": [
+    ["S0569", ["1.3", "1.8"], "Design access, channel and credential controls for a hosted model and a local deployment from supplied architecture records."]
+  ],
+  "ai-governance-risk": [
+    ["K0678", ["1.6"], "Apply supplied GDPR excerpts to assess automated decisions, human involvement and exceptions."],
+    ["K1332", ["1.3", "1.6"], "Separate provider and deployer responsibilities and check the role of the organisation against supplied EU AI Act excerpts."]
+  ],
+  "ai-security-architecture": [
+    ["K1321", ["1.1"], "Select appropriate AI methods for operational requests and alert handling."],
+    ["S0863", ["5.2"], "Reconcile incident logs and assess competing interpretations of a recorded event."]
+  ],
+  "ai-red-teaming": [
+    ["K1318", ["1.8", "1.10"], "Distinguish the roles of training, validation and independent test data. Review model version records and limits on reuse."],
+    ["S0955", ["4.2", "4.4", "4.9"], "Evaluate classifier results using expert labels, assess sample independence and distinguish changes to the model from changes to the surrounding service."]
+  ]
+}

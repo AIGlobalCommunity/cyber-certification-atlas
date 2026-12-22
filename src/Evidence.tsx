@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { ExternalLink } from 'lucide-react'
-import { type Credential, topicNames } from './catalog.ts'
+import { type Credential, find, topicNames } from './catalog.ts'
 import { declaredOverlap } from './metrics.ts'
+import { link } from './routes.ts'
 import referenceData from '../data/syllabi/references.json' with { type: 'json' }
+import crosswalks from '../data/syllabi/crosswalks.json' with { type: 'json' }
 
 export const references: Record<string, { id: string; statement: string; role: string }> = referenceData
 export const sourceKind = (c: Credential) =>
@@ -15,6 +17,8 @@ export function hasUnmapped(c: Credential) {
 export function Syllabus({ item }: { item: Credential }) {
   const { evidence: e } = item
   const [open, setOpen] = useState(false)
+  const pair = crosswalks.find((p) => p.target === item.slug || p.candidate === item.slug)
+  const partner = pair && find(pair.target === item.slug ? pair.candidate : pair.target)
   const unmapped = e.sections.filter((s) => !s.topics.length).length
   const skipped = e.sections.flatMap((s) => s.objectives ?? []).filter((o) => !o.topics.length).length
   return (
@@ -30,6 +34,11 @@ export function Syllabus({ item }: { item: Credential }) {
         {e.examUrl && (
           <a className="external" href={e.examUrl} target="_blank" rel="noopener noreferrer">
             Additional source <ExternalLink size={14} />
+          </a>
+        )}
+        {pair && partner && (
+          <a className="external" href={link('compare', { target: pair.target, candidate: pair.candidate })}>
+            Compare sections with {partner.name}
           </a>
         )}
       </div>
@@ -68,6 +77,63 @@ export function Syllabus({ item }: { item: Credential }) {
   )
 }
 
+function SectionCrosswalk({ first, second }: { first: Credential; second: Credential }) {
+  const pair = crosswalks.find(
+    (p) =>
+      (p.target === first.slug && p.candidate === second.slug) ||
+      (p.target === second.slug && p.candidate === first.slug),
+  )
+  if (!pair) return null
+  const vendor = first.slug === pair.target ? first : second
+  const academy = first.slug === pair.candidate ? first : second
+  const scope = vendor.evidence
+  const objectiveIds = new Set(academy.evidence.sections.flatMap((s) => s.objectives?.map((o) => o.id) ?? []))
+  return (
+    <details>
+      <summary>Compare {vendor.label} sections with CyberLAB objectives</summary>
+      <p>
+        This editorial guide follows the order of the {vendor.name} syllabus in either comparison direction.
+        The links show where {academy.name} addresses each section. They add no points to the score.
+        Exam tasks, depth and recognition may differ. No issuer endorsement is implied.
+      </p>
+      {pair.scopeNote && <p><b>Assessment scope</b> · {pair.scopeNote}</p>}
+      <div className="source-row">
+        <a className="external" href={scope.url} target="_blank" rel="noopener noreferrer">
+          {vendor.label} · {scope.edition} <ExternalLink size={14} />
+        </a>
+        {scope.examUrl && (
+          <a className="external" href={scope.examUrl} target="_blank" rel="noopener noreferrer">
+            {vendor.label} additional source <ExternalLink size={14} />
+          </a>
+        )}
+      </div>
+      {scope.sections.map((section, index) => {
+        const row = pair.sections[index]
+        const ids = row?.ids.filter((id) => objectiveIds.has(id)) ?? []
+        return (
+          <div className="trace-item" key={section.title}>
+            <strong>{section.title}</strong>
+            <p>{row?.evidence || 'No section evidence recorded.'}</p>
+            <div className="source-row">
+              {ids.length ? ids.map((id) => (
+                <a
+                  key={id}
+                  href={new URL('#cel-' + id.replace('.', '-'), academy.syllabus).href}
+                  aria-label={academy.name + ' objective ' + id + ' (opens in a new tab)'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Objective {id}
+                </a>
+              )) : 'No confirmed objective link.'}
+            </div>
+          </div>
+        )
+      })}
+    </details>
+  )
+}
+
 export function Trace({ target, others }: { target: Credential; others: Credential[] }) {
   const [open, setOpen] = useState(false)
   const codes = declaredOverlap(target, others)
@@ -90,6 +156,7 @@ export function Trace({ target, others }: { target: Credential; others: Credenti
           {withGaps.map((c) => c.label).join(', ')}. See the syllabus notes below.
         </p>
       )}
+      {others.length === 1 && <SectionCrosswalk first={target} second={others[0]!} />}
       {codes && (
         <div className="code-matches">
           <b>NICE 2.2.0 · issuer-declared ID overlap</b>

@@ -4,6 +4,8 @@ import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import { preview } from 'vite'
 import { records, priceText, find } from '../../src/catalog.ts'
+import crosswalks from '../../data/syllabi/crosswalks.json' with { type: 'json' }
+import rankings from '../../data/syllabi/results.json' with { type: 'json' }
 
 let server, browser, base
 before(async () => {
@@ -34,7 +36,7 @@ async function visit(t, path = '', width = 1366) {
     await context.close()
     assert.deepEqual(errors, [], 'No runtime errors, missing assets or external requests')
   })
-  await page.goto(base + path)
+  await page.goto(base + (path || '#/roadmap'))
   await page.locator('h1').waitFor()
   return page
 }
@@ -114,6 +116,64 @@ test('compare, prevent self-comparison and recalculate directional coverage afte
   await page.locator('.info-box').waitFor()
   assert.equal(await page.getByLabel('Target certification').inputValue(), 'fundamentals')
   await assertSingleCoverage(page, 'fundamentals', 'network')
+})
+
+test('all 24 syllabus crosswalks link to the cited objectives in both directions on mobile', async (t) => {
+  const page = await visit(t, '', 320)
+  assert.equal(crosswalks.length, 24)
+  assert.equal(new Set(crosswalks.flatMap((p) => [p.target, p.candidate])).size, 48)
+  for (const pair of crosswalks) {
+    const vendor = find(pair.target)
+    const academy = find(pair.candidate)
+    const destination = '#/compare?target=' + vendor.slug + '&candidate=' + academy.slug
+    for (const item of [vendor, academy]) {
+      await page.goto(base + '#/certification/' + item.slug)
+      await page.getByRole('heading', { name: item.name, exact: true }).waitFor()
+      const link = page.locator('.source-proof a').filter({ hasText: 'Compare sections with' })
+      assert.equal(await link.getAttribute('href'), destination)
+      if (item === academy) await link.click()
+    }
+    for (const [target, alternative] of [[vendor, academy], [academy, vendor]]) {
+      await page.waitForURL(base + '#/compare?target=' + target.slug + '&candidate=' + alternative.slug)
+      await page.waitForFunction(
+        (slug) => document.querySelector('select[aria-label="Target certification"]')?.value === slug,
+        target.slug,
+      )
+      await assertSingleCoverage(page, target.slug, alternative.slug)
+      const details = page.locator('.trace details').filter({ hasText: 'sections with CyberLAB objectives' })
+      await details.locator('summary').press('Enter')
+      await details.locator('.trace-item').first().waitFor()
+      assert.equal(await details.locator('a.external').first().getAttribute('href'), vendor.evidence.url)
+      if (pair.scopeNote) assert.ok((await details.innerText()).includes(pair.scopeNote))
+      assert.equal(pair.sections.length, vendor.evidence.sections.length)
+      const rows = await details.locator('.trace-item').evaluateAll((nodes) =>
+        nodes.map((node) => ({
+          title: node.querySelector('strong').textContent,
+          evidence: node.querySelector('p').textContent,
+          links: [...node.querySelectorAll('a')].map((a) => a.href),
+        })),
+      )
+      assert.deepEqual(
+        rows,
+        pair.sections.map(({ ids, evidence }, i) => ({
+          title: vendor.evidence.sections[i].title,
+          evidence,
+          links: ids.map((id) => academy.syllabus.split('#')[0] + '#cel-' + id.replace('.', '-')),
+        })),
+      )
+      assert.ok(rows.every((row) => row.links.length > 0 && row.evidence.trim().length > 0))
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), target.slug)
+      if (target === vendor) await page.getByRole('button', { name: 'Swap certifications' }).click()
+    }
+  }
+  await page.goto(base + '#/compare?target=network&candidate=cloud')
+  await page.waitForFunction(
+    () => document.querySelector('select[aria-label="Target certification"]')?.value === 'network',
+  )
+  assert.equal(
+    await page.locator('.trace summary').filter({ hasText: 'sections with CyberLAB objectives' }).count(),
+    0,
+  )
 })
 
 test('saved credentials persist locally, can be removed and navigation works on a phone', async (t) => {
@@ -326,15 +386,20 @@ test('partial pairs explain gaps, support navigation and find the cheapest equal
   const original = await card.locator('.pair-open').getAttribute('href')
   assert.match(await card.innerText(), /10 of 11 topics/)
   assert.match(await card.innerText(), /90\.9%/)
-  assert.match(await card.innerText(), /\$1,150 USD/)
-  assert.match(original, /candidate=cisco-ccnp-cybersecurity&second=htb-cdep/)
+  assert.match(await card.innerText(), /≈\$322 USD/)
+  assert.match(original, /candidate=analiza-zagrozen&second=htb-cjca/)
   await card.getByLabel('Next pair').click()
   assert.notEqual(await card.locator('.pair-open').getAttribute('href'), original)
-  assert.match(await card.innerText(), /≈\$917 USD/)
+  assert.match(await card.innerText(), /≈\$1,216 USD/)
   await card.getByLabel('Previous pair').click()
   assert.equal(await card.locator('.pair-open').getAttribute('href'), original)
   await card.getByLabel('Order top pairs').selectOption('cost')
-  assert.match(await card.innerText(), /≈\$466 USD/)
+  await card.getByLabel('Next pair').click()
+  assert.match(await card.innerText(), /≈\$342 USD/)
+  assert.match(await card.locator('.pair-open').getAttribute('href'), /candidate=cisco-ccst-cybersecurity&second=analiza-zagrozen/)
+  await card.getByLabel('Previous pair').click()
+  assert.match(await card.innerText(), /≈\$322 USD/)
+  assert.match(await card.locator('.pair-open').getAttribute('href'), /candidate=analiza-zagrozen&second=htb-cjca/)
   assert.match(await card.innerText(), /≈\$217/)
   assert.match(await card.innerText(), /90\.9%/)
   await card.locator('.pair-open').click()
@@ -392,7 +457,11 @@ test('coverage report filters 135 targets, ranks all pairs and shows sources for
   await filters.locator('select').first().selectOption('CyberLAB Academy')
   assert.equal(await rows.count(), 24)
   await filters.locator('select').last().selectOption('improved')
-  assert.equal(await rows.count(), 17)
+  const gains = rankings.filter((r) => find(r.slug).provider === 'CyberLAB Academy' && r.combined > r.hits)
+  assert.deepEqual(
+    await rows.evaluateAll((items) => items.map((li) => li.dataset.target).sort()),
+    gains.map((r) => r.slug).sort(),
+  )
   await filters.getByRole('button', { name: 'Reset' }).click()
   await filters.locator('input').fill('PNPT')
   assert.equal(await rows.count(), 1)
@@ -420,7 +489,12 @@ test('coverage report filters 135 targets, ranks all pairs and shows sources for
 
 test('declared NICE breakdown remains separate from the topic percentage and ECSF context', async (t) => {
   const page = await visit(t, '#/compare?target=fundamentals&candidate=cloud&second=iam', 320)
-  assert.match(await page.locator('.pair-summary').innerText(), /61\.5%/)
+  const topics = find('fundamentals').topics
+  const union = new Set([...find('cloud').topics, ...find('iam').topics])
+  const shared = topics.filter((id) => union.has(id)).length
+  const summary = await page.locator('.pair-summary').innerText()
+  assert.ok(summary.includes(shared + ' of ' + topics.length))
+  assert.ok(summary.includes(Math.round((1000 * shared) / topics.length) / 10 + '%'))
   const panel = page.locator('.code-matches')
   assert.match(await panel.innerText(), /25\.6%.*20%.*26\.1%/s)
   await panel.locator('summary').click()
@@ -432,4 +506,64 @@ test('declared NICE breakdown remains separate from the topic percentage and ECS
   const section = page.locator('.scope-section').first()
   await section.locator('summary').click()
   assert.match(await section.innerText(), /NICE · .+ECSF ·/s)
+})
+
+test('the default PL/EN roadmap opens each reviewed pair and shows the same objective links', async (t) => {
+  const page = await visit(t, './', 390)
+  await page.waitForURL(/roadmap\.html$/)
+  assert.equal(await page.locator('#matrix button[data-i]').count(), records.length)
+  const data = await page.locator('#data').evaluate(el => JSON.parse(el.textContent))
+  const index = slug => data.items.findIndex(c => c.slug === slug)
+  await page.locator('#pl').click()
+  for (const g of crosswalks) {
+    const vendor = index(g.target), academy = index(g.candidate)
+    await page.goto(base + 'roadmap.html#map')
+    await page.locator('#matrix button[data-i="' + academy + '"]').click()
+    assert.equal(await page.locator('#detail .path').count(), data.summary[academy].filter((r, i, all) => i < 2 && (r || all[i + 2])).length)
+    assert.match(await page.locator('#detail').innerText(), /Jak opanować ten zakres/)
+    const pair = page.locator('#detail .guide-link a')
+    assert.equal(await pair.getAttribute('href'), '#compare/' + vendor + '/' + academy)
+    await pair.click()
+    const panel = page.locator('details.guide')
+    await panel.locator('summary').click()
+    assert.match(await panel.locator('summary').innerText(), /Porównaj zakresy programów/)
+    assert.equal(await panel.locator('.source').count(), g.sections.length)
+    if (g.scopeNote) {
+      const note = panel.locator(':scope > p').first()
+      const polish = await note.innerText()
+      assert.ok(polish.length > 50 && polish !== g.scopeNote)
+      const title = panel.locator('.source h3').first()
+      if (!g.target.startsWith('giac-')) assert.notEqual(await title.innerText(), g.sections[0].title)
+      await page.locator('#en').click()
+      assert.equal(await note.innerText(), g.scopeNote)
+      assert.equal(await title.innerText(), g.sections[0].title)
+      await page.locator('#pl').click()
+      assert.equal(await note.innerText(), polish)
+    }
+    const vendorCount = find(g.target).topics.length
+    assert.match(await page.locator('.metrics b').first().innerText(), /^100%$/)
+    const expected = g.sections.flatMap(s => s.ids.map(id =>
+      find(g.candidate).syllabus.split('#')[0] + '#cel-' + id.replace('.', '-')))
+    assert.deepEqual(await panel.locator('.guide-goals a').evaluateAll(nodes => nodes.map(a => a.href)), expected)
+    assert.match(await panel.locator('.guide-goals a').first().innerText(), /^Cel /)
+    const editorial = data.items[academy].evidence.sections.flatMap(s =>
+      s.direct.flatMap(code => s.examples?.[code] ?? []))
+    const profileProof = page.locator('.proof').last()
+    const sources = await profileProof.locator('.guide-goals a').evaluateAll(nodes => nodes.map(a => a.href))
+    assert.deepEqual(sources, editorial.map(id =>
+      find(g.candidate).syllabus.split('#')[0] + '#cel-' + id.replace('.', '-')))
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+    await page.goto(base + 'roadmap.html#compare/' + academy + '/' + vendor)
+    await page.waitForFunction(i => document.querySelector('.choices select')?.value === String(i), academy)
+    assert.equal(await panel.count(), 1)
+    assert.equal(await page.locator('.metrics b').first().innerText(),
+      (Math.round(1000 * vendorCount / find(g.candidate).topics.length) / 10) + '%')
+  }
+  await page.locator('#en').click()
+  assert.match(await page.locator('.guide summary').innerText(), /Compare syllabus sections/)
+  await page.goto(base + 'roadmap.html#budget')
+  await page.getByText('With a cheaper option', { exact: true }).waitFor()
+  const eligible = data.items.filter(item => !item.tier && item.usd >= 900)
+  const qualified = eligible.filter(item => data.summary[item.target].slice(2).some(Boolean))
+  assert.equal(await page.locator('.metrics b').nth(1).innerText(), String(qualified.length))
 })

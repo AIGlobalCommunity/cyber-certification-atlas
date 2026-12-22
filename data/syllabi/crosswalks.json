@@ -1,0 +1,2095 @@
+[
+  {
+    "target": "comptia-security-plus",
+    "candidate": "fundamentals",
+    "edition": "SY0-801 • objectives v2.0",
+    "sections": [
+      {
+        "title": "1.1–1.3 · Security principles, controls, change and encryption",
+        "ids": [
+          "1.1",
+          "1.2",
+          "1.3"
+        ],
+        "evidence": "Choose controls for an electronic transaction, assess a change and distinguish encryption, hashing, digital signatures and certificate trust."
+      },
+      {
+        "title": "2.1–2.6 · Threat indicators, weaknesses and AI exposure",
+        "ids": [
+          "2.1",
+          "2.2",
+          "2.3",
+          "2.4",
+          "2.5",
+          "2.6"
+        ],
+        "evidence": "Assess exposure, distinguish likely threat sources and recognize suspicious activity. Decide how to handle sensitive material and unreliable output in an AI service."
+      },
+      {
+        "title": "3.1–3.2 · Infrastructure choices and protection of access paths",
+        "ids": [
+          "3.1",
+          "3.2"
+        ],
+        "evidence": "Identify who protects a workload, place trust boundaries and justify access decisions using segmentation, identity and device state."
+      },
+      {
+        "title": "3.3–3.4 · Protecting information and planning for disruption",
+        "ids": [
+          "3.3",
+          "3.4"
+        ],
+        "evidence": "Classify information, select safeguards for its lifecycle and evaluate recovery tests against business tolerances."
+      },
+      {
+        "title": "4.1–4.2 · Hardening, filtering and application safeguards",
+        "ids": [
+          "4.1",
+          "4.2"
+        ],
+        "evidence": "Check workstation settings, firewall rules, wireless security and application safeguards. Track ownership, support periods and disposal."
+      },
+      {
+        "title": "4.3–4.4 · Vulnerability management, reporting and monitoring",
+        "ids": [
+          "4.3",
+          "4.4"
+        ],
+        "evidence": "Reconcile code review findings and vulnerability reports with affected assets. Prioritize fixes, verify remediation and interpret monitoring evidence."
+      },
+      {
+        "title": "4.5–4.6 · Identity, authentication and automated operations",
+        "ids": [
+          "4.5",
+          "4.6"
+        ],
+        "evidence": "Select authentication methods and privileges, then set approval and rollback conditions for automated actions."
+      },
+      {
+        "title": "4.7–4.8 · Response, evidence preservation and investigation",
+        "ids": [
+          "4.7",
+          "4.8"
+        ],
+        "evidence": "Select containment and restoration steps. Reconstruct the timeline from logs and network observations while preserving evidence integrity and custody."
+      },
+      {
+        "title": "5.1–5.6 · Policy, organizational and supplier risk, compliance and assurance",
+        "ids": [
+          "5.1",
+          "5.2",
+          "5.3",
+          "5.4",
+          "5.5",
+          "5.6"
+        ],
+        "evidence": "Assign policy ownership, review supplier and organizational risks, document privacy and compliance controls and measure whether staff training works."
+      }
+    ]
+  },
+  {
+    "target": "cisco-ccst-cybersecurity",
+    "candidate": "network",
+    "edition": "CCST Cybersecurity · 100-160 · Certiport objective domains (2025)",
+    "sections": [
+      {
+        "title": "1.1–1.2 · Security concepts and common threats",
+        "ids": [
+          "1.3",
+          "6.3",
+          "8.1"
+        ],
+        "evidence": "A trust-boundary diagram connects confidentiality, integrity and availability to layered safeguards. Candidates distinguish common threats from service faults and correct an endpoint baseline."
+      },
+      {
+        "title": "1.3–1.4 · Access, credentials and data protection",
+        "ids": [
+          "4.1",
+          "4.2",
+          "4.3"
+        ],
+        "evidence": "An access decision connects RADIUS, MFA, permission scope and accounting to a session. Candidates assess gateway identity and select protections for data in transit, at rest and in use."
+      },
+      {
+        "title": "2.1–2.3 · Protocols, addressing and infrastructure",
+        "ids": [
+          "1.2",
+          "2.1",
+          "2.3",
+          "3.1"
+        ],
+        "evidence": "Candidates diagnose service dependencies and protocol limitations, interpret IPv4, IPv6 and NAT, and locate boundary controls across physical, virtual and cloud segments."
+      },
+      {
+        "title": "2.4–2.5 · Wireless and remote access safeguards",
+        "ids": [
+          "3.2",
+          "4.4",
+          "5.1",
+          "5.2"
+        ],
+        "evidence": "A small-office exercise combines Wi-Fi configuration and guest isolation with ACLs, firewall policies, NAC and VPN access checks."
+      },
+      {
+        "title": "3.1–3.3 · Operating system safeguards and endpoint compliance",
+        "ids": [
+          "4.1",
+          "6.1",
+          "8.1",
+          "9.2"
+        ],
+        "evidence": "Workstation reviews compare operating-system controls, network diagnostic output and device inventories against access policies, BYOD safeguards and applicable requirements."
+      },
+      {
+        "title": "3.4–3.6 · Updates, system event analysis and remediation",
+        "ids": [
+          "6.2",
+          "7.2",
+          "8.2"
+        ],
+        "evidence": "Candidates correlate operating-system and application events, plan staged updates and use scan and quarantine reports to decide when an endpoint may reconnect."
+      },
+      {
+        "title": "4.1–4.2 · Weakness identification, intelligence and communication",
+        "ids": [
+          "8.2",
+          "10.3",
+          "10.4"
+        ],
+        "evidence": "Candidates validate supplied exposure findings against asset versions and threat advisories, prioritize fixes and communicate revised recommendations through controlled reports."
+      },
+      {
+        "title": "4.3–4.4 · Risk decisions and continuity planning",
+        "ids": [
+          "7.1",
+          "7.3",
+          "8.4"
+        ],
+        "evidence": "A risk register connects data sensitivity and residual risk with continuity arrangements, recovery priorities and measured restoration times."
+      },
+      {
+        "title": "5.1 · Event monitoring and escalation",
+        "ids": [
+          "6.1",
+          "6.2",
+          "6.3",
+          "6.4"
+        ],
+        "evidence": "Packet and log observations inform SIEM triage, thresholds for escalation and the boundary between automated and human response decisions."
+      },
+      {
+        "title": "5.2 · Forensic reasoning and evidence handling",
+        "ids": [
+          "9.1",
+          "9.3",
+          "9.4"
+        ],
+        "evidence": "Candidates preserve a traffic capture, reconcile host and network artifacts, document custody and use multiple analytical models to qualify attribution."
+      },
+      {
+        "title": "5.3–5.4 · Notification duties and response processes",
+        "ids": [
+          "7.2",
+          "7.4",
+          "9.2",
+          "10.4"
+        ],
+        "evidence": "Incident exercises cover containment, recovery and follow-up. Candidates identify applicable reporting rules, recipients and deadlines from an organizational case file."
+      }
+    ]
+  },
+  {
+    "target": "giac-gicsp",
+    "candidate": "ot",
+    "edition": "GICSP · 10 outcomes",
+    "sections": [
+      {
+        "title": "1. Industrial endpoint protection",
+        "ids": [
+          "3.3",
+          "3.4",
+          "3.5"
+        ],
+        "evidence": "Review Windows and Unix baselines, accounts, services and application controls. Evaluate update tests, vendor constraints, timing and rollback."
+      },
+      {
+        "title": "2. Control system architecture",
+        "ids": [
+          "2.1",
+          "2.3"
+        ],
+        "evidence": "Locate field, control, supervisory and operational services on Purdue levels 0–3. Justify separate protection zones by function and impact."
+      },
+      {
+        "title": "3. Industrial security concepts",
+        "ids": [
+          "1.3",
+          "1.5"
+        ],
+        "evidence": "Distinguish control and safety functions, and weigh IT maintenance deadlines against plant safety and the authority of the operator."
+      },
+      {
+        "title": "4. Policies for industrial environments",
+        "ids": [
+          "1.5"
+        ],
+        "evidence": "Translate an organization-wide policy into an auditable ICS rule with an owner, a risk decision and a time-limited exception."
+      },
+      {
+        "title": "5. Intelligence and threat models",
+        "ids": [
+          "1.4"
+        ],
+        "evidence": "Check a vendor advisory against the installed version, model a threat across trust boundaries and assess consequences and barriers in a process hazard analysis."
+      },
+      {
+        "title": "6. Lower control layers",
+        "ids": [
+          "1.3"
+        ],
+        "evidence": "Trace a sensor, PLC and actuator on a control diagram. Identify the effect of signal loss, a shared dependency and the conditions for independent protection."
+      },
+      {
+        "title": "7. Supervisory control layers",
+        "ids": [
+          "2.3"
+        ],
+        "evidence": "Evaluate the effect of stale data and excessive access on HMI, SCADA, historians and production services. Define acceptance criteria for a corrected boundary."
+      },
+      {
+        "title": "8. Industrial communication risks",
+        "ids": [
+          "2.2",
+          "4.1"
+        ],
+        "evidence": "Interpret passive TCP/IP observations, compare Modbus/TCP and OPC UA protections and distinguish application identity, message integrity and confidentiality."
+      },
+      {
+        "title": "9. Risk-driven restoration and response",
+        "ids": [
+          "1.5",
+          "4.4",
+          "5.2",
+          "5.3"
+        ],
+        "evidence": "Weigh containment against human safety and production risk. Document operator approval, stop conditions, restoration order and evidence of readiness."
+      },
+      {
+        "title": "10. Wireless industrial risks",
+        "ids": [
+          "2.6"
+        ],
+        "evidence": "Assess Wi-Fi and industrial sensor networks for interference, authentication, key protection, gateway failure and loss of redundant paths."
+      }
+    ]
+  },
+  {
+    "target": "comptia-cysa-plus",
+    "candidate": "soc-noc",
+    "edition": "CS0-004 • objectives v2.0",
+    "sections": [
+      {
+        "title": "1.1–1.3 · Indicators across systems, logs, network traffic and suspicious files",
+        "ids": [
+          "1.1",
+          "1.3",
+          "1.4",
+          "2.1",
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.5"
+        ],
+        "evidence": "Correlate identity and system records, network flows and email traces. Compare a file report with endpoint process evidence before judging harmful activity."
+      },
+      {
+        "title": "1.4–1.6 · Intelligence, hunting and oversight of AI in operations",
+        "ids": [
+          "1.6",
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.4",
+          "5.3"
+        ],
+        "evidence": "Model threats at trust boundaries, test a hunting hypothesis and validate automation. Check AI output against source data and apply sharing restrictions and human approval rules."
+      },
+      {
+        "title": "2.1–2.2 · Planning scans and interpreting web and infrastructure findings",
+        "ids": [
+          "2.3",
+          "2.5"
+        ],
+        "evidence": "Choose an authorized review method, scope and stop conditions. Reconcile supplied web application, server, cloud and dependency reports with deployed versions."
+      },
+      {
+        "title": "2.3–2.4 · Risk prioritization, safeguards and remediation",
+        "ids": [
+          "2.4",
+          "4.5"
+        ],
+        "evidence": "Prioritize exposure by service impact and exploitation likelihood, select compensating controls and require a time-bound fix with verification."
+      },
+      {
+        "title": "3.1–3.3 · Incident analysis, evidence handling and restoration",
+        "ids": [
+          "2.2",
+          "2.6",
+          "3.6",
+          "4.4",
+          "5.1",
+          "5.2",
+          "5.5"
+        ],
+        "evidence": "Triage and escalate an incident, preserve evidence and reconstruct the timeline. Weigh isolation, document the handoff and validate service recovery."
+      },
+      {
+        "title": "4.1–4.2 · Communicating assessment and incident findings",
+        "ids": [
+          "4.5",
+          "5.2",
+          "5.4",
+          "5.6"
+        ],
+        "evidence": "Brief decision makers on service impact, overdue fixes, risk and operational metrics. Tailor communication to each recipient and record the next shift’s actions."
+      }
+    ]
+  },
+  {
+    "target": "giac-gcih",
+    "candidate": "koordynacja-reagowania",
+    "edition": "GCIH · 15 outcomes",
+    "scopeNote": "CyberLAB evaluates defensive decisions using supplied evidence. Some GCIH outcomes also require performing technical actions. Shared topics do not validate those practical skills.",
+    "sections": [
+      {
+        "title": "1. Credential attack recognition",
+        "ids": [
+          "1.7",
+          "3.4"
+        ],
+        "evidence": "Candidates interpret failed and successful sign-ins, check MFA results and assess revocation. Conducting password attacks is outside the assessment."
+      },
+      {
+        "title": "2. Recognizing concealed activity",
+        "ids": [
+          "2.6",
+          "4.5"
+        ],
+        "evidence": "Host timelines and sensor gaps help distinguish concealed activity or persistent access from maintenance. Recurring signs trigger a decision on reopening the case."
+      },
+      {
+        "title": "3. Identifying covert traffic",
+        "ids": [
+          "2.8"
+        ],
+        "evidence": "Candidates correlate a tool alert with flow and service records, assess a possible covert channel and justify a proportionate traffic restriction."
+      },
+      {
+        "title": "4. Host compromise indicators",
+        "ids": [
+          "2.6",
+          "3.2"
+        ],
+        "evidence": "Records from two devices help assess suspected movement between hosts. Candidates define the isolation boundary and review its impact on dependent services."
+      },
+      {
+        "title": "5. Web reference weaknesses",
+        "ids": [
+          "2.2",
+          "3.5"
+        ],
+        "evidence": "The responder compares document ownership, authorization decisions and recorded access to identify a broken object reference and specify a fix. Exploitation is not tested."
+      },
+      {
+        "title": "6. Coordinating investigations",
+        "ids": [
+          "1.1",
+          "1.3",
+          "2.1",
+          "2.5",
+          "5.4"
+        ],
+        "evidence": "Candidates use PICERL and DAIR to coordinate a response, revise scope when evidence changes and assign a corrective action after reviewing the incident."
+      },
+      {
+        "title": "7. AI-specific risks and LLM defenses",
+        "ids": [
+          "1.8"
+        ],
+        "evidence": "Candidates trace untrusted log content into an LLM response and decide what to redact, which permissions to restrict and where human approval is required. Offensive use is excluded."
+      },
+      {
+        "title": "8. Investigating malware with AI",
+        "ids": [
+          "2.5"
+        ],
+        "evidence": "File metadata, sandbox observations and process history serve as independent checks on an AI-assisted malware assessment. Candidates work from supplied reports."
+      },
+      {
+        "title": "9. Network and log review",
+        "ids": [
+          "2.6",
+          "2.8"
+        ],
+        "evidence": "A common timeline connects device records to network flows and service events. The responder distinguishes contact from confirmed impact and documents gaps."
+      },
+      {
+        "title": "10. Exposure discovery",
+        "ids": [
+          "2.1"
+        ],
+        "evidence": "Candidates assess scan alerts against authorized work, a supplied network map and vulnerability findings. They do not perform active discovery or scanning."
+      },
+      {
+        "title": "11. Credentials and cloud storage protection",
+        "ids": [
+          "2.7",
+          "3.3",
+          "3.4"
+        ],
+        "evidence": "Cloud audit records distinguish exposed storage from confirmed reads. The responder coordinates access restrictions and verifies that compromised sessions have ended."
+      },
+      {
+        "title": "12. SMB protections",
+        "ids": [
+          "3.1"
+        ],
+        "evidence": "The assessment covers SMB settings, share permissions and evidence of allowed and denied access. Live share discovery and access are outside the exercise."
+      },
+      {
+        "title": "13. Password security concepts",
+        "ids": [
+          "1.7",
+          "3.4"
+        ],
+        "evidence": "Candidates interpret a documented password hash format, evaluate storage, reuse and MFA risks, and verify that account protections are effective."
+      },
+      {
+        "title": "14. Web API exposure",
+        "ids": [
+          "2.2",
+          "3.6"
+        ],
+        "evidence": "Candidates compare recorded API requests, returned fields and service actions with client permissions and assess a fix. The exercise excludes live API abuse."
+      },
+      {
+        "title": "15. Application input risks",
+        "ids": [
+          "3.8"
+        ],
+        "evidence": "Candidates interpret SQL and command injection alerts, distinguish rejection from impact and verify remediation using supplied test results. No attack execution is required."
+      }
+    ]
+  },
+  {
+    "target": "giac-gcld",
+    "candidate": "cloud",
+    "edition": "GCLD · 16 outcomes",
+    "scopeNote": "The exercises focus on architecture decisions and evidence of effective controls. A match does not establish practical proficiency on every cloud platform.",
+    "sections": [
+      {
+        "title": "1. Cloud intrusions and response",
+        "ids": [
+          "4.7",
+          "5.2",
+          "5.4",
+          "5.5"
+        ],
+        "evidence": "Candidates check test authorization and provider restrictions, distinguish approved activity from an intrusion, and coordinate evidence preservation, containment and recovery."
+      },
+      {
+        "title": "2. Cloud accounts",
+        "ids": [
+          "2.1",
+          "2.2",
+          "2.3",
+          "2.4"
+        ],
+        "evidence": "An account review compares owner, administrator, user and workload identities. Candidates verify effective permissions and select safeguards for privileged and emergency sessions."
+      },
+      {
+        "title": "3. Automated cloud configuration",
+        "ids": [
+          "4.1"
+        ],
+        "evidence": "A versioned infrastructure plan and recurring policy checks expose configuration drift. A second deployment verifies that the correction persists."
+      },
+      {
+        "title": "4. Cloud event collection",
+        "ids": [
+          "5.1",
+          "5.7"
+        ],
+        "evidence": "Candidates trace sign-in, administrative and data events from individual accounts into central storage and a SIEM, checking delays, missing records, retention and analyst access."
+      },
+      {
+        "title": "5. Cloud network fundamentals",
+        "ids": [
+          "3.1",
+          "3.2"
+        ],
+        "evidence": "A connection diagram links subnet addresses, DNS responses, routes and private endpoints to stateful and stateless rules that govern both directions of traffic."
+      },
+      {
+        "title": "6. Containers and storage",
+        "ids": [
+          "3.4",
+          "4.4",
+          "4.6"
+        ],
+        "evidence": "Candidates choose object, file or block storage and verify replica isolation, event permissions and concurrency limits as container and serverless workloads scale."
+      },
+      {
+        "title": "7. Sensitive information discovery and storage",
+        "ids": [
+          "2.6",
+          "3.4",
+          "3.5"
+        ],
+        "evidence": "A classification exercise identifies sensitive fields. Candidates verify encryption and tenant isolation, then compare an authorized report with a blocked export and its alert."
+      },
+      {
+        "title": "8. External identity and authorization",
+        "ids": [
+          "2.1",
+          "2.5",
+          "2.8"
+        ],
+        "evidence": "Federation and delegated access reviews test partner identity, cross-tenant restrictions, service outages, session expiry and the effective time of access removal."
+      },
+      {
+        "title": "9. Built-in security frameworks",
+        "ids": [
+          "4.1",
+          "4.2",
+          "4.8"
+        ],
+        "evidence": "An application security requirement becomes a baseline setting and a CI/CD release check. Candidates compare compliant and rejected changes and document how exceptions expire."
+      },
+      {
+        "title": "10. Cloud traffic monitoring",
+        "ids": [
+          "5.1",
+          "5.3"
+        ],
+        "evidence": "Candidates select a monitoring point, correlate cloud flow records with supplied packets and assess how sampling and encryption affect an alert and the response decision."
+      },
+      {
+        "title": "11. Cloud risk and obligations",
+        "ids": [
+          "1.3",
+          "1.4",
+          "1.5",
+          "1.7",
+          "5.8"
+        ],
+        "evidence": "A risk register and audit worksheet connect regulatory duties, data location, provider assurance and contractual terms to accountable owners and corrective actions."
+      },
+      {
+        "title": "12. Secret protection",
+        "ids": [
+          "2.1",
+          "2.3",
+          "2.4"
+        ],
+        "evidence": "Candidates assign custody of emergency credentials, evaluate federation and MFA, and verify secret retrieval, rotation and revocation without disclosing credential values."
+      },
+      {
+        "title": "13. Compute deployment safeguards",
+        "ids": [
+          "4.3",
+          "4.5"
+        ],
+        "evidence": "Image provenance and component records inform resource allocation and staged patching. Candidates verify service exposure and functionality on existing and replacement instances."
+      },
+      {
+        "title": "14. Cloud network protection",
+        "ids": [
+          "2.4",
+          "3.2",
+          "3.3"
+        ],
+        "evidence": "An isolated application design restricts remote administration and direct backend access. Candidates assess layered protections for traffic floods and unwanted application requests."
+      },
+      {
+        "title": "15. Shared duties and threat-driven defenses",
+        "ids": [
+          "1.1",
+          "1.6"
+        ],
+        "evidence": "A responsibility matrix distinguishes provider and customer duties across three service models. A threat model identifies a shared dependency and tests safeguards against account compromise."
+      },
+      {
+        "title": "16. Protected data use",
+        "ids": [
+          "3.3",
+          "3.8",
+          "5.6"
+        ],
+        "evidence": "Candidates verify TLS on both legs of a user request, then assess connection protection, availability and transaction integrity during scaling and failover."
+      }
+    ]
+  },
+  {
+    "target": "giac-gcfa",
+    "candidate": "dochodzenia-cyfrowe",
+    "edition": "GCFA · 10 outcomes",
+    "scopeNote": "The guide covers Windows evidence and response workflows. Interpreting a supplied capture does not establish the ability to conduct a full live investigation.",
+    "sections": [
+      {
+        "title": "1. Suspicious activity in memory",
+        "ids": [
+          "4.4",
+          "4.5"
+        ],
+        "evidence": "Compare process and driver anomalies in a captured memory image with disk findings. Check whether a legitimate security tool could account for the difference."
+      },
+      {
+        "title": "2. Volatile Windows activity",
+        "ids": [
+          "2.4",
+          "4.4"
+        ],
+        "evidence": "Relate threads, handles, command-line records and network activity to a Windows process, including the effect of memory collection."
+      },
+      {
+        "title": "3. Enterprise response investigations",
+        "ids": [
+          "1.2",
+          "4.6",
+          "5.5"
+        ],
+        "evidence": "Prioritize hosts, reconstruct a sequence across the organization and coordinate evidence collection, containment and recovery decisions with the incident team."
+      },
+      {
+        "title": "4. Reconstructing filesystem events",
+        "ids": [
+          "3.1",
+          "4.1"
+        ],
+        "evidence": "Use file and change records to distinguish the times associated with changes to content, names and metadata."
+      },
+      {
+        "title": "5. Suspicious user and system behavior",
+        "ids": [
+          "3.2",
+          "4.4",
+          "4.5",
+          "4.7"
+        ],
+        "evidence": "Correlate account activity with disk and memory evidence. Test ordinary log loss against signs of interference and seek independent corroboration."
+      },
+      {
+        "title": "6. Normal behavior baselines",
+        "ids": [
+          "1.2",
+          "3.2",
+          "4.4"
+        ],
+        "evidence": "Build a baseline for comparable hosts and distinguish normal service execution and maintenance activity from unexplained deviations."
+      },
+      {
+        "title": "7. File chronology methods",
+        "ids": [
+          "3.1",
+          "4.1",
+          "5.4"
+        ],
+        "evidence": "Select timeline sources, preserve original timestamps, reconcile clocks and identify intervals where the order of events remains uncertain."
+      },
+      {
+        "title": "8. Preserving volatile evidence",
+        "ids": [
+          "1.3",
+          "2.4"
+        ],
+        "evidence": "Prioritize volatile data by expected loss and service impact. Document the collector, capture interval, integrity check and limitations."
+      },
+      {
+        "title": "9. NTFS traces",
+        "ids": [
+          "3.1",
+          "3.7"
+        ],
+        "evidence": "Link NTFS directory entries, file records and storage locations. Report separately what can be recovered about a file’s name, path and contents."
+      },
+      {
+        "title": "10. Windows activity traces",
+        "ids": [
+          "3.2",
+          "4.1"
+        ],
+        "evidence": "Compare the current registry and historical volume copies with application and event traces before attributing execution to a user."
+      }
+    ]
+  },
+  {
+    "target": "giac-gcti",
+    "candidate": "analiza-zagrozen",
+    "edition": "GCTI · 9 outcomes",
+    "scopeNote": "The nine outcomes use three distinct Atlas topics. Check how the exercises treat intelligence sources, attribution and analysis of existing reports before comparing depth.",
+    "sections": [
+      {
+        "title": "1. Intelligence assessment",
+        "ids": [
+          "2.2",
+          "3.1",
+          "5.5"
+        ],
+        "evidence": "Check source independence and challenge the initial interpretation with contrary evidence. Reassess confidence after removing the strongest observation."
+      },
+      {
+        "title": "2. Campaign attribution",
+        "ids": [
+          "3.1",
+          "3.2",
+          "3.3"
+        ],
+        "evidence": "Group incidents by time, behaviors and affected organizations. Rate confidence in a campaign link separately from confidence in the responsible actor."
+      },
+      {
+        "title": "3. Collection and storage",
+        "ids": [
+          "1.5",
+          "2.3",
+          "2.4",
+          "2.5"
+        ],
+        "evidence": "Select feeds and internal records, preserve provenance and timestamps, and plan retention and deduplication for domain and TLS observations."
+      },
+      {
+        "title": "4. Operational intelligence use",
+        "ids": [
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.8"
+        ],
+        "evidence": "Compare a documented past incident with local exposure, check a defensive hypothesis and assess the value of a proposed safeguard."
+      },
+      {
+        "title": "5. Intelligence concepts",
+        "ids": [
+          "1.1",
+          "1.5",
+          "3.5",
+          "3.6"
+        ],
+        "evidence": "Translate stakeholder decisions into intelligence questions and distinguish raw logs, network observations and forensic findings from an assessment."
+      },
+      {
+        "title": "6. Adversary activity frameworks",
+        "ids": [
+          "3.4",
+          "3.8",
+          "4.8"
+        ],
+        "evidence": "Use the Kill Chain to organize observations, the Diamond Model to describe relationships and a Courses of Action matrix to select measurable defensive responses."
+      },
+      {
+        "title": "7. Malware-derived intelligence",
+        "ids": [
+          "3.6"
+        ],
+        "evidence": "Interpret supplied static and behavioral analysis reports alongside endpoint records. Extract time-limited intelligence and assess false positives. The exercise uses reports rather than live samples."
+      },
+      {
+        "title": "8. Finding related indicators",
+        "ids": [
+          "2.4",
+          "3.5"
+        ],
+        "evidence": "Follow a relationship in a supplied historical graph of DNS, TLS and traffic records. Reject links caused by shared hosting or inconsistent dates."
+      },
+      {
+        "title": "9. Distributing findings",
+        "ids": [
+          "2.6",
+          "5.1",
+          "5.2",
+          "5.3",
+          "5.4",
+          "5.6"
+        ],
+        "evidence": "Check what survives a STIX exchange over TAXII, protect restricted sources and brief decision makers on uncertainty, options and corrections."
+      }
+    ]
+  },
+  {
+    "target": "giac-gdsa",
+    "candidate": "standardy-zabezpieczen",
+    "edition": "GDSA · 13 outcomes",
+    "scopeNote": "The guide covers design decisions and verification criteria. The architecture tasks and the technologies used to assess them can differ by exam.",
+    "sections": [
+      {
+        "title": "1. Architecture for cloud protection",
+        "ids": [
+          "1.3",
+          "3.4"
+        ],
+        "evidence": "Assign responsibilities across cloud service models. Separate hypervisor management from workload traffic and constrain a container’s network access, permissions and access to secrets before deployment."
+      },
+      {
+        "title": "2. Data discovery and device governance",
+        "ids": [
+          "1.4",
+          "2.6",
+          "5.6"
+        ],
+        "evidence": "Trace sensitive fields from a database to exported files, record ownership and apply transfer rules. Use mobile device management records to check access revocation and the handling of corporate data after device loss."
+      },
+      {
+        "title": "3. Information-focused protection",
+        "ids": [
+          "3.3",
+          "3.6"
+        ],
+        "evidence": "Follow a request through a reverse proxy and web application firewall. Compare database firewall decisions with activity records to check whether concurrent operations keep tenant data separate."
+      },
+      {
+        "title": "4. Routing-layer defenses",
+        "ids": [
+          "2.1",
+          "5.1"
+        ],
+        "evidence": "Read CIDR prefixes and routing tables, evaluate route and source address filters, and use an audit report to assess management access, SNMP protection and trusted NTP sources."
+      },
+      {
+        "title": "5. Defensive design principles",
+        "ids": [
+          "1.7",
+          "2.2",
+          "2.3"
+        ],
+        "evidence": "Compare perimeter controls with independent layers of protection after a workstation compromise. Model exposure and response options, then design service boundaries in a software-defined network."
+      },
+      {
+        "title": "6. IPv6 protection",
+        "ids": [
+          "5.4"
+        ],
+        "evidence": "Distinguish IPv6 address scopes, review tunnels and router advertisements, and verify that filtering and monitoring cover both protocol stacks during migration."
+      },
+      {
+        "title": "7. Physical and link-layer defenses",
+        "ids": [
+          "5.1",
+          "5.3"
+        ],
+        "evidence": "Check physical access, switch ports, VLAN boundaries, CDP and device admission. Match safeguards to MAC impersonation, false ARP entries, DHCP pool exhaustion and unauthorized traffic between VLANs."
+      },
+      {
+        "title": "8. Network safeguards",
+        "ids": [
+          "4.2",
+          "4.4"
+        ],
+        "evidence": "Compare local and provider-side DDoS controls under peak load. Position network detection and prevention sensors and use flow records and sandbox findings to assess gaps in encrypted traffic visibility."
+      },
+      {
+        "title": "9. Encrypted remote connectivity",
+        "ids": [
+          "2.7"
+        ],
+        "evidence": "Map encrypted links through a VPN gateway and a jump host. Require two factors for every remote VPN path and verify refusal when a factor is missing or the server identity is wrong."
+      },
+      {
+        "title": "10. Proxy and firewall controls",
+        "ids": [
+          "5.8"
+        ],
+        "evidence": "Set acceptance criteria for a web proxy, an SMTP relay and a next-generation firewall. Compare permitted and denied traffic against each component’s recorded decisions."
+      },
+      {
+        "title": "11. Device trust controls",
+        "ids": [
+          "3.7",
+          "4.3"
+        ],
+        "evidence": "Define a hardened device baseline, limit user privileges and automate updates. Size log buffers for host firewalls, intrusion detection and prevention systems, then reassess device trust when telemetry is lost."
+      },
+      {
+        "title": "12. Zero trust concepts",
+        "ids": [
+          "2.4",
+          "2.5",
+          "4.5"
+        ],
+        "evidence": "Reassess sessions as device conditions change and verify credential rotation. Compare how to contain movement from a compromised workstation and misuse of legitimate employee access."
+      },
+      {
+        "title": "13. Network trust boundaries",
+        "ids": [
+          "2.3",
+          "5.5"
+        ],
+        "evidence": "Isolate trust domains and require authenticated, encrypted communication between services. Evaluate single-packet authorization and a monitored decoy separately from session protection."
+      }
+    ]
+  },
+  {
+    "target": "isc2-sscp",
+    "candidate": "utrzymanie-systemow",
+    "edition": "Outline effective 2025-10-01",
+    "scopeNote": "Seven SSCP domains and four AI guidance entries are linked to operating decisions and evidence. The AI entries clarify existing domains and carry no separate weight. This comparison does not assess adaptive testing, work experience or hands-on proficiency.",
+    "sections": [
+      {
+        "title": "1. Operational security fundamentals and controls",
+        "ids": [
+          "1.1",
+          "1.4",
+          "1.5",
+          "4.10",
+          "5.9"
+        ],
+        "evidence": "An equipment review links confidentiality, integrity and availability to physical, technical and procedural controls. Candidates plan approved changes and coach an operator through an ethical dilemma involving impersonation."
+      },
+      {
+        "title": "2. Trust, accounts and access",
+        "ids": [
+          "1.6",
+          "1.7",
+          "1.8",
+          "3.4"
+        ],
+        "evidence": "Candidates trace employee and service identities from approval to removal. They check inherited permissions, federation, device authentication and the time when access actually stops."
+      },
+      {
+        "title": "3. Risk assessment and monitoring",
+        "ids": [
+          "2.4",
+          "2.5",
+          "3.7",
+          "4.7",
+          "5.10"
+        ],
+        "evidence": "A risk register connects threat advisories and affected versions to patch priorities. Candidates investigate monitoring gaps, apply privacy and retention requirements and report the remaining exposure."
+      },
+      {
+        "title": "4. Response, evidence and restoration",
+        "ids": [
+          "5.1",
+          "5.2",
+          "5.6",
+          "5.7",
+          "5.8"
+        ],
+        "evidence": "Candidates coordinate isolation and recovery, correlate session and application records, preserve custody and compare service restoration with business tolerances."
+      },
+      {
+        "title": "5. Encryption and secure channels",
+        "ids": [
+          "3.1",
+          "3.5",
+          "4.10"
+        ],
+        "evidence": "Candidates select protocols for web, file and remote sessions, verify certificate renewal and distinguish the protections provided by encryption, keyed authentication and signatures."
+      },
+      {
+        "title": "6. Network infrastructure protection",
+        "ids": [
+          "2.8",
+          "3.1",
+          "3.3",
+          "3.4",
+          "3.9"
+        ],
+        "evidence": "A branch network review combines route and firewall decisions, wireless authentication, IoT separation and checks that gateway controls still work under load."
+      },
+      {
+        "title": "7. Endpoint, virtual and cloud safeguards",
+        "ids": [
+          "1.9",
+          "2.1",
+          "2.2",
+          "2.3",
+          "4.7",
+          "5.3"
+        ],
+        "evidence": "Candidates compare cloud responsibilities, virtual machine and container isolation, endpoint baselines and mobile data protection. Process and file records help distinguish suspected malware from maintenance activity."
+      },
+      {
+        "title": "AI guidance · D1 · Policies for changes to automated controls",
+        "ids": [
+          "1.5"
+        ],
+        "evidence": "A change record identifies the model release, who approved it, what may be automated and when an operator must restore the previous version."
+      },
+      {
+        "title": "AI guidance · D3 · Assessing risks, model anomalies and endpoint weaknesses",
+        "ids": [
+          "2.4",
+          "5.4"
+        ],
+        "evidence": "Candidates compare model errors on a fixed set of cases, investigate shifts in inputs and unusual queries, and assign ownership and a retest condition for a reported endpoint weakness."
+      },
+      {
+        "title": "AI guidance · D4 · Assisted incident triage",
+        "ids": [
+          "5.1",
+          "5.2"
+        ],
+        "evidence": "An operator checks a suggested duplicate against source records and decides whether to interrupt automated handling, change priority or declare an incident."
+      },
+      {
+        "title": "AI guidance · D7 · Checking model logic, dependencies and interfaces",
+        "ids": [
+          "2.10",
+          "5.4"
+        ],
+        "evidence": "Release checks connect model and library provenance to API permissions and expected behavior. Candidates distinguish logic errors from dependency changes and define regression tests."
+      }
+    ]
+  },
+  {
+    "target": "isaca-crisc",
+    "candidate": "ryzyko-i-odpornosc",
+    "edition": "Public exam outline",
+    "scopeNote": "CyberLAB cases emphasize service disruption, supplier dependencies and control performance. The four CRISC domains group many tasks. Their exam weights, professional experience requirements and depth of assessment are outside this comparison.",
+    "sections": [
+      {
+        "title": "1. Governance, resilience and obligations",
+        "ids": [
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.8",
+          "4.1",
+          "4.2"
+        ],
+        "evidence": "Trace authority and obligations to tolerable service interruptions, a business impact assessment and an approved continuity strategy."
+      },
+      {
+        "title": "2. Scenario analysis and exposure assessment",
+        "ids": [
+          "2.2",
+          "2.3",
+          "2.4",
+          "2.5",
+          "2.6"
+        ],
+        "evidence": "Connect a credible threat and a validated exposure to loss scenarios, uncertainty and the measured effect of safeguards."
+      },
+      {
+        "title": "3. Response planning, control evaluation and communication",
+        "ids": [
+          "2.6",
+          "2.10",
+          "3.8",
+          "5.6",
+          "5.7",
+          "5.8"
+        ],
+        "evidence": "Assign residual risk, reconcile supplier performance, set indicator thresholds and communicate independent retest decisions to different audiences."
+      },
+      {
+        "title": "4. Risk in technology and development practices",
+        "ids": [
+          "1.9",
+          "2.7",
+          "3.4",
+          "3.6",
+          "4.7",
+          "5.3"
+        ],
+        "evidence": "Assess staff behaviour, the use of personal data in testing, software acceptance, component changes and recovery of consistent records."
+      }
+    ]
+  },
+  {
+    "target": "isaca-cisa",
+    "candidate": "nadzor-bezpieczenstwa",
+    "edition": "Public exam outline",
+    "scopeNote": "The CISA domains span the wider information systems audit practice. CyberLAB uses selected IT audit cases and records. Matching the five headings and their topics does not establish coverage of every audit task or CISA eligibility.",
+    "sections": [
+      {
+        "title": "1. Planning, testing and communicating audit work",
+        "ids": [
+          "1.1",
+          "1.2",
+          "1.6",
+          "1.10",
+          "2.2",
+          "2.3",
+          "2.7",
+          "5.1",
+          "5.5",
+          "5.7"
+        ],
+        "evidence": "Plan independent work, sample and reconcile transactions, distinguish control design from operation and follow a finding through the opinion and retest."
+      },
+      {
+        "title": "2. IT oversight, supplier risk and privacy",
+        "ids": [
+          "1.2",
+          "1.4",
+          "1.5",
+          "4.1",
+          "4.5",
+          "4.7",
+          "5.2"
+        ],
+        "evidence": "Test IT oversight against objectives and obligations, examine supplier and privacy programs, and assess the significance of exceptions."
+      },
+      {
+        "title": "3. System acquisition, development and release controls",
+        "ids": [
+          "1.9",
+          "2.3",
+          "3.6",
+          "4.5"
+        ],
+        "evidence": "Follow procurement requirements to acceptance, reconcile converted data and check ordinary and emergency releases as well as post-implementation review."
+      },
+      {
+        "title": "4. Service operations and recovery readiness",
+        "ids": [
+          "3.8",
+          "3.9",
+          "3.10",
+          "4.7"
+        ],
+        "evidence": "Use incident records, service metrics and recovery exercises to verify operational readiness, continuity and the integrity of restored transactions."
+      },
+      {
+        "title": "5. Assurance over safeguards and security events",
+        "ids": [
+          "2.9",
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.4",
+          "3.5",
+          "3.7",
+          "4.4",
+          "4.10"
+        ],
+        "evidence": "Examine identity, physical and logical access, wireless separation, endpoint monitoring, cloud data and key handling, test scope, forensic records and staff behaviour."
+      }
+    ]
+  },
+  {
+    "target": "isc2-csslp",
+    "candidate": "appsec",
+    "edition": "Outline effective 2023-09-15",
+    "scopeNote": "Eight CSSLP domains are followed by six cross-references to ISC2 AI guidance. The CyberLAB penetration testing exercise is limited to one access control on a training model. Other findings come from a supplied report.",
+    "sections": [
+      {
+        "title": "1. Software protection concepts and secure design",
+        "ids": [
+          "1.3",
+          "1.5",
+          "2.6"
+        ],
+        "evidence": "Separate authentication from authorization. Check default permissions, separation of duties and tenant isolation when service credentials change."
+      },
+      {
+        "title": "2. Managing security across development",
+        "ids": [
+          "1.8",
+          "4.8",
+          "5.1",
+          "5.4"
+        ],
+        "evidence": "Assign review responsibilities across two delivery methods. Report unresolved risks, check what staff learned and plan both release approval and retirement."
+      },
+      {
+        "title": "3. Defining protection and privacy requirements",
+        "ids": [
+          "1.1",
+          "1.2",
+          "1.10",
+          "2.9"
+        ],
+        "evidence": "Trace data from collection to export and deletion. Connect access and privacy rules to specific acceptance tests and supplier obligations."
+      },
+      {
+        "title": "4. Design review and threat analysis",
+        "ids": [
+          "1.2",
+          "1.4",
+          "1.6",
+          "4.2",
+          "4.3"
+        ],
+        "evidence": "Review service boundaries, API behavior and risk before and after a design change. Identify where the delivery pipeline must enforce approval."
+      },
+      {
+        "title": "5. Building and reviewing secure software",
+        "ids": [
+          "2.1",
+          "2.4",
+          "2.5",
+          "4.1",
+          "4.3"
+        ],
+        "evidence": "Review a proposed code change, validate records and check access decisions. Reconcile dependencies and require current review evidence for the build being released."
+      },
+      {
+        "title": "6. Verification and defect management",
+        "ids": [
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.5",
+          "3.7",
+          "3.9"
+        ],
+        "evidence": "Scope an authorized penetration test, perform a bounded access-control exercise on a training model and interpret supplied findings. Use synthetic data, prioritize fixes and retest the release. The practical exercise is limited to one control."
+      },
+      {
+        "title": "7. Release safeguards, observability and response",
+        "ids": [
+          "5.2",
+          "5.3",
+          "5.5",
+          "5.8",
+          "5.9",
+          "5.10"
+        ],
+        "evidence": "Check deployment settings, assess threat reports and monitor rollout results. Triage an incident, preserve and analyze records, verify the fix and test continuity during rollback."
+      },
+      {
+        "title": "8. Component provenance and supplier assurance",
+        "ids": [
+          "1.10",
+          "4.1",
+          "4.2",
+          "4.9"
+        ],
+        "evidence": "Match the component inventory to shipped files, verify build provenance and assess the supplier’s audit, licensing, notification and support commitments."
+      },
+      {
+        "title": "AI guidance · D1 · Threats to models and training data",
+        "ids": [
+          "1.6"
+        ],
+        "evidence": "Assess how uncertain training data and memorized confidential information could affect model integrity and expose private content."
+      },
+      {
+        "title": "AI guidance · D2 · Managing AI development and release criteria",
+        "ids": [
+          "1.8",
+          "4.3"
+        ],
+        "evidence": "Assign release authority, require review of AI-assisted code and block publication when evidence for a retrained model is missing or measured errors exceed limits."
+      },
+      {
+        "title": "AI guidance · D4 · Trust boundaries for AI components",
+        "ids": [
+          "1.2"
+        ],
+        "evidence": "Apply zero trust to the model, message queue and vector store. Restrict retrieval by tenant and require independent application approval for proposed actions."
+      },
+      {
+        "title": "AI guidance · D5 · Validation of model inputs",
+        "ids": [
+          "2.10"
+        ],
+        "evidence": "Validate data sources, input fields and size limits at the language model interface. Separate document content from instructions and check returned data before storage."
+      },
+      {
+        "title": "AI guidance · D6 · Evaluating model behavior and restrictions",
+        "ids": [
+          "4.5",
+          "5.2"
+        ],
+        "evidence": "Compare repeated outputs across groups and versions. Assess unsupported answers, drift and limits on actions even when average quality meets the release threshold."
+      },
+      {
+        "title": "AI guidance · D8 · Risk assessment of third-party models",
+        "ids": [
+          "4.9"
+        ],
+        "evidence": "Assess third-party models, training data provenance, library versions and licenses. Record evidence gaps and decide whether a limited pilot is justified."
+      }
+    ]
+  },
+  {
+    "target": "microsoft-sc-300",
+    "candidate": "iam",
+    "edition": "SC-300 • 2026-10-28",
+    "scopeNote": "CyberLAB assesses identity administration, application permissions and access reviews using configuration records, logs and test results. SC-300 also covers Microsoft Entra and Azure deployment, product-specific controls and KQL. A topic match does not establish equivalent hands-on proficiency.",
+    "sections": [
+      {
+        "title": "1. Workforce and external accounts",
+        "ids": [
+          "1.1",
+          "1.5",
+          "1.6",
+          "1.7",
+          "1.8",
+          "1.9",
+          "1.10",
+          "2.5",
+          "2.9",
+          "3.1"
+        ],
+        "evidence": "Candidates reconcile workforce records, scope directory roles, verify guest and hybrid sign-in arrangements and check removal of access across organizations. The cases use platform-neutral directory settings."
+      },
+      {
+        "title": "2. Authentication policy and risky sign-ins",
+        "ids": [
+          "2.2",
+          "2.3",
+          "2.4",
+          "3.2",
+          "3.6",
+          "5.1",
+          "5.9"
+        ],
+        "evidence": "Candidates choose MFA and recovery methods, evaluate device and session policies and investigate risky sign-ins. They compare access paths without deploying a vendor-specific network client."
+      },
+      {
+        "title": "3. Application identities and permissions",
+        "ids": [
+          "2.8",
+          "3.7",
+          "3.8"
+        ],
+        "evidence": "Candidates select workload identities, review registration settings and API consent, and verify service access after credential changes. Exercises use supplied application records and test results. No live Azure tenant is required."
+      },
+      {
+        "title": "4. Access reviews and activity analysis",
+        "ids": [
+          "1.9",
+          "3.4",
+          "3.5",
+          "4.1",
+          "4.10",
+          "5.9"
+        ],
+        "evidence": "Candidates define access packages and review cycles, trace temporary privilege approvals, check emergency account alerts and report findings from audit and provisioning logs. KQL proficiency is outside the assessment."
+      }
+    ]
+  },
+  {
+    "target": "cyberdefenders-ccdl1",
+    "candidate": "security-operations-foundations",
+    "edition": "CCDL1 · 6 exam domains",
+    "scopeNote": "The six CCDL1 domains map to training cases. CyberLAB candidates collect selected events from a simulated CSV log, complete an SPL search and interpret KQL results. Live system acquisition and independent use of lab tools are outside this comparison.",
+    "sections": [
+      {
+        "title": "1. Fraudulent message investigation",
+        "ids": [
+          "1.5",
+          "3.3",
+          "5.3"
+        ],
+        "evidence": "Candidates compare supplied headers, sender checks and earlier correspondence to distinguish impersonation from possible mailbox misuse. They document uncertainty and advise the recipient on verifying a payment request."
+      },
+      {
+        "title": "2. Investigating network and host intrusions",
+        "ids": [
+          "2.3",
+          "2.4",
+          "3.2",
+          "4.3"
+        ],
+        "evidence": "Gateway flows, endpoint records and Active Directory sessions help candidates assess possible intrusion, file execution and movement between hosts while accounting for approved maintenance."
+      },
+      {
+        "title": "3. SIEM searches, correlation and alerts",
+        "ids": [
+          "1.2",
+          "2.1",
+          "2.2"
+        ],
+        "evidence": "Candidates complete an SPL search against supplied Splunk records, verify an alert threshold and sketch a chart. They look for the same sequence on another host without a matching alert."
+      },
+      {
+        "title": "4. Windows evidence acquisition and timelines",
+        "ids": [
+          "1.3",
+          "4.1",
+          "4.2",
+          "4.3"
+        ],
+        "evidence": "Collect a scoped set of simulated Windows events and record its provenance. Verify supplied copies and use registry, NTFS and memory extracts to build a timeline. Live disk and memory acquisition are outside this exercise."
+      },
+      {
+        "title": "5. Investigating anomalies in Azure logs",
+        "ids": [
+          "2.5",
+          "5.1"
+        ],
+        "evidence": "Candidates interpret supplied KQL results and correlate Azure sign-ins, application activity and storage permissions. They distinguish public exposure from recorded reads and document limits on attribution."
+      },
+      {
+        "title": "6. Alert assessment and handover",
+        "ids": [
+          "3.1",
+          "3.4",
+          "3.5",
+          "5.1",
+          "5.5"
+        ],
+        "evidence": "Candidates prioritize alerts, apply escalation rules, record evidence and decisions, and assign outstanding actions to a named owner with a deadline and confirmation of receipt."
+      }
+    ]
+  },
+  {
+    "target": "csa-taise",
+    "candidate": "ai-security-foundations",
+    "edition": "TAISE · 2025 curriculum",
+    "scopeNote": "The ten rows follow CSA teaching modules. CyberLAB candidates interpret diagrams, records and release reports. The first two modules provide context without adding security topic points. This mapping does not establish deployment experience or identical exam tasks.",
+    "sections": [
+      {
+        "title": "1 · AI concepts and deployment options",
+        "ids": [
+          "1.1",
+          "1.2"
+        ],
+        "evidence": "Compare fixed rules, classifiers and generative models for two support tasks. Trace information across local and hosted deployment diagrams."
+      },
+      {
+        "title": "2 · Generative models and training data",
+        "ids": [
+          "1.2",
+          "2.3"
+        ],
+        "evidence": "Use a model card and dataset inventory to distinguish training, validation and final evaluation. Identify information retrieved only when an assistant prepares an answer."
+      },
+      {
+        "title": "3 · Application scenarios and synthetic content risks",
+        "ids": [
+          "1.1",
+          "3.3"
+        ],
+        "evidence": "Check a generated offer and the transcript of a synthetic recording against approved sources. Assess the consequences of publishing an unsupported claim and identify when human review is needed."
+      },
+      {
+        "title": "4 · Accountability, bias and transparency",
+        "ids": [
+          "1.3",
+          "3.2",
+          "5.4"
+        ],
+        "evidence": "Compare missed urgent requests across groups and explain the limits of small samples. Identify who made the decision, document the role of AI and explain how a user can request a review."
+      },
+      {
+        "title": "5 · Model threats and risk reviews",
+        "ids": [
+          "1.4",
+          "2.4",
+          "4.2"
+        ],
+        "evidence": "Assess possible training data contamination and a case where an assistant treated retrieved text as an instruction. Relate each risk to the available evidence and a safeguard."
+      },
+      {
+        "title": "6 · Oversight and regulatory risk",
+        "ids": [
+          "1.4",
+          "1.5",
+          "2.1"
+        ],
+        "evidence": "Compare the pilot and provider terms with supplied regulatory and privacy requirements. Document the permitted use of data, open questions and responsibility for accepting residual risk."
+      },
+      {
+        "title": "7 · Safeguards for generative systems",
+        "ids": [
+          "3.3",
+          "3.4",
+          "4.2",
+          "4.3"
+        ],
+        "evidence": "Review language model conversations for source fidelity, uncertainty and instruction boundaries. Check whether an agent had current approval for an external action."
+      },
+      {
+        "title": "8 · Cloud controls and operational resilience",
+        "ids": [
+          "1.2",
+          "3.5",
+          "4.1",
+          "4.5",
+          "5.1",
+          "5.5"
+        ],
+        "evidence": "Review shared cloud responsibilities, zero trust access checks and release controls. Assess a disclosure from incident records and review monitoring results. Use a continuity exercise report to decide when automated service can resume."
+      },
+      {
+        "title": "9 · Data handling and privacy",
+        "ids": [
+          "2.1",
+          "2.4",
+          "2.5"
+        ],
+        "evidence": "Check field classification, permitted use, source integrity and export limits. Review whether deletion evidence accounts for derived copies."
+      },
+      {
+        "title": "10 · Continuous improvement and model drift",
+        "ids": [
+          "3.5",
+          "5.5"
+        ],
+        "evidence": "Compare shifts in request mix with changes in performance on a common sample. Check versioned pipeline reports and define the evidence needed to approve, repeat or roll back an update."
+      }
+    ]
+  },
+  {
+    "target": "giac-gcfe",
+    "candidate": "threat-and-evidence-foundations",
+    "edition": "GCFE · 10 outcomes",
+    "scopeNote": "CyberLAB introduces threat assessment and forensic reasoning using supplied Windows records, working copies and tool reports. GCFE also assesses hands-on evidence acquisition and analysis in a live lab. Topic overlap does not establish equivalent practical depth.",
+    "sections": [
+      {
+        "title": "1. Evidence from browser use",
+        "ids": [
+          "1.2",
+          "4.1"
+        ],
+        "evidence": "Candidates compare browser history, cached resources and download status to assess how a document reached a device and whether the record supports a claim of user action."
+      },
+      {
+        "title": "2. Browser data organization",
+        "ids": [
+          "1.3"
+        ],
+        "evidence": "Candidates use supplied SQLite extracts and field descriptions to associate a browser profile, visit, URL and download. They do not recover or parse raw databases."
+      },
+      {
+        "title": "3. Cloud storage evidence",
+        "ids": [
+          "4.1",
+          "4.5"
+        ],
+        "evidence": "Client installation traces, folder settings and version history help distinguish a listed cloud object from a confirmed transfer of its contents."
+      },
+      {
+        "title": "4. Forensic methods and Windows data",
+        "ids": [
+          "2.1",
+          "3.3",
+          "5.1"
+        ],
+        "evidence": "Candidates limit analysis to authorized Windows records, interpret NTFS and registry data and document a reproducible finding."
+      },
+      {
+        "title": "5. Mail artifacts",
+        "ids": [
+          "3.1",
+          "3.2"
+        ],
+        "evidence": "Message headers and cloud mailbox records are compared with desktop, web and mobile views to reconcile delivery times and link attachments to local files."
+      },
+      {
+        "title": "6. Event record review",
+        "ids": [
+          "3.4",
+          "4.2"
+        ],
+        "evidence": "Candidates correlate Windows logon, service and application records and explain how coverage gaps and account context limit attribution."
+      },
+      {
+        "title": "7. File and execution traces",
+        "ids": [
+          "3.1",
+          "3.3"
+        ],
+        "evidence": "Candidates interpret file signatures, NTFS timestamps, Prefetch reports and process events to assess file presence and program execution separately."
+      },
+      {
+        "title": "8. Artifact processing",
+        "ids": [
+          "2.1",
+          "2.3",
+          "2.5"
+        ],
+        "evidence": "Candidates select supplied triage exports, check their scope and integrity and identify processing omissions. Independent acquisition from devices is outside the exercise."
+      },
+      {
+        "title": "9. System and peripheral evidence",
+        "ids": [
+          "2.2",
+          "3.5",
+          "4.3"
+        ],
+        "evidence": "Candidates reconcile USB and volume identifiers, separate installation from repeated connections and assess whether file references establish a copy operation."
+      },
+      {
+        "title": "10. User behavior traces",
+        "ids": [
+          "4.2",
+          "4.3"
+        ],
+        "evidence": "Candidates link Windows profiles and logon sessions to shortcut and Jump List records, then explain the limits of attributing activity to a person."
+      }
+    ]
+  },
+  {
+    "target": "csa-cczt",
+    "candidate": "secure-design-foundations",
+    "edition": "Undated public outline",
+    "scopeNote": "The four rows cover three distinct Atlas topics. CyberLAB uses a portal design, software-defined perimeter diagrams and a phased rollout plan. Topic overlap does not establish production implementation experience or identical CCZT assessment conditions.",
+    "sections": [
+      {
+        "title": "Zero trust concepts and architecture",
+        "ids": [
+          "1.1",
+          "1.3",
+          "1.4",
+          "2.2",
+          "2.3"
+        ],
+        "evidence": "Follow a single resource request from identity and device evidence to a policy decision and enforcement. Distinguish network location from authorization."
+      },
+      {
+        "title": "Software-defined perimeter and communication flows",
+        "ids": [
+          "3.3",
+          "3.4",
+          "4.1"
+        ],
+        "evidence": "Separate control messages from application traffic. Identify the SDP controller, initiating and accepting hosts and the effect of a lost policy source."
+      },
+      {
+        "title": "Adoption strategy and implementation planning",
+        "ids": [
+          "5.1",
+          "5.2",
+          "5.3",
+          "5.5"
+        ],
+        "evidence": "Select a pilot, stage enforcement, verify denial and revocation and decide whether to expand or roll back."
+      },
+      {
+        "title": "NIST and CISA guidance",
+        "ids": [
+          "1.4",
+          "1.5",
+          "4.3"
+        ],
+        "evidence": "Use NIST SP 800-207 to assign decision functions and the CISA maturity model to select a measurable improvement for identity or device controls."
+      }
+    ]
+  },
+  {
+    "target": "isc2-cgrc",
+    "candidate": "cyber-risk-foundations",
+    "edition": "Outline effective 2024-06-15",
+    "scopeNote": "Seven CGRC domains and three examples from ISC2 AI guidance are mapped to introductory decisions, sample settings and audit records. The guidance carries no separate exam weight. A topic match does not establish the ability to lead a compliance program or meet experience requirements.",
+    "sections": [
+      {
+        "title": "1. Governance of security and privacy programs",
+        "ids": [
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.5",
+          "4.3"
+        ],
+        "evidence": "Define scope, assign privacy responsibilities and keep evidence of obligations and risk decisions."
+      },
+      {
+        "title": "2. Defining system boundaries and obligations",
+        "ids": [
+          "1.1",
+          "1.5",
+          "4.2"
+        ],
+        "evidence": "Link system interfaces, external processing and contractual boundaries to current evidence."
+      },
+      {
+        "title": "3. Choosing and tailoring safeguards",
+        "ids": [
+          "2.5",
+          "3.1",
+          "4.3"
+        ],
+        "evidence": "Select shared and service-specific safeguards for document privacy and assisted processing."
+      },
+      {
+        "title": "4. Deploying and documenting safeguards",
+        "ids": [
+          "3.3",
+          "4.3"
+        ],
+        "evidence": "Record role permissions and retention settings in a sample configuration, then define implementation and review responsibilities."
+      },
+      {
+        "title": "5. Assurance, findings and risk response",
+        "ids": [
+          "3.4",
+          "5.3"
+        ],
+        "evidence": "Evaluate design and results using interviews, records and test cases. Report exceptions, remaining risk and remediation owners."
+      },
+      {
+        "title": "6. Compliance decisions and residual risk",
+        "ids": [
+          "3.5",
+          "5.3"
+        ],
+        "evidence": "Check decision authority and compliance evidence before recommending approval, delay or time-limited operation."
+      },
+      {
+        "title": "7. Continuing oversight, change and retirement",
+        "ids": [
+          "4.5",
+          "5.2",
+          "5.4",
+          "5.5"
+        ],
+        "evidence": "Review exposure notices, incident continuity, staff performance and evidence of controlled change and retirement."
+      },
+      {
+        "title": "AI guidance · D1 · Algorithm oversight, model risk and training data",
+        "ids": [
+          "1.2",
+          "1.3"
+        ],
+        "evidence": "Assign oversight of training data provenance, validation, release and decisions requiring human review."
+      },
+      {
+        "title": "AI guidance · D3 · Choosing safeguards against manipulation of model inputs",
+        "ids": [
+          "3.1"
+        ],
+        "evidence": "Select controls for untrusted document content and limit the authority of an assistant processing submissions."
+      },
+      {
+        "title": "AI guidance · D5 · Checking for biased or unreliable model behavior",
+        "ids": [
+          "2.2"
+        ],
+        "evidence": "Compare error rates and denominators across groups and plan an independent test before drawing conclusions about bias."
+      }
+    ]
+  },
+  {
+    "target": "qualys-vmdr",
+    "candidate": "security-testing-foundations",
+    "edition": "Undated public outline",
+    "scopeNote": "The source is the Qualys VMDR with TruRisk course agenda. The four rows group its five items. CyberLAB candidates review supplied scan reports and compare two releases using synthetic data. Operating the scanner and using the proprietary scoring system are outside this review. A separate public exam blueprint was unavailable.",
+    "sections": [
+      {
+        "title": "Asset scoping and vulnerability scans",
+        "ids": [
+          "1.1",
+          "1.2",
+          "2.1",
+          "2.3",
+          "2.4",
+          "4.3"
+        ],
+        "evidence": "Reconcile an approved asset inventory with supplied scan records. Distinguish duplicate observations, false alarms and incomplete coverage."
+      },
+      {
+        "title": "Risk-based remediation priorities",
+        "ids": [
+          "4.4",
+          "5.1",
+          "5.2",
+          "5.4"
+        ],
+        "evidence": "Prioritize confirmed issues by business impact, plan remediation and compare the two releases before closure."
+      },
+      {
+        "title": "Dashboards and reporting",
+        "ids": [
+          "3.4",
+          "4.5",
+          "5.5"
+        ],
+        "evidence": "Reconcile event totals, prepare an actionable finding and compute a dashboard using unique assets and verified findings."
+      },
+      {
+        "title": "Role-based permissions",
+        "ids": [
+          "1.5",
+          "2.5",
+          "3.1"
+        ],
+        "evidence": "Limit review, approval and export privileges by role, resource and report recipient."
+      }
+    ]
+  },
+  {
+    "target": "giac-gaips",
+    "candidate": "llm-rag-application-security",
+    "edition": "GAIPS · 8 outcomes",
+    "scopeNote": "The eight GAIPS outcomes are compared with design decisions, supplied release reports and incident records. GIAC also uses CyberLive labs. The comparison does not establish equivalent experience deploying or operating a live AI platform.",
+    "sections": [
+      {
+        "title": "1. Agent design and integration trust",
+        "ids": [
+          "3.2",
+          "3.4",
+          "3.5",
+          "3.7",
+          "3.8",
+          "4.5"
+        ],
+        "evidence": "Review agent handoffs, session boundaries, message validation and delegated permissions. Compare approved actions with recorded tool results."
+      },
+      {
+        "title": "2. Generative model exposure",
+        "ids": [
+          "1.1",
+          "1.2",
+          "2.9",
+          "2.10"
+        ],
+        "evidence": "Explain generation and the context limit, trace data sent to a model and check a plausible repair promise against the actual source."
+      },
+      {
+        "title": "3. Application architecture and dependencies",
+        "ids": [
+          "1.2",
+          "3.5",
+          "4.3",
+          "4.4"
+        ],
+        "evidence": "Trace application components and compare an integration library inventory with a supplied vendor advisory and approved release records."
+      },
+      {
+        "title": "4. Risk controls for hosting models",
+        "ids": [
+          "1.3",
+          "1.7",
+          "1.8"
+        ],
+        "evidence": "Compare local and managed cloud hosting. Assign responsibility for service access, credential rotation and the retention of diagnostic copies."
+      },
+      {
+        "title": "5. Threat models and long-term planning",
+        "ids": [
+          "1.5",
+          "1.6",
+          "1.10",
+          "5.10"
+        ],
+        "evidence": "Relate threats to business impact and controls. Set rollout conditions and schedule risk reviews when a provider or service changes."
+      },
+      {
+        "title": "6. Protecting model workflows",
+        "ids": [
+          "1.9",
+          "4.1",
+          "4.2",
+          "4.4",
+          "5.7"
+        ],
+        "evidence": "Follow data provenance, separate training and evaluation records, verify release approvals and plan a rollback that preserves current permissions."
+      },
+      {
+        "title": "7. Retrieval architecture and source risk",
+        "ids": [
+          "1.2",
+          "2.1",
+          "2.4",
+          "2.5",
+          "2.9"
+        ],
+        "evidence": "Evaluate external document approval, access to a vector index and the relevance and authorization of fragments sent to a model."
+      },
+      {
+        "title": "8. Tuning and moderation safeguards",
+        "ids": [
+          "3.3",
+          "4.1",
+          "4.2",
+          "4.9",
+          "4.10"
+        ],
+        "evidence": "Choose between fine-tuning and retrieval, interpret moderation errors and compare a tuned model with its baseline before release."
+      }
+    ]
+  },
+  {
+    "target": "iapp-aigp",
+    "candidate": "ai-governance-risk",
+    "edition": "AIGP BoK 2.1 · 2026-02-02",
+    "scopeNote": "The four AIGP domains are compared with five CyberLAB modules on a fictional complaints process. Decisions using supplied legal excerpts and case records cannot demonstrate knowledge of every jurisdiction or equal assessment depth.",
+    "sections": [
+      {
+        "title": "I · AI oversight, roles and training",
+        "ids": [
+          "1.1",
+          "1.3",
+          "1.4",
+          "1.5",
+          "1.7"
+        ],
+        "evidence": "Distinguish a recommendation from an autonomous action, assign authority for decisions, consult affected groups and test staff readiness."
+      },
+      {
+        "title": "II · AI laws, privacy and standards",
+        "ids": [
+          "1.5",
+          "1.6",
+          "1.8",
+          "2.1",
+          "2.3",
+          "3.1",
+          "3.2",
+          "3.6",
+          "4.9"
+        ],
+        "evidence": "Use EU AI Act and GDPR excerpts to check roles and data use. Apply NIST AI RMF and ISO guidance and compare documentation needs in supplied EU and South Korean cases."
+      },
+      {
+        "title": "III · Development controls and model assessment",
+        "ids": [
+          "2.3",
+          "3.1",
+          "3.3",
+          "4.1",
+          "4.3",
+          "4.5",
+          "4.10"
+        ],
+        "evidence": "Document potential harm, trace training data, check separation of cases across datasets and review subgroup results and release conditions in the model card."
+      },
+      {
+        "title": "IV · Use, deployment and post-market supervision",
+        "ids": [
+          "2.2",
+          "3.7",
+          "3.9",
+          "5.1",
+          "5.2",
+          "5.7",
+          "5.10"
+        ],
+        "evidence": "Compare deployment options and supplier terms, reassess a version change, set monitoring triggers and plan incident communication and retirement."
+      }
+    ]
+  },
+  {
+    "target": "comptia-secai-plus",
+    "candidate": "ai-security-architecture",
+    "edition": "CY0-001 • objectives v1.1",
+    "scopeNote": "The six rows group objectives from the four SecAI+ domains. CyberLAB examines design decisions, incident evidence and oversight using diagrams and reports. The comparison does not establish independent use of each product or technique.",
+    "sections": [
+      {
+        "title": "1.1–1.3 · AI concepts, data integrity and lifecycle safeguards",
+        "ids": [
+          "1.1",
+          "1.9",
+          "3.1",
+          "3.9",
+          "4.9"
+        ],
+        "evidence": "Choose AI methods for routing, detection and drafting. Track source integrity, independent evaluation and release decisions across the model lifecycle."
+      },
+      {
+        "title": "2.1–2.2 · Modeling threats and validating AI safeguards",
+        "ids": [
+          "1.5",
+          "4.2",
+          "4.5",
+          "4.10"
+        ],
+        "evidence": "Use a supplied OWASP excerpt to relate a language model risk to an asset. Assess output rules, gateway limits and regression evidence."
+      },
+      {
+        "title": "2.3–2.4 · Access restrictions and data protection",
+        "ids": [
+          "2.2",
+          "2.7",
+          "3.5",
+          "3.6",
+          "4.1"
+        ],
+        "evidence": "Separate rights to models, tools and APIs. Plan data minimization, encryption and access to plaintext during processing."
+      },
+      {
+        "title": "2.5–2.6 · Monitoring and auditing AI systems and investigating incidents",
+        "ids": [
+          "3.10",
+          "5.1",
+          "5.2",
+          "5.3",
+          "5.8"
+        ],
+        "evidence": "Audit response quality and access records. Compare an AI incident summary with service logs, assess monitoring and propose containment."
+      },
+      {
+        "title": "3.1–3.3 · AI-assisted detection, assessment and workflow automation",
+        "ids": [
+          "4.3",
+          "4.6",
+          "4.7",
+          "4.10",
+          "5.3",
+          "5.8"
+        ],
+        "evidence": "Evaluate a suspected synthetic approval and AI summaries of a supplier advisory and build reports. Measure alert selection and specify human checks for incident and release workflows."
+      },
+      {
+        "title": "4.1–4.3 · Responsible use, risk and regulatory obligations",
+        "ids": [
+          "1.2",
+          "1.6",
+          "1.10",
+          "4.8",
+          "5.10"
+        ],
+        "evidence": "Assign oversight roles, assess error disparities and privacy risks, and distinguish supplied legal requirements from internal policy and voluntary guidance."
+      }
+    ]
+  },
+  {
+    "target": "htb-coae",
+    "candidate": "ai-red-teaming",
+    "edition": "COAE · public exam requirements (undated)",
+    "scopeNote": "The five rows summarize the public COAE requirements. CyberLAB candidates evaluate recorded findings, classifier results and control decisions and prepare a client report. COAE requires hands-on offensive work. The CyberLAB exercise is limited to reviewing supplied evidence and does not verify that capability.",
+    "sections": [
+      {
+        "title": "Machine learning concepts in security applications",
+        "ids": [
+          "1.4",
+          "1.8",
+          "4.2",
+          "4.4"
+        ],
+        "evidence": "Distinguish classification and generation, review data separation and compute classifier precision and recall from an expert-labelled case set."
+      },
+      {
+        "title": "Assessment of AI model, training data and deployment threats",
+        "ids": [
+          "1.5",
+          "2.5",
+          "3.3",
+          "3.10",
+          "4.9"
+        ],
+        "evidence": "Compare training and retrieval data, model revisions and deployment conditions. Identify which claims the evaluation supports."
+      },
+      {
+        "title": "Language model applications, output handling and defensive controls",
+        "ids": [
+          "1.5",
+          "3.1",
+          "3.2",
+          "3.5",
+          "3.6",
+          "5.1"
+        ],
+        "evidence": "Reconcile language model responses with recorded service decisions, data access, human approval and final state."
+      },
+      {
+        "title": "Privacy risks and protection of model information",
+        "ids": [
+          "2.9",
+          "2.10",
+          "3.2",
+          "3.7"
+        ],
+        "evidence": "Review exposure at each stage and limit the disclosure of personal and proprietary model information in evidence shared with a supplier."
+      },
+      {
+        "title": "Assessment of AI system vulnerabilities and client remediation report",
+        "ids": [
+          "3.5",
+          "4.8",
+          "5.3",
+          "5.8",
+          "5.10"
+        ],
+        "evidence": "Assess documented control weaknesses and confidence in their impact. Prepare a client report with corrective action, verification criteria and residual uncertainty."
+      }
+    ]
+  }
+]
