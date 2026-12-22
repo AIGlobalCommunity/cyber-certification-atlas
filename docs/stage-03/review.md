@@ -18,3 +18,9 @@ Across 135 targets, 97 have a complementary pair covering all selected topics, 3
 The revised snapshot supersedes the earlier suggestion counts above. Across 135 targets, 122 have a qualifying complementary pair covering all mapped topics, 10 have partial suggestions and three have no qualifying pair. The [coverage report](../syllabus-coverage.md) also considers pairs where one member contributes no unique target topic.
 
 Local checks passed for 41 Node tests, four distribution tests and 19 Chromium tests. The new tests check source editions, section order, evidence, objective identifiers, topic sets and reverse comparisons. Browser checks cover the four direct links in both directions, including at a width of 320 pixels. Link assertions check the generated destinations. They do not verify deployment of the corresponding syllabus revisions.
+
+## Five additional guides · 22 December 2026
+
+The GCIH, GCLD, GCFA, GCTI and GDSA guides add 63 section rows and 154 links to numbered CyberLAB objectives. Each guide explains the limits of the comparison. The public topic vocabulary, scoring algorithm, international register and fee data are unchanged.
+
+All 41 Node checks, four distribution tests and 19 Chromium tests passed. The browser suite now exercises all nine guides in both directions. The additional subject mappings changed the order of the suggested BTL2 pairs. The regression test now checks the different runners-up under both cost and fit ordering.

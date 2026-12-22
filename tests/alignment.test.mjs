@@ -36,6 +36,21 @@ const scopeCases = [
     'monitoring', 'network', 'remediation', 'reporting', 'segmentation', 'supply-chain', 'testing', 'triage',
   ]],
   ['comptia-cysa-plus', 'soc-noc', 25, ['data']],
+  ['giac-gcih', 'koordynacja-reagowania', 15, [
+    'compliance', 'containment', 'continuity', 'evidence', 'intel', 'recovery', 'remediation', 'reporting', 'triage',
+  ]],
+  ['giac-gcld', 'cloud', 15, [
+    'authentication', 'containers', 'continuity', 'crypto', 'devsecops', 'evidence', 'hardening', 'logs', 'recovery', 'reporting', 'response-analysis', 'sdlc', 'segmentation', 'supply-chain', 'triage',
+  ]],
+  ['giac-gcfa', 'dochodzenia-cyfrowe', 5, [
+    'data', 'logs', 'malware', 'reporting',
+  ]],
+  ['giac-gcti', 'analiza-zagrozen', 3, [
+    'briefing', 'compliance', 'controls', 'hunting', 'incident', 'logs', 'monitoring', 'osint', 'threat-model', 'traffic',
+  ]],
+  ['giac-gdsa', 'standardy-zabezpieczen', 11, [
+    'access', 'authentication', 'compliance', 'containment', 'continuity', 'controls', 'devsecops', 'identity', 'monitoring', 'ot', 'privacy', 'recovery', 'reporting', 'risk', 'supply-chain', 'testing', 'threat-model',
+  ]],
 ]
 
 test('section guides refer to the reviewed editions and cover only documented syllabus topics', () => {
@@ -46,6 +61,7 @@ test('section guides refer to the reviewed editions and cover only documented sy
     const academy = find(candidate)
     assert.ok(guide, target)
     assert.equal(guide.edition, vendor.evidence.edition)
+    if (target.startsWith('giac-') && target !== 'giac-gicsp') assert.ok(guide.scopeNote.trim())
     assert.deepEqual(guide.sections.map((s) => s.title), vendor.evidence.sections.map((s) => s.title))
     const goals = new Map(academy.evidence.sections.flatMap((s) => s.objectives.map((o) => [o.id, o.topics])))
     for (const [i, row] of guide.sections.entries()) {

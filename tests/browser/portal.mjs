@@ -118,10 +118,10 @@ test('compare, prevent self-comparison and recalculate directional coverage afte
   await assertSingleCoverage(page, 'fundamentals', 'network')
 })
 
-test('all four syllabus crosswalks link to the cited objectives in both directions on mobile', async (t) => {
+test('all nine syllabus crosswalks link to the cited objectives in both directions on mobile', async (t) => {
   const page = await visit(t, '', 320)
-  assert.equal(crosswalks.length, 4)
-  assert.equal(new Set(crosswalks.flatMap((p) => [p.target, p.candidate])).size, 8)
+  assert.equal(crosswalks.length, 9)
+  assert.equal(new Set(crosswalks.flatMap((p) => [p.target, p.candidate])).size, 18)
   for (const pair of crosswalks) {
     const vendor = find(pair.target)
     const academy = find(pair.candidate)
@@ -144,6 +144,7 @@ test('all four syllabus crosswalks link to the cited objectives in both directio
       await details.locator('summary').press('Enter')
       await details.locator('.trace-item').first().waitFor()
       assert.equal(await details.locator('a.external').first().getAttribute('href'), vendor.evidence.url)
+      if (pair.scopeNote) assert.ok((await details.innerText()).includes(pair.scopeNote))
       assert.equal(pair.sections.length, vendor.evidence.sections.length)
       const rows = await details.locator('.trace-item').evaluateAll((nodes) =>
         nodes.map((node) => ({
@@ -385,16 +386,20 @@ test('partial pairs explain gaps, support navigation and find the cheapest equal
   const original = await card.locator('.pair-open').getAttribute('href')
   assert.match(await card.innerText(), /10 of 11 topics/)
   assert.match(await card.innerText(), /90\.9%/)
-  assert.match(await card.innerText(), /\$1,150 USD/)
-  assert.match(original, /candidate=cisco-ccnp-cybersecurity&second=htb-cdep/)
+  assert.match(await card.innerText(), /≈\$322 USD/)
+  assert.match(original, /candidate=analiza-zagrozen&second=htb-cjca/)
   await card.getByLabel('Next pair').click()
   assert.notEqual(await card.locator('.pair-open').getAttribute('href'), original)
-  assert.match(await card.innerText(), /≈\$917 USD/)
+  assert.match(await card.innerText(), /≈\$1,216 USD/)
   await card.getByLabel('Previous pair').click()
   assert.equal(await card.locator('.pair-open').getAttribute('href'), original)
   await card.getByLabel('Order top pairs').selectOption('cost')
-  assert.match(await card.innerText(), /≈\$434 USD/)
-  assert.match(await card.locator('.pair-open').getAttribute('href'), /candidate=soc-noc&second=analiza-zagrozen/)
+  await card.getByLabel('Next pair').click()
+  assert.match(await card.innerText(), /≈\$342 USD/)
+  assert.match(await card.locator('.pair-open').getAttribute('href'), /candidate=cisco-ccst-cybersecurity&second=analiza-zagrozen/)
+  await card.getByLabel('Previous pair').click()
+  assert.match(await card.innerText(), /≈\$322 USD/)
+  assert.match(await card.locator('.pair-open').getAttribute('href'), /candidate=analiza-zagrozen&second=htb-cjca/)
   assert.match(await card.innerText(), /≈\$217/)
   assert.match(await card.innerText(), /90\.9%/)
   await card.locator('.pair-open').click()

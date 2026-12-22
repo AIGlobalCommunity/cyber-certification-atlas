@@ -96,6 +96,7 @@ function SectionCrosswalk({ first, second }: { first: Credential; second: Creden
         The links show where {academy.name} addresses each section. They add no points to the score.
         Exam tasks, depth and recognition may differ. No issuer endorsement is implied.
       </p>
+      {pair.scopeNote && <p><b>Assessment scope</b> · {pair.scopeNote}</p>}
       <div className="source-row">
         <a className="external" href={scope.url} target="_blank" rel="noopener noreferrer">
           {vendor.label} · {scope.edition} <ExternalLink size={14} />

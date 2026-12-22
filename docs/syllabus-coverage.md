@@ -8,12 +8,12 @@ The report compares 135 targets from 21 providers. For each target it considers 
 
 | Population | Targets | Single covers all mapped topics | Pair covers all mapped topics | Best pair improves on best single |
 | --- | ---: | ---: | ---: | ---: |
-| Entire catalog | 135 | 71 | 127 | 62 |
+| Entire catalog | 135 | 72 | 127 | 61 |
 | CyberLAB targets | 24 | 6 | 23 | 18 |
 
 A complete topic match can still miss a required test format, tool, level of difficulty or credential-specific knowledge. The number of topics is the denominator. A narrow outline with few topics can be particularly easy to match. Compare the source sections before acting on the results.
 
-## Reviewing four individual comparisons
+## Reviewing nine individual comparisons
 
 Each row in the [section guide](../data/syllabi/crosswalks.json) identifies the edition, an Atlas summary of a source section and the relevant numbered CyberLAB objectives. Open either credential and follow **Compare sections** to inspect the evidence and links. The guide keeps the vendor section order in either direction. It does not participate in scoring or ranking.
 
@@ -23,12 +23,19 @@ Each row in the [section guide](../data/syllabi/crosswalks.json) identifies the 
 | Cisco CCST Cybersecurity 100-160 | Network Security | 11 | 27/27 | 27/31 |
 | GIAC GICSP | OT Security Specialist | 10 | 12/12 | 12/27 |
 | CompTIA CySA+ CS0-004 | SOC Analyst | 6 | 25/25 | 25/26 |
+| GIAC GCIH | Incident Responder | 15 | 15/15 | 15/24 |
+| GIAC GCLD | Cloud Security Analyst | 16 | 15/15 | 15/30 |
+| GIAC GCFA | Digital Forensics Analyst | 10 | 5/5 | 5/9 |
+| GIAC GCTI | Threat Intelligence Analyst | 9 | 3/3 | 3/13 |
+| GIAC GDSA | Security Architect | 13 | 11/11 | 11/28 |
 
-These 36 sections are editorial groupings. A single section can include multiple issuer objectives, and one CyberLAB objective may support several sections. The figures describe the common topic vocabulary. They do not establish coverage of every subtask, a match in assessment depth, or mutual recognition. The guide must be reviewed again if the edition, sections or numbered objectives change.
+The 99 rows include 63 individually reviewed GIAC outcomes across the five most recent programs. For those five guides, a scope note explains what the CyberLAB exercises evaluate. GCIH is a useful example. CyberLAB assesses defensive decisions using supplied evidence, and several GCIH outcomes also require hands-on actions. A match for an authentication topic alone cannot establish that the practical tasks are equivalent.
+
+The other rows use the editorial groupings in the source register. A single section can include multiple issuer objectives, and one CyberLAB objective may support several sections. The figures describe the common topic vocabulary. They do not establish coverage of every subtask, a match in assessment depth, or mutual recognition. The guide must be reviewed again if the edition, sections or numbered objectives change.
 
 ## Evidence and limits
 
-The [international register](../data/syllabi/international.json) and [CyberLAB register](../data/syllabi/cyberlab.json) record source links, editions where known, scope notes and editorial section summaries. The 25 supplementary links include examination documents and separate guidance. The 921 sections provide 1,924 distinct credential–topic associations across 73 [topic definitions](../data/stage-03/topics.json).
+The [international register](../data/syllabi/international.json) and [CyberLAB register](../data/syllabi/cyberlab.json) record source links, editions where known, scope notes and editorial section summaries. The 25 supplementary links include examination documents and separate guidance. The 921 sections provide 1,951 distinct credential–topic associations across 73 [topic definitions](../data/stage-03/topics.json).
 
 - For 115 entries the primary evidence is published exam objectives, required tasks or other exam requirements. These can vary in granularity. For 20 entries the report uses a public outline, course syllabus or a combination of course and exam material. These are flagged.
 - Nineteen sections across 13 programs and six additional objectives in one CyberLAB program fall outside the common vocabulary. They remain visible and do not enter the topic denominator. Unconfirmed topics may be present in the exam even if the public material does not identify them.
