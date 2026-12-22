@@ -1755,5 +1755,341 @@
         "evidence": "Compare error rates and denominators across groups and plan an independent test before drawing conclusions about bias."
       }
     ]
+  },
+  {
+    "target": "qualys-vmdr",
+    "candidate": "security-testing-foundations",
+    "edition": "Undated public outline",
+    "scopeNote": "The source is the Qualys VMDR with TruRisk course agenda. The four rows group its five items. CyberLAB candidates review supplied scan reports and compare two releases using synthetic data. Operating the scanner and using the proprietary scoring system are outside this review. A separate public exam blueprint was unavailable.",
+    "sections": [
+      {
+        "title": "Asset scoping and vulnerability scans",
+        "ids": [
+          "1.1",
+          "1.2",
+          "2.1",
+          "2.3",
+          "2.4",
+          "4.3"
+        ],
+        "evidence": "Reconcile an approved asset inventory with supplied scan records. Distinguish duplicate observations, false alarms and incomplete coverage."
+      },
+      {
+        "title": "Risk-based remediation priorities",
+        "ids": [
+          "4.4",
+          "5.1",
+          "5.2",
+          "5.4"
+        ],
+        "evidence": "Prioritize confirmed issues by business impact, plan remediation and compare the two releases before closure."
+      },
+      {
+        "title": "Dashboards and reporting",
+        "ids": [
+          "3.4",
+          "4.5",
+          "5.5"
+        ],
+        "evidence": "Reconcile event totals, prepare an actionable finding and compute a dashboard using unique assets and verified findings."
+      },
+      {
+        "title": "Role-based permissions",
+        "ids": [
+          "1.5",
+          "2.5",
+          "3.1"
+        ],
+        "evidence": "Limit review, approval and export privileges by role, resource and report recipient."
+      }
+    ]
+  },
+  {
+    "target": "giac-gaips",
+    "candidate": "llm-rag-application-security",
+    "edition": "GAIPS · 8 outcomes",
+    "scopeNote": "The eight GAIPS outcomes are compared with design decisions, supplied release reports and incident records. GIAC also uses CyberLive labs. The comparison does not establish equivalent experience deploying or operating a live AI platform.",
+    "sections": [
+      {
+        "title": "1. Agent design and integration trust",
+        "ids": [
+          "3.2",
+          "3.4",
+          "3.5",
+          "3.7",
+          "3.8",
+          "4.5"
+        ],
+        "evidence": "Review agent handoffs, session boundaries, message validation and delegated permissions. Compare approved actions with recorded tool results."
+      },
+      {
+        "title": "2. Generative model exposure",
+        "ids": [
+          "1.1",
+          "1.2",
+          "2.9",
+          "2.10"
+        ],
+        "evidence": "Explain generation and the context limit, trace data sent to a model and check a plausible repair promise against the actual source."
+      },
+      {
+        "title": "3. Application architecture and dependencies",
+        "ids": [
+          "1.2",
+          "3.5",
+          "4.3",
+          "4.4"
+        ],
+        "evidence": "Trace application components and compare an integration library inventory with a supplied vendor advisory and approved release records."
+      },
+      {
+        "title": "4. Risk controls for hosting models",
+        "ids": [
+          "1.3",
+          "1.7",
+          "1.8"
+        ],
+        "evidence": "Compare local and managed cloud hosting. Assign responsibility for service access, credential rotation and the retention of diagnostic copies."
+      },
+      {
+        "title": "5. Threat models and long-term planning",
+        "ids": [
+          "1.5",
+          "1.6",
+          "1.10",
+          "5.10"
+        ],
+        "evidence": "Relate threats to business impact and controls. Set rollout conditions and schedule risk reviews when a provider or service changes."
+      },
+      {
+        "title": "6. Protecting model workflows",
+        "ids": [
+          "1.9",
+          "4.1",
+          "4.2",
+          "4.4",
+          "5.7"
+        ],
+        "evidence": "Follow data provenance, separate training and evaluation records, verify release approvals and plan a rollback that preserves current permissions."
+      },
+      {
+        "title": "7. Retrieval architecture and source risk",
+        "ids": [
+          "1.2",
+          "2.1",
+          "2.4",
+          "2.5",
+          "2.9"
+        ],
+        "evidence": "Evaluate external document approval, access to a vector index and the relevance and authorization of fragments sent to a model."
+      },
+      {
+        "title": "8. Tuning and moderation safeguards",
+        "ids": [
+          "3.3",
+          "4.1",
+          "4.2",
+          "4.9",
+          "4.10"
+        ],
+        "evidence": "Choose between fine-tuning and retrieval, interpret moderation errors and compare a tuned model with its baseline before release."
+      }
+    ]
+  },
+  {
+    "target": "iapp-aigp",
+    "candidate": "ai-governance-risk",
+    "edition": "AIGP BoK 2.1 · 2026-02-02",
+    "scopeNote": "The four AIGP domains are compared with five CyberLAB modules on a fictional complaints process. Decisions using supplied legal excerpts and case records cannot demonstrate knowledge of every jurisdiction or equal assessment depth.",
+    "sections": [
+      {
+        "title": "I · AI oversight, roles and training",
+        "ids": [
+          "1.1",
+          "1.3",
+          "1.4",
+          "1.5",
+          "1.7"
+        ],
+        "evidence": "Distinguish a recommendation from an autonomous action, assign authority for decisions, consult affected groups and test staff readiness."
+      },
+      {
+        "title": "II · AI laws, privacy and standards",
+        "ids": [
+          "1.5",
+          "1.6",
+          "1.8",
+          "2.1",
+          "2.3",
+          "3.1",
+          "3.2",
+          "3.6",
+          "4.9"
+        ],
+        "evidence": "Use EU AI Act and GDPR excerpts to check roles and data use. Apply NIST AI RMF and ISO guidance and compare documentation needs in supplied EU and South Korean cases."
+      },
+      {
+        "title": "III · Development controls and model assessment",
+        "ids": [
+          "2.3",
+          "3.1",
+          "3.3",
+          "4.1",
+          "4.3",
+          "4.5",
+          "4.10"
+        ],
+        "evidence": "Document potential harm, trace training data, check separation of cases across datasets and review subgroup results and release conditions in the model card."
+      },
+      {
+        "title": "IV · Use, deployment and post-market supervision",
+        "ids": [
+          "2.2",
+          "3.7",
+          "3.9",
+          "5.1",
+          "5.2",
+          "5.7",
+          "5.10"
+        ],
+        "evidence": "Compare deployment options and supplier terms, reassess a version change, set monitoring triggers and plan incident communication and retirement."
+      }
+    ]
+  },
+  {
+    "target": "comptia-secai-plus",
+    "candidate": "ai-security-architecture",
+    "edition": "CY0-001 • objectives v1.1",
+    "scopeNote": "The six rows group objectives from the four SecAI+ domains. CyberLAB examines design decisions, incident evidence and oversight using diagrams and reports. The comparison does not establish independent use of each product or technique.",
+    "sections": [
+      {
+        "title": "1.1–1.3 · AI concepts, data integrity and lifecycle safeguards",
+        "ids": [
+          "1.1",
+          "1.9",
+          "3.1",
+          "3.9",
+          "4.9"
+        ],
+        "evidence": "Choose AI methods for routing, detection and drafting. Track source integrity, independent evaluation and release decisions across the model lifecycle."
+      },
+      {
+        "title": "2.1–2.2 · Modeling threats and validating AI safeguards",
+        "ids": [
+          "1.5",
+          "4.2",
+          "4.5",
+          "4.10"
+        ],
+        "evidence": "Use a supplied OWASP excerpt to relate a language model risk to an asset. Assess output rules, gateway limits and regression evidence."
+      },
+      {
+        "title": "2.3–2.4 · Access restrictions and data protection",
+        "ids": [
+          "2.2",
+          "2.7",
+          "3.5",
+          "3.6",
+          "4.1"
+        ],
+        "evidence": "Separate rights to models, tools and APIs. Plan data minimization, encryption and access to plaintext during processing."
+      },
+      {
+        "title": "2.5–2.6 · Monitoring and auditing AI systems and investigating incidents",
+        "ids": [
+          "3.10",
+          "5.1",
+          "5.2",
+          "5.3",
+          "5.8"
+        ],
+        "evidence": "Audit response quality and access records. Compare an AI incident summary with service logs, assess monitoring and propose containment."
+      },
+      {
+        "title": "3.1–3.3 · AI-assisted detection, assessment and workflow automation",
+        "ids": [
+          "4.3",
+          "4.6",
+          "4.7",
+          "4.10",
+          "5.3",
+          "5.8"
+        ],
+        "evidence": "Evaluate a suspected synthetic approval and AI summaries of a supplier advisory and build reports. Measure alert selection and specify human checks for incident and release workflows."
+      },
+      {
+        "title": "4.1–4.3 · Responsible use, risk and regulatory obligations",
+        "ids": [
+          "1.2",
+          "1.6",
+          "1.10",
+          "4.8",
+          "5.10"
+        ],
+        "evidence": "Assign oversight roles, assess error disparities and privacy risks, and distinguish supplied legal requirements from internal policy and voluntary guidance."
+      }
+    ]
+  },
+  {
+    "target": "htb-coae",
+    "candidate": "ai-red-teaming",
+    "edition": "COAE · public exam requirements (undated)",
+    "scopeNote": "The five rows summarize the public COAE requirements. CyberLAB candidates evaluate recorded findings, classifier results and control decisions and prepare a client report. COAE requires hands-on offensive work. The CyberLAB exercise is limited to reviewing supplied evidence and does not verify that capability.",
+    "sections": [
+      {
+        "title": "Machine learning concepts in security applications",
+        "ids": [
+          "1.4",
+          "1.8",
+          "4.2",
+          "4.4"
+        ],
+        "evidence": "Distinguish classification and generation, review data separation and compute classifier precision and recall from an expert-labelled case set."
+      },
+      {
+        "title": "Assessment of AI model, training data and deployment threats",
+        "ids": [
+          "1.5",
+          "2.5",
+          "3.3",
+          "3.10",
+          "4.9"
+        ],
+        "evidence": "Compare training and retrieval data, model revisions and deployment conditions. Identify which claims the evaluation supports."
+      },
+      {
+        "title": "Language model applications, output handling and defensive controls",
+        "ids": [
+          "1.5",
+          "3.1",
+          "3.2",
+          "3.5",
+          "3.6",
+          "5.1"
+        ],
+        "evidence": "Reconcile language model responses with recorded service decisions, data access, human approval and final state."
+      },
+      {
+        "title": "Privacy risks and protection of model information",
+        "ids": [
+          "2.9",
+          "2.10",
+          "3.2",
+          "3.7"
+        ],
+        "evidence": "Review exposure at each stage and limit the disclosure of personal and proprietary model information in evidence shared with a supplier."
+      },
+      {
+        "title": "Assessment of AI system vulnerabilities and client remediation report",
+        "ids": [
+          "3.5",
+          "4.8",
+          "5.3",
+          "5.8",
+          "5.10"
+        ],
+        "evidence": "Assess documented control weaknesses and confidence in their impact. Prepare a client report with corrective action, verification criteria and residual uncertainty."
+      }
+    ]
   }
 ]

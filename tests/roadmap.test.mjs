@@ -42,7 +42,7 @@ test('recompute every non-empty roadmap summary score and fee with plain sets', 
 test('editorial additions point to numbered source goals without changing issuer declarations', () => {
   const snapshot = readMap()
   const reviewed = snapshot.items.filter(item => item.evidence.sections.some(s => s.examples))
-  assert.equal(reviewed.length, 15)
+  assert.equal(reviewed.length, 20)
   for (const item of reviewed) {
     const source = find(item.slug)
     for (const [i, section] of item.evidence.sections.entries()) {
@@ -52,5 +52,28 @@ test('editorial additions point to numbered source goals without changing issuer
         assert.ok(examples.length && examples.every(id => goals.has(id)))
       }
     }
+  }
+})
+
+test('cover all 24 CyberLAB programs while keeping independent framework gaps visible', () => {
+  const snapshot = readMap()
+  const candidates = new Set(guides.map(g => g.candidate))
+  assert.equal(candidates.size, 24)
+  const academy = snapshot.items.filter(item => item.name.startsWith('CyberLAB Certified '))
+  assert.deepEqual(new Set(academy.map(item => item.slug)), candidates)
+  const dimensions = slug => evidence(snapshot.items.find(item => item.slug === slug))
+  for (const { target, candidate } of guides) {
+    const [topics] = dimensions(candidate)
+    assert.ok(dimensions(target)[0].every(t => topics.includes(t)), candidate)
+  }
+  assert.ok(dimensions('qualys-vmdr')[3].includes('S0543'))
+  assert.ok(!dimensions('security-testing-foundations')[3].includes('S0543'))
+  assert.ok(dimensions('security-testing-foundations')[4].includes('T1119'))
+  for (const [target, candidate] of [
+    ['giac-gaips', 'llm-rag-application-security'],
+    ['comptia-secai-plus', 'ai-security-architecture'],
+  ]) {
+    assert.ok(dimensions(target)[2].includes('Cybersecurity Researcher'))
+    assert.ok(!dimensions(candidate)[2].includes('Cybersecurity Researcher'))
   }
 })

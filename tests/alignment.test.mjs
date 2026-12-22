@@ -81,6 +81,21 @@ const scopeCases = [
   ['isc2-cgrc', 'cyber-risk-foundations', 19, [
     'remediation', 'supply-chain',
   ]],
+  ['qualys-vmdr', 'security-testing-foundations', 4, [
+    'controls', 'evidence', 'logs', 'monitoring', 'recovery', 'risk', 'testing', 'triage',
+  ]],
+  ['giac-gaips', 'llm-rag-application-security', 13, [
+    'access', 'containment', 'crypto', 'detection', 'evidence', 'logs', 'monitoring', 'recovery', 'remediation', 'reporting', 'response-analysis', 'sdlc', 'secure-code', 'testing',
+  ]],
+  ['iapp-aigp', 'ai-governance-risk', 6, [
+    'access', 'ai-testing', 'audit', 'containment', 'continuity', 'controls', 'data', 'evidence', 'governance', 'incident', 'logs', 'recovery', 'remediation', 'reporting', 'response-analysis', 'risk',
+  ]],
+  ['comptia-secai-plus', 'ai-security-architecture', 21, [
+    'architecture', 'authentication', 'briefing', 'containment', 'continuity', 'identity', 'logs', 'network', 'recovery', 'reporting', 'segmentation', 'supply-chain', 'testing',
+  ]],
+  ['htb-coae', 'ai-red-teaming', 7, [
+    'access', 'ai-governance', 'ai-risk', 'briefing', 'data', 'detection', 'evidence', 'forensics', 'incident', 'supply-chain', 'testing',
+  ]],
 ]
 
 test('section guides refer to the reviewed editions and cover only documented syllabus topics', () => {
