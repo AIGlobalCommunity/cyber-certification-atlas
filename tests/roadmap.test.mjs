@@ -14,7 +14,7 @@ test('standalone map uses the same topic and section evidence as the comparison 
     assert.deepEqual(sections.map(s => s.topics), source.sections.map(s => s.topics), slug)
   }
   assert.deepEqual(snapshot.guides, guides.map(g => ({
-    target: g.target, candidate: g.candidate, objectives: g.sections.map(row => row.ids),
+    target: g.target, candidate: g.candidate, scopeNote: g.scopeNote ?? null, objectives: g.sections.map(row => row.ids),
   })))
 })
 
@@ -42,7 +42,7 @@ test('recompute every non-empty roadmap summary score and fee with plain sets', 
 test('editorial additions point to numbered source goals without changing issuer declarations', () => {
   const snapshot = readMap()
   const reviewed = snapshot.items.filter(item => item.evidence.sections.some(s => s.examples))
-  assert.equal(reviewed.length, 5)
+  assert.equal(reviewed.length, 10)
   for (const item of reviewed) {
     const source = find(item.slug)
     for (const [i, section] of item.evidence.sections.entries()) {

@@ -33,6 +33,17 @@ function topicReferences(items) {
       }
     }
   }
+  // The operations syllabus adds four reviewed contexts to the original snapshot.
+  // Keep the existing associations for the same topic in other job profiles.
+  for (const [key, role] of Object.entries({
+    'Cyber Incident Responder/ai-testing': 'Cyber Incident Responder',
+    'Cyber Incident Responder/api': 'Cybersecurity Implementer',
+    'Cyber Incident Responder/privacy': 'Cyber Legal, Policy & Compliance Officer',
+    'Cyber Incident Responder/wireless': 'Cybersecurity Implementer'
+  })) {
+    if (roles.has(key)) assert.equal(roles.get(key), role, key)
+    roles.set(key, role)
+  }
   function mapped(topic) {
     const ids = possible.get(topic)
     assert.equal(ids?.length, 1, 'Review roadmap NICE association for ' + topic)
@@ -157,7 +168,7 @@ export function synchronize(data) {
     assert.deepEqual(item.topics, record.topics, slug)
   }
   data.guides = guides.map(g => ({
-    target: g.target, candidate: g.candidate, objectives: g.sections.map(row => row.ids),
+    target: g.target, candidate: g.candidate, scopeNote: g.scopeNote ?? null, objectives: g.sections.map(row => row.ids),
   }))
   data.summary = summary(data.items)
   return data

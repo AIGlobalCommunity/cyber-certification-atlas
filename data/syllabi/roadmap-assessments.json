@@ -34,5 +34,24 @@
     ["S0569", ["2.3","2.4"], "Design enforcement points and access rules for services and devices."],
     ["S0880", ["4.4"], "Assess traffic visibility and the placement of boundary controls."],
     ["T0309", ["5.3"], "Review the acceptance evidence for network segmentation controls."]
+  ],
+  "utrzymanie-systemow": [
+    ["S0686", ["2.4"], "Evaluate exposure, service impact and existing protection against risk tolerance."]
+  ],
+  "ryzyko-i-odpornosc": [
+    ["S0686", ["2.4", "2.5", "2.6"], "Estimate loss frequency, impact, uncertainty and residual risk."],
+    ["S0667", ["2.6"], "Compare the design and observed effects of two interdependent controls."],
+    ["T0309", ["5.8"], "Independently retest whether the correction remains effective after another deployment."]
+  ],
+  "nadzor-bezpieczenstwa": [
+    ["S0619", ["3.4", "3.5"], "Audit network access decisions and reconcile endpoint activity with monitoring records."],
+    ["S0667", ["2.7"], "Examine the design of a control separately from its operating effectiveness."],
+    ["T1279", ["5.1", "5.5"], "Draft findings and a scoped opinion for the audit audience."]
+  ],
+  "appsec": [
+    ["K1318", ["4.3", "4.5"], "Relate model retraining, dataset versions and independent evaluation to release criteria."]
+  ],
+  "iam": [
+    ["S0485", ["2.1", "2.2", "2.3"], "Plan registration, replacement and recovery of authenticators in a case exercise. This is not a verified production deployment."]
   ]
 }

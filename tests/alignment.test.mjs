@@ -51,6 +51,21 @@ const scopeCases = [
   ['giac-gdsa', 'standardy-zabezpieczen', 11, [
     'access', 'authentication', 'compliance', 'containment', 'continuity', 'controls', 'devsecops', 'identity', 'monitoring', 'ot', 'privacy', 'recovery', 'reporting', 'risk', 'supply-chain', 'testing', 'threat-model',
   ]],
+  ['isc2-sscp', 'utrzymanie-systemow', 41, [
+    'governance', 'ot', 'response-analysis', 'secure-code',
+  ]],
+  ['isaca-crisc', 'ryzyko-i-odpornosc', 13, [
+    'management', 'recovery',
+  ]],
+  ['isaca-cisa', 'nadzor-bezpieczenstwa', 25, [
+    'privacy', 'remediation',
+  ]],
+  ['isc2-csslp', 'appsec', 36, [
+    'briefing', 'crypto', 'recovery',
+  ]],
+  ['microsoft-sc-300', 'iam', 8, [
+    'awareness', 'containment', 'continuity', 'controls', 'crypto', 'evidence', 'governance', 'incident', 'management', 'privacy', 'recovery', 'response-analysis', 'supply-chain', 'triage',
+  ]],
 ]
 
 test('section guides refer to the reviewed editions and cover only documented syllabus topics', () => {
@@ -61,7 +76,7 @@ test('section guides refer to the reviewed editions and cover only documented sy
     const academy = find(candidate)
     assert.ok(guide, target)
     assert.equal(guide.edition, vendor.evidence.edition)
-    if (target.startsWith('giac-') && target !== 'giac-gicsp') assert.ok(guide.scopeNote.trim())
+    if (!['giac-gicsp', 'comptia-cysa-plus', 'comptia-security-plus', 'cisco-ccst-cybersecurity'].includes(target)) assert.ok(guide.scopeNote.trim())
     assert.deepEqual(guide.sections.map((s) => s.title), vendor.evidence.sections.map((s) => s.title))
     const goals = new Map(academy.evidence.sections.flatMap((s) => s.objectives.map((o) => [o.id, o.topics])))
     for (const [i, row] of guide.sections.entries()) {

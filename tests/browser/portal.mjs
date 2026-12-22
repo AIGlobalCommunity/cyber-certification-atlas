@@ -118,10 +118,10 @@ test('compare, prevent self-comparison and recalculate directional coverage afte
   await assertSingleCoverage(page, 'fundamentals', 'network')
 })
 
-test('all nine syllabus crosswalks link to the cited objectives in both directions on mobile', async (t) => {
+test('all fourteen syllabus crosswalks link to the cited objectives in both directions on mobile', async (t) => {
   const page = await visit(t, '', 320)
-  assert.equal(crosswalks.length, 9)
-  assert.equal(new Set(crosswalks.flatMap((p) => [p.target, p.candidate])).size, 18)
+  assert.equal(crosswalks.length, 14)
+  assert.equal(new Set(crosswalks.flatMap((p) => [p.target, p.candidate])).size, 28)
   for (const pair of crosswalks) {
     const vendor = find(pair.target)
     const academy = find(pair.candidate)
@@ -519,6 +519,8 @@ test('the default PL/EN roadmap opens each reviewed pair and shows the same obje
     const vendor = index(g.target), academy = index(g.candidate)
     await page.goto(base + 'roadmap.html#map')
     await page.locator('#matrix button[data-i="' + academy + '"]').click()
+    assert.equal(await page.locator('#detail .path').count(), data.summary[academy].filter((r, i, all) => i < 2 && (r || all[i + 2])).length)
+    assert.match(await page.locator('#detail').innerText(), /Jak opanować ten zakres/)
     const pair = page.locator('#detail .guide-link a')
     assert.equal(await pair.getAttribute('href'), '#compare/' + vendor + '/' + academy)
     await pair.click()
@@ -526,6 +528,18 @@ test('the default PL/EN roadmap opens each reviewed pair and shows the same obje
     await panel.locator('summary').click()
     assert.match(await panel.locator('summary').innerText(), /Porównaj zakresy programów/)
     assert.equal(await panel.locator('.source').count(), g.sections.length)
+    if (g.scopeNote) {
+      const note = panel.locator(':scope > p').first()
+      const polish = await note.innerText()
+      assert.ok(polish.length > 50 && polish !== g.scopeNote)
+      const title = panel.locator('.source h3').first()
+      if (!g.target.startsWith('giac-')) assert.notEqual(await title.innerText(), g.sections[0].title)
+      await page.locator('#en').click()
+      assert.equal(await note.innerText(), g.scopeNote)
+      assert.equal(await title.innerText(), g.sections[0].title)
+      await page.locator('#pl').click()
+      assert.equal(await note.innerText(), polish)
+    }
     const vendorCount = find(g.target).topics.length
     assert.match(await page.locator('.metrics b').first().innerText(), /^100%$/)
     const expected = g.sections.flatMap(s => s.ids.map(id =>

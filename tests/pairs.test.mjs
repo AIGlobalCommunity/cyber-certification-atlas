@@ -99,5 +99,5 @@ test('all 135 profiles suggest each eligible pair once in a stable order with co
     else if (!matches[0].missing.length) stats.full++
     else stats.partial++
   }
-  assert.deepEqual(stats, { full: 122, partial: 10, none: 3 })
+  assert.deepEqual(stats, { full: 123, partial: 9, none: 3 })
 })

@@ -27,4 +27,10 @@ All 41 Node checks, four distribution tests and 19 Chromium tests passed. The br
 
 ## Bilingual roadmap integration
 
-The default entry point now leads to the PL/EN roadmap from the main branch. Legacy portal tests enter through the explicit roadmap hash. The default-route test exercises nine comparison links, both directions, Polish and English labels, evidence destinations and the budget screen. The static data checks compare both topic registers and independently verify fees and dimension totals for the suggested alternatives. Reproducing the current snapshot is documented in [the coverage review](../syllabus-coverage.md).
+The default entry point now leads to the PL/EN roadmap from the main branch. Legacy portal tests enter through the explicit roadmap hash. The default-route test exercises fourteen comparison links, both directions, Polish and English labels, evidence destinations and the budget screen. The static data checks compare both topic registers and independently verify fees and dimension totals for the suggested alternatives. Reproducing the current snapshot is documented in [the coverage review](../syllabus-coverage.md).
+
+## Operations, risk, audit, secure development and identity · 22 December 2026
+
+The five SSCP, CRISC, CISA, CSSLP and SC-300 guides add 38 rows and 168 links. Across all fourteen guides, 434 links reached the corresponding numbered goal on the matching local Academy revision. The bilingual map adds nine editorial NICE associations with goal references. A missing reference denominator, such as tasks for SSCP, still has no score.
+
+The updated profile suggestions include 123 complete, nine partial and three empty results. An independent union check identified AI Security Architecture as the target that moved from partial to complete. These counts apply to complementary profile suggestions, which have additional eligibility rules compared with the full coverage report. All 44 Node tests, four distribution tests and 20 Chromium tests passed locally.

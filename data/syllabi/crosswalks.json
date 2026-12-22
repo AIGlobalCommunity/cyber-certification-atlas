@@ -926,5 +926,441 @@
         "evidence": "Isolate trust domains and require authenticated, encrypted communication between services. Evaluate single-packet authorization and a monitored decoy separately from session protection."
       }
     ]
+  },
+  {
+    "target": "isc2-sscp",
+    "candidate": "utrzymanie-systemow",
+    "edition": "Outline effective 2025-10-01",
+    "scopeNote": "Seven SSCP domains and four AI guidance entries are linked to operating decisions and evidence. The AI entries clarify existing domains and carry no separate weight. This comparison does not assess adaptive testing, work experience or hands-on proficiency.",
+    "sections": [
+      {
+        "title": "1. Operational security fundamentals and controls",
+        "ids": [
+          "1.1",
+          "1.4",
+          "1.5",
+          "4.10",
+          "5.9"
+        ],
+        "evidence": "An equipment review links confidentiality, integrity and availability to physical, technical and procedural controls. Candidates plan approved changes and coach an operator through an ethical dilemma involving impersonation."
+      },
+      {
+        "title": "2. Trust, accounts and access",
+        "ids": [
+          "1.6",
+          "1.7",
+          "1.8",
+          "3.4"
+        ],
+        "evidence": "Candidates trace employee and service identities from approval to removal. They check inherited permissions, federation, device authentication and the time when access actually stops."
+      },
+      {
+        "title": "3. Risk assessment and monitoring",
+        "ids": [
+          "2.4",
+          "2.5",
+          "3.7",
+          "4.7",
+          "5.10"
+        ],
+        "evidence": "A risk register connects threat advisories and affected versions to patch priorities. Candidates investigate monitoring gaps, apply privacy and retention requirements and report the remaining exposure."
+      },
+      {
+        "title": "4. Response, evidence and restoration",
+        "ids": [
+          "5.1",
+          "5.2",
+          "5.6",
+          "5.7",
+          "5.8"
+        ],
+        "evidence": "Candidates coordinate isolation and recovery, correlate session and application records, preserve custody and compare service restoration with business tolerances."
+      },
+      {
+        "title": "5. Encryption and secure channels",
+        "ids": [
+          "3.1",
+          "3.5",
+          "4.10"
+        ],
+        "evidence": "Candidates select protocols for web, file and remote sessions, verify certificate renewal and distinguish the protections provided by encryption, keyed authentication and signatures."
+      },
+      {
+        "title": "6. Network infrastructure protection",
+        "ids": [
+          "2.8",
+          "3.1",
+          "3.3",
+          "3.4",
+          "3.9"
+        ],
+        "evidence": "A branch network review combines route and firewall decisions, wireless authentication, IoT separation and checks that gateway controls still work under load."
+      },
+      {
+        "title": "7. Endpoint, virtual and cloud safeguards",
+        "ids": [
+          "1.9",
+          "2.1",
+          "2.2",
+          "2.3",
+          "4.7",
+          "5.3"
+        ],
+        "evidence": "Candidates compare cloud responsibilities, virtual machine and container isolation, endpoint baselines and mobile data protection. Process and file records help distinguish suspected malware from maintenance activity."
+      },
+      {
+        "title": "AI guidance · D1 · Policies for changes to automated controls",
+        "ids": [
+          "1.5"
+        ],
+        "evidence": "A change record identifies the model release, who approved it, what may be automated and when an operator must restore the previous version."
+      },
+      {
+        "title": "AI guidance · D3 · Assessing risks, model anomalies and endpoint weaknesses",
+        "ids": [
+          "2.4",
+          "5.4"
+        ],
+        "evidence": "Candidates compare model errors on a fixed set of cases, investigate shifts in inputs and unusual queries, and assign ownership and a retest condition for a reported endpoint weakness."
+      },
+      {
+        "title": "AI guidance · D4 · Assisted incident triage",
+        "ids": [
+          "5.1",
+          "5.2"
+        ],
+        "evidence": "An operator checks a suggested duplicate against source records and decides whether to interrupt automated handling, change priority or declare an incident."
+      },
+      {
+        "title": "AI guidance · D7 · Checking model logic, dependencies and interfaces",
+        "ids": [
+          "2.10",
+          "5.4"
+        ],
+        "evidence": "Release checks connect model and library provenance to API permissions and expected behavior. Candidates distinguish logic errors from dependency changes and define regression tests."
+      }
+    ]
+  },
+  {
+    "target": "isaca-crisc",
+    "candidate": "ryzyko-i-odpornosc",
+    "edition": "Public exam outline",
+    "scopeNote": "CyberLAB cases emphasize service disruption, supplier dependencies and control performance. The four CRISC domains group many tasks. Their exam weights, professional experience requirements and depth of assessment are outside this comparison.",
+    "sections": [
+      {
+        "title": "1. Governance, resilience and obligations",
+        "ids": [
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.8",
+          "4.1",
+          "4.2"
+        ],
+        "evidence": "Trace authority and obligations to tolerable service interruptions, a business impact assessment and an approved continuity strategy."
+      },
+      {
+        "title": "2. Scenario analysis and exposure assessment",
+        "ids": [
+          "2.2",
+          "2.3",
+          "2.4",
+          "2.5",
+          "2.6"
+        ],
+        "evidence": "Connect a credible threat and a validated exposure to loss scenarios, uncertainty and the measured effect of safeguards."
+      },
+      {
+        "title": "3. Response planning, control evaluation and communication",
+        "ids": [
+          "2.6",
+          "2.10",
+          "3.8",
+          "5.6",
+          "5.7",
+          "5.8"
+        ],
+        "evidence": "Assign residual risk, reconcile supplier performance, set indicator thresholds and communicate independent retest decisions to different audiences."
+      },
+      {
+        "title": "4. Risk in technology and development practices",
+        "ids": [
+          "1.9",
+          "2.7",
+          "3.4",
+          "3.6",
+          "4.7",
+          "5.3"
+        ],
+        "evidence": "Assess staff behaviour, the use of personal data in testing, software acceptance, component changes and recovery of consistent records."
+      }
+    ]
+  },
+  {
+    "target": "isaca-cisa",
+    "candidate": "nadzor-bezpieczenstwa",
+    "edition": "Public exam outline",
+    "scopeNote": "The CISA domains span the wider information systems audit practice. CyberLAB uses selected IT audit cases and records. Matching the five headings and their topics does not establish coverage of every audit task or CISA eligibility.",
+    "sections": [
+      {
+        "title": "1. Planning, testing and communicating audit work",
+        "ids": [
+          "1.1",
+          "1.2",
+          "1.6",
+          "1.10",
+          "2.2",
+          "2.3",
+          "2.7",
+          "5.1",
+          "5.5",
+          "5.7"
+        ],
+        "evidence": "Plan independent work, sample and reconcile transactions, distinguish control design from operation and follow a finding through the opinion and retest."
+      },
+      {
+        "title": "2. IT oversight, supplier risk and privacy",
+        "ids": [
+          "1.2",
+          "1.4",
+          "1.5",
+          "4.1",
+          "4.5",
+          "4.7",
+          "5.2"
+        ],
+        "evidence": "Test IT oversight against objectives and obligations, examine supplier and privacy programs, and assess the significance of exceptions."
+      },
+      {
+        "title": "3. System acquisition, development and release controls",
+        "ids": [
+          "1.9",
+          "2.3",
+          "3.6",
+          "4.5"
+        ],
+        "evidence": "Follow procurement requirements to acceptance, reconcile converted data and check ordinary and emergency releases as well as post-implementation review."
+      },
+      {
+        "title": "4. Service operations and recovery readiness",
+        "ids": [
+          "3.8",
+          "3.9",
+          "3.10",
+          "4.7"
+        ],
+        "evidence": "Use incident records, service metrics and recovery exercises to verify operational readiness, continuity and the integrity of restored transactions."
+      },
+      {
+        "title": "5. Assurance over safeguards and security events",
+        "ids": [
+          "2.9",
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.4",
+          "3.5",
+          "3.7",
+          "4.4",
+          "4.10"
+        ],
+        "evidence": "Examine identity, physical and logical access, wireless separation, endpoint monitoring, cloud data and key handling, test scope, forensic records and staff behaviour."
+      }
+    ]
+  },
+  {
+    "target": "isc2-csslp",
+    "candidate": "appsec",
+    "edition": "Outline effective 2023-09-15",
+    "scopeNote": "Eight CSSLP domains are followed by six cross-references to ISC2 AI guidance. The CyberLAB penetration testing exercise is limited to one access control on a training model. Other findings come from a supplied report.",
+    "sections": [
+      {
+        "title": "1. Software protection concepts and secure design",
+        "ids": [
+          "1.3",
+          "1.5",
+          "2.6"
+        ],
+        "evidence": "Separate authentication from authorization. Check default permissions, separation of duties and tenant isolation when service credentials change."
+      },
+      {
+        "title": "2. Managing security across development",
+        "ids": [
+          "1.8",
+          "4.8",
+          "5.1",
+          "5.4"
+        ],
+        "evidence": "Assign review responsibilities across two delivery methods. Report unresolved risks, check what staff learned and plan both release approval and retirement."
+      },
+      {
+        "title": "3. Defining protection and privacy requirements",
+        "ids": [
+          "1.1",
+          "1.2",
+          "1.10",
+          "2.9"
+        ],
+        "evidence": "Trace data from collection to export and deletion. Connect access and privacy rules to specific acceptance tests and supplier obligations."
+      },
+      {
+        "title": "4. Design review and threat analysis",
+        "ids": [
+          "1.2",
+          "1.4",
+          "1.6",
+          "4.2",
+          "4.3"
+        ],
+        "evidence": "Review service boundaries, API behavior and risk before and after a design change. Identify where the delivery pipeline must enforce approval."
+      },
+      {
+        "title": "5. Building and reviewing secure software",
+        "ids": [
+          "2.1",
+          "2.4",
+          "2.5",
+          "4.1",
+          "4.3"
+        ],
+        "evidence": "Review a proposed code change, validate records and check access decisions. Reconcile dependencies and require current review evidence for the build being released."
+      },
+      {
+        "title": "6. Verification and defect management",
+        "ids": [
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.5",
+          "3.7",
+          "3.9"
+        ],
+        "evidence": "Scope an authorized penetration test, perform a bounded access-control exercise on a training model and interpret supplied findings. Use synthetic data, prioritize fixes and retest the release. The practical exercise is limited to one control."
+      },
+      {
+        "title": "7. Release safeguards, observability and response",
+        "ids": [
+          "5.2",
+          "5.3",
+          "5.5",
+          "5.8",
+          "5.9",
+          "5.10"
+        ],
+        "evidence": "Check deployment settings, assess threat reports and monitor rollout results. Triage an incident, preserve and analyze records, verify the fix and test continuity during rollback."
+      },
+      {
+        "title": "8. Component provenance and supplier assurance",
+        "ids": [
+          "1.10",
+          "4.1",
+          "4.2",
+          "4.9"
+        ],
+        "evidence": "Match the component inventory to shipped files, verify build provenance and assess the supplier’s audit, licensing, notification and support commitments."
+      },
+      {
+        "title": "AI guidance · D1 · Threats to models and training data",
+        "ids": [
+          "1.6"
+        ],
+        "evidence": "Assess how uncertain training data and memorized confidential information could affect model integrity and expose private content."
+      },
+      {
+        "title": "AI guidance · D2 · Managing AI development and release criteria",
+        "ids": [
+          "1.8",
+          "4.3"
+        ],
+        "evidence": "Assign release authority, require review of AI-assisted code and block publication when evidence for a retrained model is missing or measured errors exceed limits."
+      },
+      {
+        "title": "AI guidance · D4 · Trust boundaries for AI components",
+        "ids": [
+          "1.2"
+        ],
+        "evidence": "Apply zero trust to the model, message queue and vector store. Restrict retrieval by tenant and require independent application approval for proposed actions."
+      },
+      {
+        "title": "AI guidance · D5 · Validation of model inputs",
+        "ids": [
+          "2.10"
+        ],
+        "evidence": "Validate data sources, input fields and size limits at the language model interface. Separate document content from instructions and check returned data before storage."
+      },
+      {
+        "title": "AI guidance · D6 · Evaluating model behavior and restrictions",
+        "ids": [
+          "4.5",
+          "5.2"
+        ],
+        "evidence": "Compare repeated outputs across groups and versions. Assess unsupported answers, drift and limits on actions even when average quality meets the release threshold."
+      },
+      {
+        "title": "AI guidance · D8 · Risk assessment of third-party models",
+        "ids": [
+          "4.9"
+        ],
+        "evidence": "Assess third-party models, training data provenance, library versions and licenses. Record evidence gaps and decide whether a limited pilot is justified."
+      }
+    ]
+  },
+  {
+    "target": "microsoft-sc-300",
+    "candidate": "iam",
+    "edition": "SC-300 • 2026-10-28",
+    "scopeNote": "CyberLAB assesses identity administration, application permissions and access reviews using configuration records, logs and test results. SC-300 also covers Microsoft Entra and Azure deployment, product-specific controls and KQL. A topic match does not establish equivalent hands-on proficiency.",
+    "sections": [
+      {
+        "title": "1. Workforce and external accounts",
+        "ids": [
+          "1.1",
+          "1.5",
+          "1.6",
+          "1.7",
+          "1.8",
+          "1.9",
+          "1.10",
+          "2.5",
+          "2.9",
+          "3.1"
+        ],
+        "evidence": "Candidates reconcile workforce records, scope directory roles, verify guest and hybrid sign-in arrangements and check removal of access across organizations. The cases use platform-neutral directory settings."
+      },
+      {
+        "title": "2. Authentication policy and risky sign-ins",
+        "ids": [
+          "2.2",
+          "2.3",
+          "2.4",
+          "3.2",
+          "3.6",
+          "5.1",
+          "5.9"
+        ],
+        "evidence": "Candidates choose MFA and recovery methods, evaluate device and session policies and investigate risky sign-ins. They compare access paths without deploying a vendor-specific network client."
+      },
+      {
+        "title": "3. Application identities and permissions",
+        "ids": [
+          "2.8",
+          "3.7",
+          "3.8"
+        ],
+        "evidence": "Candidates select workload identities, review registration settings and API consent, and verify service access after credential changes. Exercises use supplied application records and test results. No live Azure tenant is required."
+      },
+      {
+        "title": "4. Access reviews and activity analysis",
+        "ids": [
+          "1.9",
+          "3.4",
+          "3.5",
+          "4.1",
+          "4.10",
+          "5.9"
+        ],
+        "evidence": "Candidates define access packages and review cycles, trace temporary privilege approvals, check emergency account alerts and report findings from audit and provisioning logs. KQL proficiency is outside the assessment."
+      }
+    ]
   }
 ]
