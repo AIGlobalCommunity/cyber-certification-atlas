@@ -1,0 +1,51 @@
+# Syllabus coverage review
+
+This review uses the 22 December 2026 catalog and method 0.4. The English report opens at `#/coverage` and the per-target list at `#/coverage?target=tcm-pnpt`. A separate offline build contains a static fallback table.
+
+## Reading the results
+
+The report compares 135 targets from 21 providers. For each target it considers 134 other credentials and 8,911 unordered pairs. The 18,090 directional single comparisons and 1,202,985 target–pair comparisons include zero matches and pairs where one member contributes no additional topic.
+
+| Population | Targets | Single covers all mapped topics | Pair covers all mapped topics | Best pair improves on best single |
+| --- | ---: | ---: | ---: | ---: |
+| Entire catalog | 135 | 66 | 124 | 67 |
+| CyberLAB targets | 24 | 7 | 23 | 17 |
+
+A complete topic match can still miss a required test format, tool, level of difficulty or credential-specific knowledge. The number of topics is the denominator. A narrow outline with few topics can be particularly easy to match. Compare the source sections before acting on the results.
+
+## Evidence and limits
+
+The [international register](../data/syllabi/international.json) and [CyberLAB register](../data/syllabi/cyberlab.json) record source links, editions where known, scope notes and editorial section summaries. The 25 supplementary links include examination documents and separate guidance. The 921 sections provide 1,874 distinct credential–topic associations across 73 [topic definitions](../data/stage-03/topics.json).
+
+- For 115 entries the primary evidence is published exam objectives, required tasks or other exam requirements. These can vary in granularity. For 20 entries the report uses a public outline, course syllabus or a combination of course and exam material. These are flagged.
+- Nineteen sections across 13 programs and six additional objectives in one CyberLAB program fall outside the common vocabulary. They remain visible and do not enter the topic denominator. Unconfirmed topics may be present in the exam even if the public material does not identify them.
+- No exam weights or claims about a candidate’s actual proficiency enter this measure. The separate proposal for evidence-weighted depth review remains inactive. Shared tags, approved issuer URLs and valid identifiers cannot establish equivalence or issuer endorsement.
+- Current credential and exam editions can change. Review the issuer materials before relying on any result. Broad guidance, including ISC2 guidance on AI, may refer to a topic at a significantly different level than a dedicated practical credential.
+
+## Calculation
+
+Let T be the distinct mapped topics of the target and A and B the corresponding sets of two different alternatives. Single coverage is 100 × |T ∩ A| / |T|. Pair coverage is 100 × |T ∩ (A ∪ B)| / |T|. The report uses counts for ranking and rounds only for display. Reverse direction changes the denominator. Repeated topics count once. Missing evidence is unconfirmed.
+
+The [summary](../data/syllabi/results.json) records one example of a maximum and the number of tied scores. Ties prefer a unique contribution from both members, then fewer unrelated topics, more candidates sharing the target domain and alphabetical provider and label. Pair gain compares the two maxima. The separate suggestions in a profile require relatedness and a unique contribution from each member. The unfiltered report includes every valid combination.
+
+For PNPT, PJPT shares 3/5 and PORP shares 2/5, including one shared topic. Their union covers 4/5. A written report does not establish a live debrief. See [PNPT](https://certifications.tcm-sec.com/pnpt/), [PJPT](https://certifications.tcm-sec.com/pjpt/) and [PORP](https://certifications.tcm-sec.com/porp/).
+
+## Frameworks
+
+The [reference examples](../data/syllabi/references.json) link each Atlas topic to one illustrative NICE statement and one ECSF role. These editorial associations never generate matches.
+
+All 927 CyberLAB objectives carry publisher declarations covering 4,597 objective–NICE associations and 1,235 objective–ECSF associations. The 1,591 distinct NICE identifiers exist in the [2.2.0 data](https://csrc.nist.gov/csrc/media/Projects/cprt/documents/nice/v2-2-0_nf_components.json). Existence checks do not validate semantic fit. When every participant has declarations, the report separately measures overlap for Knowledge, Skills and Tasks by unique ID. An empty denominator displays a dash. The 12 [ECSF role profiles](https://digital-skills-jobs.europa.eu/en/learning-space/resources/european-cybersecurity-skills-framework-ecsf) provide work context. Sharing a role adds no points.
+
+## Reproduction
+
+Use Node 24 and a local Chromium executable. The last two commands check a local copy of the NIST data and write the offline review outside the deployment directory. No remote write is needed.
+
+```sh
+npm ci
+npm run check
+CHROMIUM_PATH=/path/to/chromium npm run test:browser
+node scripts/verify-nice.mjs /path/to/v2-2-0_nf_components.json
+node scripts/offline-preview.mjs ../Cyber-Certification-Atlas-Coverage.html
+```
+
+After an evidence change, run `node scripts/coverage.mjs` to refresh the summary and `node scripts/prices.mjs` if an issuer URL changes. Repeat the checks and review the snapshot counts above. An independent set-union test checks all individual scores, pair scores and unique contributions. Browser tests cover the source details, distinctions between the two measures, filtering, comparison mode, mobile layout and automated accessibility checks.

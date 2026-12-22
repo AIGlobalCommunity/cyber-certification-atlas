@@ -27,13 +27,21 @@ test('all ordered pairs partition the two topic sets without inferring gaps or a
   }
   assert.equal(pairs, 18090)
 })
-test('real profile tags are directional, with no numerical assessment score', () => {
+test('CyberLAB Fundamentals vs Security+ V8 partitions mapped topics without assessing depth', () => {
   const a = find('fundamentals'),
     b = find('comptia-security-plus')
   assert.deepEqual(compareTopics(a, b), {
-    overlap: ['controls', 'crypto', 'vuln'],
-    unconfirmed: ['principles', 'data', 'detection'],
-    additional: ['access', 'incident', 'risk'],
+    overlap: [
+      'principles', 'controls', 'crypto', 'vuln', 'detection', 'ai', 'architecture', 'network',
+      'data', 'continuity', 'recovery', 'remediation', 'monitoring', 'identity', 'access',
+      'incident', 'forensics', 'governance', 'risk', 'supply-chain', 'compliance', 'audit', 'awareness',
+    ],
+    unconfirmed: ['intel', 'threat-model', 'testing'],
+    additional: [
+      'ai-risk', 'cloud', 'segmentation', 'zero-trust', 'endpoint', 'hardening', 'firewalls',
+      'wireless', 'secure-code', 'code-review', 'reporting', 'authentication', 'containment',
+      'evidence', 'response-analysis', 'logs', 'traffic', 'privacy',
+    ],
   })
   const c = records.find((c) => c.topics.length !== a.topics.length && compareTopics(a, c).overlap.length)
   assert.notEqual(compareTopics(a, c).unconfirmed.length, compareTopics(c, a).unconfirmed.length)

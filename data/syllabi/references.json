@@ -1,0 +1,367 @@
+{
+  "principles": {
+    "id": "K0680",
+    "statement": "Knowledge of cybersecurity principles and practices",
+    "role": "Cybersecurity Educator"
+  },
+  "risk": {
+    "id": "K0721",
+    "statement": "Knowledge of risk management principles and practices",
+    "role": "Cybersecurity Risk Manager"
+  },
+  "controls": {
+    "id": "S0097",
+    "statement": "Skill in applying security controls",
+    "role": "Cybersecurity Implementer"
+  },
+  "governance": {
+    "id": "K0677",
+    "statement": "Knowledge of cybersecurity policies and procedures",
+    "role": "Chief Information Security Officer (CISO)"
+  },
+  "compliance": {
+    "id": "T1547",
+    "statement": "Determine compliance with cybersecurity policies and legal and regulatory requirements",
+    "role": "Cyber Legal, Policy & Compliance Officer"
+  },
+  "audit": {
+    "id": "T1395",
+    "statement": "Implement independent cybersecurity audit processes for application software, networks, and systems",
+    "role": "Cybersecurity Auditor"
+  },
+  "privacy": {
+    "id": "K0681",
+    "statement": "Knowledge of privacy principles and practices",
+    "role": "Cyber Legal, Policy & Compliance Officer"
+  },
+  "continuity": {
+    "id": "K0709",
+    "statement": "Knowledge of business continuity and disaster recovery (BCDR) policies and procedures",
+    "role": "Cybersecurity Risk Manager"
+  },
+  "awareness": {
+    "id": "T1295",
+    "statement": "Provide cybersecurity awareness and training",
+    "role": "Cybersecurity Educator"
+  },
+  "network": {
+    "id": "K1014",
+    "statement": "Knowledge of network security principles and practices",
+    "role": "Cybersecurity Implementer"
+  },
+  "segmentation": {
+    "id": "S0920",
+    "statement": "Skill in establishing segmentation of system assets based on criticality and trustworthiness",
+    "role": "Cybersecurity Architect"
+  },
+  "firewalls": {
+    "id": "S0950",
+    "statement": "Skill in reviewing access control lists and firewall rules",
+    "role": "Cybersecurity Implementer"
+  },
+  "wireless": {
+    "id": "K0998",
+    "statement": "Knowledge of Wireless Local Area Network (WLAN) tools and techniques",
+    "role": "Cybersecurity Implementer"
+  },
+  "protocols": {
+    "id": "K0674",
+    "statement": "Knowledge of computer networking protocols",
+    "role": "Cybersecurity Implementer"
+  },
+  "traffic": {
+    "id": "S0874",
+    "statement": "Skill in performing network traffic analysis",
+    "role": "Cyber Incident Responder"
+  },
+  "endpoint": {
+    "id": "T1228",
+    "statement": "Maintain baseline system security",
+    "role": "Cybersecurity Implementer"
+  },
+  "hardening": {
+    "id": "S0643",
+    "statement": "Skill in applying hardening techniques",
+    "role": "Cybersecurity Implementer"
+  },
+  "linux": {
+    "id": "S0678",
+    "statement": "Skill in administering operating systems",
+    "role": "Cybersecurity Implementer"
+  },
+  "windows": {
+    "id": "S0678",
+    "statement": "Skill in administering operating systems",
+    "role": "Cybersecurity Implementer"
+  },
+  "identity": {
+    "id": "K0742",
+    "statement": "Knowledge of identity and access management (IAM) principles and practices",
+    "role": "Cybersecurity Implementer"
+  },
+  "access": {
+    "id": "K0685",
+    "statement": "Knowledge of access control principles and practices",
+    "role": "Cybersecurity Implementer"
+  },
+  "authentication": {
+    "id": "K0686",
+    "statement": "Knowledge of authentication and authorization tools and techniques",
+    "role": "Cybersecurity Implementer"
+  },
+  "crypto": {
+    "id": "K0859",
+    "statement": "Knowledge of encryption tools and techniques",
+    "role": "Cybersecurity Implementer"
+  },
+  "data": {
+    "id": "K1350",
+    "statement": "Knowledge of sensitive data handling requirements",
+    "role": "Cybersecurity Implementer"
+  },
+  "cloud": {
+    "id": "K1369",
+    "statement": "Knowledge of cloud configuration management policies and procedures",
+    "role": "Cybersecurity Implementer"
+  },
+  "cloud-arch": {
+    "id": "S0428",
+    "statement": "Skill in designing architectures",
+    "role": "Cybersecurity Architect"
+  },
+  "containers": {
+    "id": "K1373",
+    "statement": "Knowledge of containerization principles and practices",
+    "role": "Cybersecurity Implementer"
+  },
+  "architecture": {
+    "id": "T1519",
+    "statement": "Design system security measures",
+    "role": "Cybersecurity Architect"
+  },
+  "threat-model": {
+    "id": "K1274",
+    "statement": "Knowledge of threat modeling tools and techniques",
+    "role": "Cybersecurity Architect"
+  },
+  "secure-code": {
+    "id": "S0172",
+    "statement": "Skill in applying secure coding techniques",
+    "role": "Cybersecurity Implementer"
+  },
+  "sdlc": {
+    "id": "S0975",
+    "statement": "Skill in aligning common attack frameworks to software development lifecycle (SDLC) stages",
+    "role": "Cybersecurity Architect"
+  },
+  "web": {
+    "id": "K1079",
+    "statement": "Knowledge of web application security risks",
+    "role": "Penetration Tester"
+  },
+  "api": {
+    "id": "K1366",
+    "statement": "Knowledge of application programming interfaces (APIs)",
+    "role": "Cybersecurity Implementer"
+  },
+  "devsecops": {
+    "id": "K0846",
+    "statement": "Knowledge of secure software deployment principles and practices",
+    "role": "Cybersecurity Implementer"
+  },
+  "vuln": {
+    "id": "S0543",
+    "statement": "Skill in scanning for vulnerabilities",
+    "role": "Penetration Tester"
+  },
+  "remediation": {
+    "id": "T1119",
+    "statement": "Recommend vulnerability remediation strategies",
+    "role": "Cybersecurity Implementer"
+  },
+  "testing": {
+    "id": "S0394",
+    "statement": "Skill in developing security assessments",
+    "role": "Penetration Tester"
+  },
+  "pentest": {
+    "id": "K0955",
+    "statement": "Knowledge of penetration testing principles and practices",
+    "role": "Penetration Tester"
+  },
+  "reporting": {
+    "id": "S0459",
+    "statement": "Skill in creating security assessment reports",
+    "role": "Cybersecurity Auditor"
+  },
+  "briefing": {
+    "id": "S0791",
+    "statement": "Skill in presenting to an audience",
+    "role": "Cybersecurity Auditor"
+  },
+  "monitoring": {
+    "id": "S0846",
+    "statement": "Skill in monitoring system activity",
+    "role": "Cyber Incident Responder"
+  },
+  "logs": {
+    "id": "S0641",
+    "statement": "Skill in reviewing logs",
+    "role": "Cyber Incident Responder"
+  },
+  "detection": {
+    "id": "S0572",
+    "statement": "Skill in detecting host- and network-based intrusions",
+    "role": "Cyber Incident Responder"
+  },
+  "triage": {
+    "id": "T1250",
+    "statement": "Perform cyber defense incident triage",
+    "role": "Cyber Incident Responder"
+  },
+  "incident": {
+    "id": "S0806",
+    "statement": "Skill in performing incident responses",
+    "role": "Cyber Incident Responder"
+  },
+  "containment": {
+    "id": "S0549",
+    "statement": "Skill in containing malware",
+    "role": "Cyber Incident Responder"
+  },
+  "recovery": {
+    "id": "T1277",
+    "statement": "Execute data redundancy and system recovery procedures",
+    "role": "Cyber Incident Responder"
+  },
+  "forensics": {
+    "id": "S0482",
+    "statement": "Skill in performing forensic data analysis",
+    "role": "Digital Forensics Investigator"
+  },
+  "evidence": {
+    "id": "S0607",
+    "statement": "Skill in collecting digital evidence",
+    "role": "Digital Forensics Investigator"
+  },
+  "malware": {
+    "id": "S0651",
+    "statement": "Skill in performing malware analysis",
+    "role": "Digital Forensics Investigator"
+  },
+  "intel": {
+    "id": "S0910",
+    "statement": "Skill in performing cyberintelligence data analysis",
+    "role": "Cyber Threat Intelligence Specialist"
+  },
+  "hunting": {
+    "id": "T2013",
+    "statement": "Look for indicators of intrusions",
+    "role": "Cyber Incident Responder"
+  },
+  "ot": {
+    "id": "K1288",
+    "statement": "Knowledge of OT cybersecurity compliance requirements and best practices",
+    "role": "Cybersecurity Implementer"
+  },
+  "ot-risk": {
+    "id": "K1289",
+    "statement": "Knowledge of control system environment risks, threats, and vulnerabilities",
+    "role": "Cybersecurity Risk Manager"
+  },
+  "ai": {
+    "id": "K1320",
+    "statement": "Knowledge of common AI security risks",
+    "role": "Cybersecurity Researcher"
+  },
+  "ai-risk": {
+    "id": "K1334",
+    "statement": "Knowledge of NIST AI Risk Management Framework",
+    "role": "Cybersecurity Risk Manager"
+  },
+  "ai-governance": {
+    "id": "K1327",
+    "statement": "Knowledge of ethical responsibilities of AI system users and providers",
+    "role": "Cyber Legal, Policy & Compliance Officer"
+  },
+  "ai-testing": {
+    "id": "S0955",
+    "statement": "Skill in evaluating machine learning models",
+    "role": "Cybersecurity Researcher"
+  },
+  "llm": {
+    "id": "K1333",
+    "statement": "Knowledge of misinformation and disinformation vulnerabilities in AI systems",
+    "role": "Cybersecurity Researcher"
+  },
+  "supply-chain": {
+    "id": "K0803",
+    "statement": "Knowledge of supply chain risk management principles and practices",
+    "role": "Cybersecurity Risk Manager"
+  },
+  "management": {
+    "id": "T1056",
+    "statement": "Acquire resources to support cybersecurity program goals and objectives",
+    "role": "Chief Information Security Officer (CISO)"
+  },
+  "osint": {
+    "id": "S0695",
+    "statement": "Skill in performing Open Source Intelligence (OSINT) research",
+    "role": "Cyber Threat Intelligence Specialist"
+  },
+  "ad-review": {
+    "id": "K0742",
+    "statement": "Knowledge of identity and access management (IAM) principles and practices",
+    "role": "Penetration Tester"
+  },
+  "firmware": {
+    "id": "K1081",
+    "statement": "Knowledge of secure firmware update principles and practices",
+    "role": "Cybersecurity Implementer"
+  },
+  "mobile-test": {
+    "id": "S0656",
+    "statement": "Skill in assessing application vulnerabilities",
+    "role": "Penetration Tester"
+  },
+  "code-review": {
+    "id": "S0623",
+    "statement": "Skill in performing source code analysis",
+    "role": "Penetration Tester"
+  },
+  "zero-trust": {
+    "id": "S0920",
+    "statement": "Skill in establishing segmentation of system assets based on criticality and trustworthiness",
+    "role": "Cybersecurity Architect"
+  },
+  "reverse": {
+    "id": "S0738",
+    "statement": "Skill in performing reverse engineering of software",
+    "role": "Cybersecurity Researcher"
+  },
+  "privacy-program": {
+    "id": "T1877",
+    "statement": "Develop organizational privacy program",
+    "role": "Cyber Legal, Policy & Compliance Officer"
+  },
+  "eu-privacy": {
+    "id": "K0678",
+    "statement": "Knowledge of privacy laws and regulations",
+    "role": "Cyber Legal, Policy & Compliance Officer"
+  },
+  "us-privacy": {
+    "id": "K0678",
+    "statement": "Knowledge of privacy laws and regulations",
+    "role": "Cyber Legal, Policy & Compliance Officer"
+  },
+  "wifi-test": {
+    "id": "S0758",
+    "statement": "Skill in performing wireless network analysis",
+    "role": "Penetration Tester"
+  },
+  "response-analysis": {
+    "id": "S0863",
+    "statement": "Skill in performing incident analysis",
+    "role": "Cyber Incident Responder"
+  }
+}

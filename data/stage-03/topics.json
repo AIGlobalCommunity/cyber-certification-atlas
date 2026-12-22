@@ -70,5 +70,6 @@
   "eu-privacy": "Interpret European privacy requirements",
   "us-privacy": "Interpret US privacy requirements",
   "wifi-test": "Assess wireless network exposure",
-  "response-analysis": "Investigate security incidents"
+  "response-analysis": "Investigate security incidents",
+  "briefing": "Present assessment findings to stakeholders"
 }

@@ -1,6 +1,7 @@
 export const nav = [
   ['roadmap', 'Roadmap'],
   ['explore', 'Explore'],
+  ['coverage', 'Coverage'],
   ['compare', 'Compare'],
   ['career-paths', 'Career Paths'],
   ['frameworks', 'Frameworks'],

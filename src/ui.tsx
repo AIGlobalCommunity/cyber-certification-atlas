@@ -1,3 +1,5 @@
+import { Syllabus } from './Evidence.tsx'
+import { percent } from './metrics.ts'
 import { PairPreview } from './PairView.tsx'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Bookmark, ExternalLink, X, ArrowLeftRight, ArrowUpRight, CircleHelp } from 'lucide-react'
@@ -85,8 +87,8 @@ export function Facts({ item }: { item: Credential }) {
       </dl>
       <div className="source-row mt-4">
         <External url={item.profile}>Issuer profile</External>
-        {item.profile !== item.syllabus && <External url={item.syllabus}>Exam syllabus</External>}
       </div>
+      <Syllabus key={item.slug} item={item} />
     </>
   )
 }
@@ -131,7 +133,8 @@ function Alternatives({ item, full }: { item: Credential; full: boolean }) {
               </div>
               <div>
                 <span>
-                  {c.provider} · {overlap.length} shared {overlap.length === 1 ? 'topic' : 'topics'}
+                  {c.provider} · <b>{percent(overlap.length, item.topics.length)}</b> · {overlap.length} of{' '}
+                  {item.topics.length} topics
                 </span>
                 <ArrowLeftRight size={16} />
               </div>
@@ -166,6 +169,9 @@ export function Profile({
         <Save item={item} marks={marks} />
       </div>
       <PairPreview key={item.slug} target={item} />
+      <a className="external mb-3" href={link('coverage', { target: item.slug })}>
+        All comparisons for {item.label} <ArrowUpRight size={16} />
+      </a>
       <Facts item={item} />
       <div className="actions flex flex-wrap gap-3">
         <a className="primary" href={link('compare', { target: item.slug })}>

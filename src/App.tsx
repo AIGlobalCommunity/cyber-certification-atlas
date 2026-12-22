@@ -27,7 +27,8 @@ export default function App() {
   const main = useRef<HTMLElement>(null)
   const navRoot = useRef<HTMLElement>(null)
   const { page, slug, params } = readRoute(hash)
-  const previous = useRef(page + '/' + slug)
+  const view = page + '/' + slug + (page === 'coverage' ? (params.get('target') ?? '') : '')
+  const previous = useRef(view)
   function replace(value: string) {
     try {
       history.replaceState(null, '', value)
@@ -83,12 +84,12 @@ export default function App() {
   useEffect(() => {
     const heading = main.current?.querySelector('h1')?.textContent
     document.title = (heading || 'Roadmap') + ' | Cyber Certification Atlas'
-    if (previous.current !== page + '/' + slug) {
-      previous.current = page + '/' + slug
+    if (previous.current !== view) {
+      previous.current = view
       main.current?.focus({ preventScroll: true })
       window.scrollTo(0, 0)
     }
-  }, [page, slug])
+  }, [view])
   const marks = { saved, toggle }
   return (
     <>
@@ -156,7 +157,7 @@ export default function App() {
         {['roadmap', 'explore', 'saved'].includes(page) ? (
           <Browse key={page} page={page} params={params} replace={replace} marks={marks} />
         ) : (
-          <Pages page={page} slug={slug} params={params} marks={marks} />
+          <Pages replace={replace} page={page} slug={slug} params={params} marks={marks} />
         )}
       </main>
       <footer>

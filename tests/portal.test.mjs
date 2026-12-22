@@ -14,7 +14,8 @@ import {
   priceText,
   band,
 } from '../src/catalog.ts'
-import { link, readRoute, updatedLink } from '../src/routes.ts'
+import { method } from '../src/alignment.ts'
+import { link, nav, readRoute, updatedLink } from '../src/routes.ts'
 
 test('stage 3 retains all 24 original CyberLAB records and their three provider tiers', () => {
   const projected = records.filter((c) => c.provider === issuer)
@@ -50,13 +51,24 @@ test('hash links survive refresh, special characters, filter reset and missing r
   for (const c of records) assert.equal(readRoute(link('certification/' + c.slug)).slug, c.slug)
 })
 
+test('coverage links keep a selected target when changing filters or switching to singles', () => {
+  assert.equal(method, '0.4')
+  assert.deepEqual(nav.find(([key]) => key === 'coverage'), ['coverage', 'Coverage'])
+  const filters = { target: 'fundamentals', mode: 'pair', q: 'Security+', adds: '1', p: '3' }
+  const route = readRoute(link('coverage', filters))
+  assert.equal(route.page, 'coverage')
+  assert.deepEqual(Object.fromEntries(route.params), filters)
+  const changed = updatedLink('coverage', route.params, { p: '', mode: '', adds: '' })
+  assert.equal(changed, '#/coverage?target=fundamentals&q=Security%2B')
+})
+
 test('all catalog entries have a unique official profile, a USD fee, and a topic mapping', () => {
   assert.equal(records.length, 135)
   assert.equal(providers.length, 21)
   assert.equal(domains.length, 20)
   assert.equal(new Set(records.map((c) => c.slug)).size, records.length)
   assert.equal(new Set(records.map((c) => c.profile)).size, records.length)
-  assert.equal(new Set(records.flatMap((c) => c.topics)).size, 69)
+  assert.equal(new Set(records.flatMap((c) => c.topics)).size, 73)
   for (const c of records) {
     assert.match(c.slug, /^[a-z0-9-]+$/)
     for (const url of [c.profile, c.syllabus, c.priceUrl]) {

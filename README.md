@@ -6,6 +6,8 @@ An English-language, vendor-neutral cybersecurity certification roadmap and evid
 
 Browse 135 entries from 21 providers across 20 domains. Compare selected syllabus topics and prices for one or two alternatives, then save credentials locally. [View the PNPT, PJPT and PORP example](https://aiglobalcommunity.github.io/cyber-certification-atlas/#/compare?target=tcm-pnpt&candidate=tcm-pjpt&second=tcm-porp&mode=pair).
 
+See the [syllabus coverage review](docs/syllabus-coverage.md) for [live results](https://aiglobalcommunity.github.io/cyber-certification-atlas/#/coverage) and reproduction steps.
+
 ## Quick start
 
 Use Node.js 24. From the repository root, run the following commands.
