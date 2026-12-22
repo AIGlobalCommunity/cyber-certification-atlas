@@ -2,7 +2,21 @@
 
 An English-language, vendor-neutral cybersecurity certification roadmap and evidence-based comparison project, developed by CyberLAB Academy.
 
-**Current stage:** 01 — Project foundation. This repository is a planning baseline, not a live website or an accredited equivalency service.
+**Stage 02 · Local portal preview** — [Setup and Pages configuration](docs/stage-02/README.md) · [Local test report](docs/stage-02/review.md)
+
+Browse the 24 CyberLAB draft profiles, compare catalog facts, and save credentials in your browser. The preview uses the existing local snapshot. No account or database credentials are required.
+
+## Quick start
+
+Use Node.js 24. From the repository root, run the following commands.
+
+```sh
+npm ci
+npm run check
+npm run dev
+```
+
+Open the project URL printed by Vite. Its default path is `/cyber-certification-atlas/`. The [Stage 02 guide](docs/stage-02/README.md) covers browser tests, hash navigation, limitations and the manual-only deployment workflow.
 
 ## Goal
 
@@ -33,6 +47,6 @@ No application has been deployed. No production database, Academy application or
 
 The proposed public URL, after deployment and configuration, is https://aiglobalcommunity.github.io/cyber-certification-atlas/. Release requires approval and completion of the applicable acceptance gates. License and brand/domain decisions remain open.
 
-## Next action
+## Next stage
 
-Stage 02: scaffold the static frontend, lock dependencies, build locally and prepare (but do not run) an opt-in Pages deployment workflow. The proposed design is not a copy of the reference site.
+Stage 03 covers the visual system, reusable components and a broader responsive design review.
