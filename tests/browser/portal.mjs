@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 import { preview } from 'vite'
-import { records } from '../../src/catalog.ts'
+import { records, priceText } from '../../src/catalog.ts'
 
 let server, browser, base
 before(async () => {
@@ -39,9 +39,9 @@ async function visit(t, path = '', width = 1366) {
   return page
 }
 
-test('map and list show all 24 records and URL search/filter state survives refresh', async (t) => {
+test('map and list show all records and URL search/filter state survives refresh', async (t) => {
   const page = await visit(t)
-  assert.equal(await page.locator('.tile').count(), 24)
+  assert.equal(await page.locator('.tile').count(), records.length)
   await page.keyboard.press('/')
   await page.keyboard.type('Security')
   await page.getByLabel('All domains').selectOption('ai-security')
@@ -54,12 +54,12 @@ test('map and list show all 24 records and URL search/filter state survives refr
   await page.getByLabel('Search certifications').fill('zzzzz')
   await page.getByText('No certifications match your filters').waitFor()
   await page.getByRole('button', { name: 'Reset filters' }).first().click()
-  assert.equal(await page.locator('.list-view li').count(), 24)
+  assert.equal(await page.locator('.list-view li').count(), records.length)
 })
 
 test('drawer works by keyboard, restores focus, and preserves access to a deep-linked profile', async (t) => {
   const page = await visit(t)
-  const trigger = page.getByRole('button', { name: 'CyberLAB Certified Security Architect', exact: true })
+  const trigger = page.getByRole('button', { name: 'CyberLAB Certified Security Architect' })
   await trigger.focus()
   await page.keyboard.press('Enter')
   await page.getByRole('dialog').waitFor()
@@ -79,6 +79,10 @@ test('all profile routes resolve at the Pages base path, missing profile has rec
   for (const item of records) {
     await page.goto(base + '#/certification/' + item.slug)
     await page.getByRole('heading', { name: item.name, exact: true }).waitFor()
+    assert.equal(await page.locator('.fee-title strong').innerText(), priceText(item) + ' USD')
+    assert.equal(await page.getByRole('link', { name: /Price source/ }).getAttribute('href'), item.priceUrl)
+    assert.equal(await page.locator('.fee-box p').innerText(), item.priceNote)
+    assert.ok((await page.locator('.related a').count()) > 0)
     assert.equal(await page.getByRole('link', { name: /Issuer profile/ }).getAttribute('href'), item.profile)
   }
   await page.goto(base + '#/certification/unknown')
@@ -209,7 +213,7 @@ test('mobile map supports keyboard-identifiable controls and storage denial', as
 test('the preview works with static hosting and no network fallback', async (t) => {
   const page = await visit(t, '#/roadmap?domain=ai-security')
   await page.context().setOffline(true)
-  await page.getByRole('button', { name: 'CyberLAB Certified AI Governance & Risk', exact: true }).click()
+  await page.getByRole('button', { name: 'CyberLAB Certified AI Governance & Risk' }).click()
   await page.getByRole('dialog').getByRole('link', { name: 'Compare', exact: true }).click()
   await page.waitForURL(/compare\?target=ai-governance-risk/)
   await page.locator('.choice').first().waitFor()
@@ -232,4 +236,43 @@ test('keyboard access to the mobile menu and Escape returns focus', async (t) =>
   await page.keyboard.press('Escape')
   await first.waitFor({ state: 'hidden' })
   assert.ok(await menu.evaluate((el) => el === document.activeElement))
+})
+
+test('list exposes both official links, sorts USD and combines skill, price and provider filters', async (t) => {
+  const page = await visit(t, '#/explore', 390)
+  const rows = page.locator('.list-view li')
+  assert.equal(await rows.count(), records.length)
+  assert.equal(await rows.locator('.list-links a').count(), records.length * 2)
+  await page.getByLabel('Name A–Z').selectOption('asc')
+  assert.equal(await rows.first().locator('.fee').innerText(), '$0')
+  await page.getByLabel('Name A–Z').selectOption('desc')
+  assert.equal(
+    await rows.first().locator('.fee').innerText(),
+    priceText([...records].sort((a, b) => b.usd - a.usd)[0]),
+  )
+  await page.getByLabel('All providers').selectOption('CompTIA')
+  await page.getByLabel('All prices').selectOption('mid')
+  await page.getByLabel('All skills').selectOption('crypto')
+  await page.reload()
+  await page.getByRole('button', { name: 'CompTIA Security+' }).waitFor()
+  assert.equal(
+    await rows.count(),
+    records.filter(
+      (c) => c.provider === 'CompTIA' && c.usd >= 300 && c.usd < 600 && c.topics.includes('crypto'),
+    ).length,
+  )
+  assert.equal(await page.getByLabel('All tiers').count(), 0)
+  await page.getByRole('button', { name: 'Reset filters' }).click()
+  assert.equal(await rows.count(), records.length)
+})
+
+test('related links compare topics and prices across issuers on a narrow phone', async (t) => {
+  const page = await visit(t, '#/certification/fundamentals', 320)
+  await page.locator('.related a[href*="candidate=comptia-security-plus"]').click()
+  await page.locator('.differences').waitFor()
+  assert.match(await page.locator('.info-box [role=status]').innerText(), /3 of 6/)
+  assert.equal(await page.locator('.fee-title').count(), 2)
+  assert.match(await page.locator('main').innerText(), /≈\$217.41 USD/)
+  assert.match(await page.locator('main').innerText(), /\$439 USD/)
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
 })

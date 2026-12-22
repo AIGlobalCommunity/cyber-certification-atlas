@@ -1,6 +1,6 @@
 {
   "name": "cyber-certification-atlas",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build && node scripts/notices.mjs",
     "preview": "vite preview",
-    "test": "node --test tests/*.test.mjs tests/stage-01-validation.mjs",
+    "test": "node scripts/prices.mjs --check && node --test tests/*.test.mjs tests/stage-01-validation.mjs",
     "test:dist": "node --test tests/dist/*.mjs",
     "test:browser": "node --test tests/browser/*.mjs",
     "check": "npm test && npm run build && npm run test:dist"

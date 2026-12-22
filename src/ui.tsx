@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Bookmark, ExternalLink, X, ArrowLeftRight, ArrowUpRight, CircleHelp } from 'lucide-react'
-import { type Credential, signedDate, titleCase } from './catalog.ts'
+import { type Credential, signedDate, titleCase, records, priceText, topicNames, fx } from './catalog.ts'
+import { related } from './alignment.ts'
 import { link } from './routes.ts'
 
 export type Bookmarks = { saved: Set<string>; toggle: (slug: string) => void }
@@ -41,25 +42,109 @@ export function TierMark({ tier }: { tier: string }) {
   )
 }
 
+const maintenance: Record<string, string> = {
+  ISC2: 'https://www.isc2.org/policies-procedures/amfs-overview',
+  IAPP: 'https://store.iapp.org/certification-maintenance-fee/',
+}
+
 export function Facts({ item }: { item: Credential }) {
   const rows = [
     ['Provider', item.provider],
-    ['Provider tier', titleCase(item.tier)],
-    ['Proposed domain', item.domain],
-    ['Syllabus objectives', item.objectives],
-    ['Atlas difficulty', 'Unrated'],
-    ['Exam edition', 'Not verified'],
+    ...(item.tier ? [['Provider tier', titleCase(item.tier)]] : []),
+    ['Domain', item.domain],
+    ['Exam / version', item.exam ?? 'Not verified'],
+    ...(item.objectives ? [['Syllabus objectives', item.objectives]] : []),
     ['Source review', signedDate(item.reviewed)],
   ]
   return (
-    <dl className="facts">
-      {rows.map(([key, value]) => (
-        <div key={key}>
-          <dt>{key}</dt>
-          <dd>{value}</dd>
+    <>
+      <div className="fee-box">
+        <div className="fee-title">
+          <strong>{priceText(item)} USD</strong>
+          {item.currency !== 'USD' && (
+            <span>
+              {item.amount.toLocaleString('en-US')} {item.currency}
+            </span>
+          )}
         </div>
+        <p>{item.priceNote}</p>
+        <div className="source-row">
+          <External url={item.priceUrl}>Price source</External>
+          {maintenance[item.provider] && <External url={maintenance[item.provider]!}>Maintenance</External>}
+          {item.currency !== 'USD' && <External url={fx.source}>NBP rate · {signedDate(fx.date)}</External>}
+        </div>
+      </div>
+      <dl className="facts">
+        {rows.map(([key, value]) => (
+          <div key={key}>
+            <dt>{key}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="source-row mt-4">
+        <External url={item.profile}>Issuer profile</External>
+        {item.profile !== item.syllabus && <External url={item.syllabus}>Exam syllabus</External>}
+      </div>
+    </>
+  )
+}
+
+export function Skills({ ids, browse = false }: { ids: string[]; browse?: boolean }) {
+  return (
+    <ul className="skills">
+      {ids.map((id) => (
+        <li key={id}>
+          {browse ? (
+            <a href={link('explore', { skill: id })}>
+              {topicNames[id]}
+              <ArrowUpRight size={14} />
+            </a>
+          ) : (
+            topicNames[id]
+          )}
+        </li>
       ))}
-    </dl>
+    </ul>
+  )
+}
+
+function Alternatives({ item, full }: { item: Credential; full: boolean }) {
+  const matches = related(item, records)
+  const shown = full ? matches : matches.slice(0, 3)
+  return (
+    <>
+      <h3>Related certifications</h3>
+      <p className="note">
+        {matches.length
+          ? 'Compare shared topics. Exam depth and formal equivalence have not been verified.'
+          : 'No related profile meets the topic filter. You can compare any two credentials manually.'}
+      </p>
+      <ul className="related">
+        {shown.map(({ candidate: c, overlap }) => (
+          <li key={c.slug}>
+            <a href={link('compare', { target: item.slug, candidate: c.slug })}>
+              <div>
+                <strong>{c.label}</strong>
+                <span>{priceText(c)}</span>
+              </div>
+              <div>
+                <span>
+                  {c.provider} · {overlap.length} shared {overlap.length === 1 ? 'topic' : 'topics'}
+                </span>
+                <ArrowLeftRight size={16} />
+              </div>
+              <span>{overlap.map((id) => topicNames[id]).join(' · ')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {!full && matches.length > shown.length && (
+        <a className="external mt-4" href={link('certification/' + item.slug)}>
+          View all {matches.length} options <ArrowUpRight size={16} />
+        </a>
+      )}
+    </>
   )
 }
 
@@ -80,19 +165,6 @@ export function Profile({
         <Save item={item} marks={marks} />
       </div>
       <Facts item={item} />
-      <div className="flex gap-5 flex-wrap mt-5">
-        <External url={item.profile}>Issuer profile</External>
-        <External url={item.syllabus}>Exam syllabus</External>
-      </div>
-      <p className="note">
-        This preview uses the issuer’s catalog snapshot. Live availability and exam details still need
-        verification.
-      </p>
-      <h3>Alternative certifications</h3>
-      <p>
-        There is not enough verified evidence to recommend an alternative. You can compare the available
-        profile details.
-      </p>
       <div className="actions flex flex-wrap gap-3">
         <a className="primary" href={link('compare', { target: item.slug })}>
           <ArrowLeftRight size={17} />
@@ -105,6 +177,10 @@ export function Profile({
           </a>
         )}
       </div>
+      <Alternatives item={item} full={full} />
+      <h3>Selected syllabus topics</h3>
+      <p className="note">Select a skill to find credentials that also cover it.</p>
+      <Skills ids={item.topics} browse />
       {full && (
         <a className="external mt-6" href="#/methodology">
           <CircleHelp size={16} />
@@ -141,7 +217,7 @@ export function Drawer({ item, marks, close }: { item: Credential; marks: Bookma
     >
       <div className="sheet">
         <div className="flex items-center justify-between mb-6">
-          <span className="section-label">Certification preview</span>
+          <span className="section-label">Certification details</span>
           <button className="icon-btn" aria-label="Close preview" onClick={close}>
             <X size={21} />
           </button>

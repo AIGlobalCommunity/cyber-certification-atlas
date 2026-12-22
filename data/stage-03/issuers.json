@@ -1,0 +1,70 @@
+{
+  "AWS": [
+    "aws.amazon.com",
+    "docs.aws.amazon.com"
+  ],
+  "Centri": [
+    "www.centri.org"
+  ],
+  "Cisco": [
+    "www.cisco.com"
+  ],
+  "Cloud Security Alliance": [
+    "cloudsecurityalliance.org"
+  ],
+  "CompTIA": [
+    "www.comptia.org"
+  ],
+  "CyberDefenders": [
+    "cyberdefenders.org"
+  ],
+  "CyberLAB Academy": [
+    "thegenesisera.com"
+  ],
+  "Elastic": [
+    "www.elastic.co"
+  ],
+  "GIAC": [
+    "www.giac.org"
+  ],
+  "Google Cloud": [
+    "cloud.google.com",
+    "services.google.com"
+  ],
+  "Hack The Box": [
+    "academy.hackthebox.com",
+    "help.hackthebox.com"
+  ],
+  "HashiCorp": [
+    "developer.hashicorp.com"
+  ],
+  "IAPP": [
+    "iapp.org",
+    "store.iapp.org"
+  ],
+  "ISACA": [
+    "www.isaca.org"
+  ],
+  "ISC2": [
+    "www.isc2.org"
+  ],
+  "Linux Foundation / CNCF": [
+    "training.linuxfoundation.org"
+  ],
+  "Microsoft": [
+    "learn.microsoft.com"
+  ],
+  "OffSec": [
+    "www.offsec.com"
+  ],
+  "Qualys": [
+    "docs.qualys.com",
+    "www.qualys.com"
+  ],
+  "Splunk": [
+    "www.splunk.com"
+  ],
+  "TCM Security": [
+    "certifications.tcm-sec.com"
+  ]
+}

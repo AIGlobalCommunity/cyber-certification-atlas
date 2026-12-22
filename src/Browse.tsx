@@ -1,13 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  ShieldCheck,
-  CodeXml,
-  BrainCircuit,
-  Network,
-  Radar,
-  ScanSearch,
-  Scale,
-  BookOpen,
+  Building2,
+  ArrowDownUp,
+  DollarSign,
+  LucideTag,
   Search,
   X,
   LayoutGrid,
@@ -18,98 +14,101 @@ import {
   ArrowRight,
   type LucideIcon,
 } from 'lucide-react'
-import { areas, domains, filterCatalog, records, tiers, titleCase, type Credential } from './catalog.ts'
+import {
+  domains,
+  filterCatalog,
+  records,
+  tiers,
+  titleCase,
+  type Credential,
+  priceBands,
+  priceText,
+  providers,
+  issuer,
+  band,
+  topicNames,
+  byIssuer,
+} from './catalog.ts'
 import { link, updatedLink } from './routes.ts'
-import { Drawer, Save, TierMark, type Bookmarks } from './ui.tsx'
+import { Drawer, Save, TierMark, External, type Bookmarks } from './ui.tsx'
 import Terrain from './Terrain.tsx'
 
-const rowIcons: Record<string, LucideIcon> = {
-  'Security engineering': ShieldCheck,
-  'Application security': CodeXml,
-  'AI security': BrainCircuit,
-  'Networks & cloud': Network,
-  'Security operations': Radar,
-  'Threats & response': ScanSearch,
-  'Risk & audit': Scale,
-  'General security': BookOpen,
-}
-
 type ItemProps = { item: Credential; marks: Bookmarks; open: (item: Credential) => void }
+type ResultsProps = { list: Credential[]; marks: Bookmarks; open: ItemProps['open'] }
 
-function Tile({ item, marks, open }: ItemProps) {
+function Tile({ item, marks, open, tierMode }: ItemProps & { tierMode: boolean }) {
   return (
-    <div className={'tile ' + item.tier}>
+    <div
+      className={'tile ' + (tierMode ? item.tier : priceBands.find((b) => b.id === band(item.usd))!.color)}
+    >
       <button className="tile-name" onClick={() => open(item)}>
-        <span className="issuer">
-          CyberLAB Certified<span className="mobile-tier">· {titleCase(item.tier)}</span>
-        </span>
+        <span className="issuer">{item.provider}</span>
         <span className="name">{item.label}</span>
+        {item.label !== item.name && <span className="sr-only">{item.name}</span>}
+        <span className="tile-price">
+          {priceText(item)} {item.tier && <span> · {titleCase(item.tier)}</span>}
+        </span>
       </button>
       <Save item={item} marks={marks} />
     </div>
   )
 }
 
-type ResultsProps = { list: Credential[]; marks: Bookmarks; open: ItemProps['open'] }
-
-function Matrix({ list, marks, open }: ResultsProps) {
+function Matrix({ list, marks, open, tierMode }: ResultsProps & { tierMode: boolean }) {
+  const columns = tierMode ? tiers.map((id) => ({ id, label: titleCase(id), color: id })) : priceBands
+  const group = (item: Credential) => (tierMode ? item.tier : band(item.usd))
+  const rows = domains
+    .map((domain) => ({ ...domain, items: list.filter((c) => c.domainId === domain.id) }))
+    .filter((d) => d.items.length)
   return (
     <div className="matrix-wrap">
       <table className="matrix">
         <caption className="sr-only">
-          Certifications grouped by security area and CyberLAB provider tier
+          Certifications by domain and {tierMode ? 'CyberLAB tier' : 'price in USD'}
         </caption>
         <thead>
           <tr>
-            <th scope="col">Security area</th>
-            {tiers.map((t) => (
-              <th key={t} scope="col">
+            <th scope="col">Security domain</th>
+            {columns.map((t) => (
+              <th key={t.id} scope="col">
                 <div className="flex items-center gap-2.5">
-                  <TierMark tier={t} />
-                  {titleCase(t)}
-                  <span className="count">{list.filter((c) => c.tier === t).length}</span>
+                  {tierMode ? <TierMark tier={t.color} /> : <i className={'band-dot ' + t.color} />}
+                  {t.label}
+                  <span className="count">{list.filter((c) => group(c) === t.id).length}</span>
                 </div>
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {areas.map((area) => {
-            const matches = list.filter((c) => area.domains.includes(c.domainId))
-            if (!matches.length) return null
-            const Icon = rowIcons[area.title] ?? ShieldCheck
-            return (
-              <tr key={area.title}>
-                <th scope="row">
-                  <div className="area-title">
-                    <span className="area-icon">
-                      <Icon size={22} strokeWidth={1.75} />
-                    </span>
-                    <span>{area.title}</span>
-                  </div>
-                </th>
-                {tiers.map((t) => {
-                  const subset = matches.filter((c) => c.tier === t)
-                  return (
-                    <td key={t}>
-                      {subset.length ? (
-                        <div className="cell">
-                          {subset.map((item) => (
-                            <Tile key={item.slug} item={item} marks={marks} open={open} />
-                          ))}
-                        </div>
-                      ) : (
-                        <span className="empty-cell">
-                          <span aria-hidden="true">—</span>
-                          <span className="sr-only">No matching certifications</span>
-                        </span>
-                      )}
-                    </td>
-                  )
-                })}
-              </tr>
-            )
-          })}
+          {rows.map((row) => (
+            <tr key={row.id}>
+              <th scope="row">
+                <div className="area-title">
+                  {row.label} <span className="count">{row.items.length}</span>
+                </div>
+              </th>
+              {columns.map((t) => {
+                const subset = row.items.filter((c) => group(c) === t.id)
+                return (
+                  <td key={t.id}>
+                    {subset.length ? (
+                      <div className="cell">
+                        {subset.map((item) => (
+                          <Tile tierMode={tierMode} key={item.slug} item={item} marks={marks} open={open} />
+                        ))}
+                      </div>
+                    ) : (
+                      <span className="empty-cell">
+                        <span aria-hidden="true">—</span>
+                        <span className="sr-only">No matching certifications</span>
+                      </span>
+                    )}
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
@@ -119,27 +118,40 @@ function Matrix({ list, marks, open }: ResultsProps) {
 function ListView({ list, marks, open }: ResultsProps) {
   return (
     <ul className="list-view">
-      {[...list]
-        .sort((a, b) => a.label.localeCompare(b.label, 'en'))
-        .map((item) => (
-          <li key={item.slug}>
-            <button onClick={() => open(item)}>
-              <span className="flex flex-col gap-1">
-                <span className="issuer">CyberLAB Certified</span>
-                {item.label}
-              </span>
-              <span className="list-domain">{item.domain}</span>
-              <span className="flex items-center gap-2">
-                <TierMark tier={item.tier} />
-                {titleCase(item.tier)}
-              </span>
-            </button>
-            <Save item={item} marks={marks} />
-          </li>
-        ))}
+      {list.map((item) => (
+        <li key={item.slug}>
+          <button onClick={() => open(item)}>
+            <span className="flex flex-col gap-1">
+              <span className="issuer">{item.provider}</span>
+              {item.label}
+              {!item.tier && item.label !== item.name && <span className="fullname">{item.name}</span>}
+            </span>
+            <span className="list-domain">
+              {item.domain}
+              {item.tier && ' · ' + titleCase(item.tier)}
+            </span>
+            <strong className="fee">{priceText(item)}</strong>
+          </button>
+          <div className="list-links">
+            <External url={item.profile}>Issuer</External>
+            <External url={item.priceUrl}>Pricing</External>
+          </div>
+          <Save item={item} marks={marks} />
+        </li>
+      ))}
     </ul>
   )
 }
+
+const skillOptions = Object.entries(topicNames)
+  .filter(([id]) => records.some((c) => c.topics.includes(id)))
+  .map(([id, label]) => ({ id, label }))
+  .sort((a, b) => a.label.localeCompare(b.label, 'en'))
+const sortOptions = [
+  { id: 'asc', label: 'Lowest price' },
+  { id: 'desc', label: 'Highest price' },
+  { id: 'issuer', label: 'Provider' },
+]
 
 function SelectFilter({
   icon: Icon,
@@ -157,7 +169,10 @@ function SelectFilter({
   return (
     <label className={'filter' + (value ? ' filtered' : '')}>
       <Icon size={17} />
-      <span>{options.find((o) => o.id === value)?.label ?? label}</span>
+      <span>
+        {options.find((o) => o.id === value)?.label ??
+          label.replace(/^All /, '').replace(/^./, (c) => c.toUpperCase())}
+      </span>
       <ChevronDown size={16} />
       <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}>
         <option value="">{label}</option>
@@ -189,11 +204,25 @@ export default function Browse({
   const domain = domains.find((d) => d.id === params.get('domain'))?.id ?? ''
   const tier = tiers.find((t) => t === params.get('tier')) ?? ''
   const query = params.get('q') ?? ''
-  const filtered = Boolean(query || domain || tier)
-  const list = filterCatalog(source, query, domain, tier)
+  const provider = providers.find((p) => p.id === params.get('provider'))?.id ?? ''
+  const price = priceBands.find((b) => b.id === params.get('price'))?.id ?? ''
+  const skill = skillOptions.find((s) => s.id === params.get('skill'))?.id ?? ''
+  const sort = sortOptions.find((o) => o.id === params.get('sort'))?.id ?? ''
+  const filtered = Boolean(query || domain || tier || provider || price || skill)
+  const list = filterCatalog(source, query, domain, tier, provider, price, skill)
+  list.sort((a, b) =>
+    sort === 'issuer'
+      ? byIssuer(a, b)
+      : (sort === 'asc'
+          ? a.usd - b.usd
+          : sort === 'desc'
+            ? b.usd - a.usd
+            : a.label.localeCompare(b.label, 'en')) || byIssuer(a, b),
+  )
   const compact = params.get('view') === 'list' || (!params.has('view') && page !== 'roadmap')
   const change = (patch: Record<string, string>) => replace(updatedLink(page, params, patch))
-  const clear = () => change({ q: '', domain: '', tier: '' })
+  const clear = () => change({ q: '', domain: '', tier: '', provider: '', price: '', skill: '' })
+  const tierMode = provider === issuer || Boolean(tier)
   const title = saved
     ? 'Saved certifications'
     : page === 'explore'
@@ -227,7 +256,8 @@ export default function Browse({
               'Your bookmarks on this device.'
             ) : (
               <>
-                Preview {records.length} CyberLAB certifications across {domains.length} security domains.
+                {records.length} certifications from {providers.length} providers across {domains.length}{' '}
+                security domains.
               </>
             )}
           </p>
@@ -241,7 +271,7 @@ export default function Browse({
               ref={search}
               type="text"
               aria-label="Search certifications"
-              placeholder="Search certifications..."
+              placeholder="Name or exam code"
               value={query}
               onChange={(e) => change({ q: e.target.value })}
               aria-keyshortcuts="/"
@@ -265,15 +295,22 @@ export default function Browse({
             icon={Layers}
             label="All domains"
             value={domain}
-            options={domains}
+            options={[...domains].sort((a, b) => a.label.localeCompare(b.label, 'en'))}
             onChange={(domain) => change({ domain })}
           />
           <SelectFilter
-            icon={SlidersHorizontal}
-            label="All tiers"
-            value={tier}
-            options={tiers.map((t) => ({ id: t, label: titleCase(t) }))}
-            onChange={(tier) => change({ tier })}
+            icon={Building2}
+            label="All providers"
+            value={provider}
+            options={providers}
+            onChange={(v) => change({ provider: v, tier: v === issuer ? tier : '' })}
+          />
+          <SelectFilter
+            icon={DollarSign}
+            label="All prices"
+            value={price}
+            options={priceBands}
+            onChange={(price) => change({ price })}
           />
           <div className="views" role="group" aria-label="View">
             <button aria-pressed={!compact} aria-label="Map" onClick={() => change({ view: 'map' })}>
@@ -286,6 +323,31 @@ export default function Browse({
             </button>
           </div>
         </div>
+        <div className="toolbar extras">
+          <SelectFilter
+            icon={LucideTag}
+            label="All skills"
+            value={skill}
+            options={skillOptions}
+            onChange={(skill) => change({ skill })}
+          />
+          {(!provider || provider === issuer) && (
+            <SelectFilter
+              icon={SlidersHorizontal}
+              label="All tiers"
+              value={tier}
+              options={tiers.map((t) => ({ id: t, label: 'CyberLAB · ' + titleCase(t) }))}
+              onChange={(tier) => change({ tier })}
+            />
+          )}
+          <SelectFilter
+            icon={ArrowDownUp}
+            label="Name A–Z"
+            value={sort}
+            options={sortOptions}
+            onChange={(sort) => change({ sort })}
+          />
+        </div>
         <div className="results-meta">
           <span role="status">
             {list.length} {list.length === 1 ? 'certification' : 'certifications'}
@@ -296,13 +358,15 @@ export default function Browse({
               Reset filters
             </button>
           )}
-          <span className="ml-auto">{compact ? 'Sorted by name' : 'Grouped by provider tier'}</span>
+          <a className="ml-auto text-button" href="#/methodology">
+            Prices in USD · ≈ converted
+          </a>
         </div>
         {list.length ? (
           compact ? (
             <ListView list={list} marks={marks} open={setDetail} />
           ) : (
-            <Matrix list={list} marks={marks} open={setDetail} />
+            <Matrix tierMode={tierMode} list={list} marks={marks} open={setDetail} />
           )
         ) : (
           <div className="empty-state">
@@ -325,8 +389,8 @@ export default function Browse({
           </div>
         )}
         <p className="catalog-note">
-          Catalog preview · Security areas are provisional. Tiers follow CyberLAB’s classification.{' '}
-          <a href="#/methodology">Read the methodology</a>
+          Prices may cover an exam, several exams or a training package. Open a credential to see what the
+          price includes. <a href="#/methodology">Read the methodology</a>
         </p>
       </div>
       {detail && <Drawer item={detail} marks={marks} close={() => setDetail(undefined)} />}

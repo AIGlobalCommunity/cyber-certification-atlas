@@ -1,0 +1,424 @@
+[
+  {
+    "slug": "fundamentals",
+    "profile": "https://thegenesisera.com/certyfikaty/fundamentals.html",
+    "syllabus": "https://thegenesisera.com/genesis-certification-fundamentals.html",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/certyfikaty/fundamentals.html",
+    "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
+    "exam": null,
+    "topics": [
+      "principles",
+      "controls",
+      "crypto",
+      "data",
+      "vuln",
+      "detection"
+    ]
+  },
+  {
+    "slug": "network",
+    "profile": "https://thegenesisera.com/certyfikaty/network.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/network.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/?section=pricing",
+    "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
+    "exam": null,
+    "topics": [
+      "network",
+      "segmentation",
+      "firewalls",
+      "access",
+      "traffic",
+      "protocols"
+    ]
+  },
+  {
+    "slug": "security-operations-foundations",
+    "profile": "https://thegenesisera.com/certyfikaty/podstawowe/security-operations-foundations.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/podstawowe/security-operations-foundations.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/?section=pricing",
+    "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
+    "exam": null,
+    "topics": [
+      "monitoring",
+      "logs",
+      "detection",
+      "triage",
+      "evidence",
+      "reporting"
+    ]
+  },
+  {
+    "slug": "ai-security-foundations",
+    "profile": "https://thegenesisera.com/certyfikaty/ai/ai-security-foundations.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/ai/ai-security-foundations.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/?section=pricing",
+    "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
+    "exam": null,
+    "topics": [
+      "ai",
+      "ai-risk",
+      "data",
+      "access",
+      "llm",
+      "ai-testing"
+    ]
+  },
+  {
+    "slug": "threat-and-evidence-foundations",
+    "profile": "https://thegenesisera.com/certyfikaty/podstawowe/threat-and-evidence-foundations.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/podstawowe/threat-and-evidence-foundations.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/?section=pricing",
+    "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
+    "exam": null,
+    "topics": [
+      "intel",
+      "forensics",
+      "evidence",
+      "risk",
+      "reporting"
+    ]
+  },
+  {
+    "slug": "secure-design-foundations",
+    "profile": "https://thegenesisera.com/certyfikaty/podstawowe/secure-design-foundations.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/podstawowe/secure-design-foundations.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/?section=pricing",
+    "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
+    "exam": null,
+    "topics": [
+      "architecture",
+      "threat-model",
+      "controls",
+      "authentication",
+      "privacy",
+      "continuity"
+    ]
+  },
+  {
+    "slug": "cyber-risk-foundations",
+    "profile": "https://thegenesisera.com/certyfikaty/podstawowe/cyber-risk-foundations.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/podstawowe/cyber-risk-foundations.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/?section=pricing",
+    "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
+    "exam": null,
+    "topics": [
+      "risk",
+      "governance",
+      "controls",
+      "supply-chain",
+      "continuity"
+    ]
+  },
+  {
+    "slug": "security-testing-foundations",
+    "profile": "https://thegenesisera.com/certyfikaty/podstawowe/security-testing-foundations.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/podstawowe/security-testing-foundations.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/?section=pricing",
+    "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
+    "exam": null,
+    "topics": [
+      "testing",
+      "controls",
+      "evidence",
+      "access",
+      "remediation",
+      "reporting"
+    ]
+  },
+  {
+    "slug": "soc-noc",
+    "profile": "https://thegenesisera.com/certyfikaty/soc-noc.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/soc-noc.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/certyfikaty/soc-noc.html",
+    "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
+    "exam": null,
+    "topics": [
+      "monitoring",
+      "logs",
+      "detection",
+      "triage",
+      "intel",
+      "containment"
+    ]
+  },
+  {
+    "slug": "koordynacja-reagowania",
+    "profile": "https://thegenesisera.com/certyfikaty/koordynacja-reagowania.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/koordynacja-reagowania.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/certyfikaty/koordynacja-reagowania.html",
+    "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
+    "exam": null,
+    "topics": [
+      "incident",
+      "containment",
+      "recovery",
+      "evidence",
+      "reporting"
+    ]
+  },
+  {
+    "slug": "analiza-zagrozen",
+    "profile": "https://thegenesisera.com/certyfikaty/analiza-zagrozen.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/analiza-zagrozen.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/certyfikaty/analiza-zagrozen.html",
+    "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
+    "exam": null,
+    "topics": [
+      "intel",
+      "threat-model",
+      "controls",
+      "reporting"
+    ]
+  },
+  {
+    "slug": "dochodzenia-cyfrowe",
+    "profile": "https://thegenesisera.com/certyfikaty/dochodzenia-cyfrowe.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/dochodzenia-cyfrowe.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/certyfikaty/dochodzenia-cyfrowe.html",
+    "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
+    "exam": null,
+    "topics": [
+      "evidence",
+      "forensics",
+      "logs",
+      "reporting"
+    ]
+  },
+  {
+    "slug": "standardy-zabezpieczen",
+    "profile": "https://thegenesisera.com/certyfikaty/standardy-zabezpieczen.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/standardy-zabezpieczen.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/certyfikaty/standardy-zabezpieczen.html",
+    "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
+    "exam": null,
+    "topics": [
+      "architecture",
+      "threat-model",
+      "segmentation",
+      "privacy",
+      "risk",
+      "continuity"
+    ]
+  },
+  {
+    "slug": "utrzymanie-systemow",
+    "profile": "https://thegenesisera.com/certyfikaty/utrzymanie-systemow.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/utrzymanie-systemow.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/certyfikaty/utrzymanie-systemow.html",
+    "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
+    "exam": null,
+    "topics": [
+      "hardening",
+      "remediation",
+      "access",
+      "monitoring",
+      "recovery"
+    ]
+  },
+  {
+    "slug": "ryzyko-i-odpornosc",
+    "profile": "https://thegenesisera.com/certyfikaty/ryzyko-i-odpornosc.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/ryzyko-i-odpornosc.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/certyfikaty/ryzyko-i-odpornosc.html",
+    "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
+    "exam": null,
+    "topics": [
+      "risk",
+      "governance",
+      "controls",
+      "supply-chain",
+      "continuity",
+      "management"
+    ]
+  },
+  {
+    "slug": "nadzor-bezpieczenstwa",
+    "profile": "https://thegenesisera.com/certyfikaty/nadzor-bezpieczenstwa.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/nadzor-bezpieczenstwa.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/certyfikaty/nadzor-bezpieczenstwa.html",
+    "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
+    "exam": null,
+    "topics": [
+      "audit",
+      "compliance",
+      "controls",
+      "evidence",
+      "privacy",
+      "reporting"
+    ]
+  },
+  {
+    "slug": "ai-governance-risk",
+    "profile": "https://thegenesisera.com/certyfikaty/ai/ai-governance-risk.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/ai/ai-governance-risk.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/?section=pricing",
+    "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
+    "exam": null,
+    "topics": [
+      "ai-governance",
+      "ai-risk",
+      "ai-testing",
+      "controls",
+      "data",
+      "reporting"
+    ]
+  },
+  {
+    "slug": "llm-rag-application-security",
+    "profile": "https://thegenesisera.com/certyfikaty/ai/llm-rag-application-security.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/ai/llm-rag-application-security.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/?section=pricing",
+    "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
+    "exam": null,
+    "topics": [
+      "llm",
+      "ai-risk",
+      "threat-model",
+      "access",
+      "data",
+      "ai-testing"
+    ]
+  },
+  {
+    "slug": "ot",
+    "profile": "https://thegenesisera.com/certyfikaty/ot.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/ot.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/certyfikaty/ot.html",
+    "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
+    "exam": null,
+    "topics": [
+      "ot",
+      "ot-risk",
+      "segmentation",
+      "access",
+      "monitoring",
+      "recovery"
+    ]
+  },
+  {
+    "slug": "cloud",
+    "profile": "https://thegenesisera.com/certyfikaty/cloud.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/cloud.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/certyfikaty/cloud.html",
+    "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
+    "exam": null,
+    "topics": [
+      "cloud",
+      "access",
+      "identity",
+      "data",
+      "network",
+      "logs"
+    ]
+  },
+  {
+    "slug": "appsec",
+    "profile": "https://thegenesisera.com/certyfikaty/appsec.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/appsec.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/certyfikaty/appsec.html",
+    "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
+    "exam": null,
+    "topics": [
+      "secure-code",
+      "sdlc",
+      "threat-model",
+      "testing",
+      "remediation",
+      "devsecops"
+    ]
+  },
+  {
+    "slug": "iam",
+    "profile": "https://thegenesisera.com/certyfikaty/iam.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/iam.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/certyfikaty/iam.html",
+    "priceNote": "Poland, one standard exam attempt. Student discounts and retakes excluded.",
+    "exam": null,
+    "topics": [
+      "identity",
+      "access",
+      "authentication",
+      "detection"
+    ]
+  },
+  {
+    "slug": "ai-security-architecture",
+    "profile": "https://thegenesisera.com/certyfikaty/ai/ai-security-architecture.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/ai/ai-security-architecture.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/?section=pricing",
+    "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
+    "exam": null,
+    "topics": [
+      "architecture",
+      "llm",
+      "threat-model",
+      "access",
+      "authentication",
+      "supply-chain"
+    ]
+  },
+  {
+    "slug": "ai-red-teaming",
+    "profile": "https://thegenesisera.com/certyfikaty/ai/ai-red-teaming.html",
+    "syllabus": "https://thegenesisera.com/certyfikaty/ai/ai-red-teaming.html#zakres",
+    "amount": 899,
+    "currency": "PLN",
+    "priceUrl": "https://thegenesisera.com/?section=pricing",
+    "priceNote": "Poland, standard single-attempt fee from the general exam tariff. Confirm this exam’s fee with CyberLAB.",
+    "exam": null,
+    "topics": [
+      "ai-testing",
+      "ai",
+      "testing",
+      "evidence",
+      "remediation",
+      "reporting"
+    ]
+  }
+]

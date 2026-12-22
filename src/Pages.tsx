@@ -4,13 +4,24 @@ import {
   BookOpen,
   ChevronLeft,
   Compass,
-  Info,
+  ListFilter,
   ListChecks,
   Network,
 } from 'lucide-react'
-import { find, records, type Credential } from './catalog.ts'
+import {
+  find,
+  records,
+  type Credential,
+  providers,
+  fx,
+  signedDate,
+  issuer,
+  reviewed,
+  priceText,
+} from './catalog.ts'
+import { compareTopics, method } from './alignment.ts'
 import { link } from './routes.ts'
-import { External, Facts, Profile, type Bookmarks } from './ui.tsx'
+import { External, Facts, Profile, Skills, type Bookmarks } from './ui.tsx'
 
 function Pick({
   label,
@@ -31,20 +42,71 @@ function Pick({
           <option value="">Select a certification</option>
           {records.map((c) => (
             <option key={c.slug} value={c.slug} disabled={c.slug === other?.slug}>
-              {c.label}
+              {c.provider} · {c.label}
             </option>
           ))}
         </select>
       </label>
-      {item && (
-        <>
-          <Facts item={item} />
-          <a className="external mt-4" href={link('certification/' + item.slug)}>
-            View full profile
-            <ArrowRight size={16} />
-          </a>
-        </>
-      )}
+      {item && <p className="picked-fee">{priceText(item)} USD</p>}
+    </section>
+  )
+}
+
+function CompareFacts({ item }: { item: Credential }) {
+  return (
+    <section className="choice">
+      <h2 className="text-lg">{item.name}</h2>
+      <Facts item={item} />
+      <a className="external mt-4" href={link('certification/' + item.slug)}>
+        View full profile <ArrowRight size={16} />
+      </a>
+    </section>
+  )
+}
+
+function Alignment({ target, candidate }: { target: Credential; candidate: Credential }) {
+  const result = compareTopics(target, candidate)
+  const sections = [
+    { label: 'Shared topics', ids: result.overlap, empty: 'No common tags in these summaries.' },
+    {
+      label: 'Unconfirmed for ' + candidate.label,
+      ids: result.unconfirmed,
+      empty: 'All selected target topics are listed for both.',
+    },
+    {
+      label: 'Additional topics in ' + candidate.label,
+      ids: result.additional,
+      empty: 'No additional topics listed.',
+    },
+  ]
+  return (
+    <section className="info-box" aria-labelledby="alignment">
+      <div>
+        <h2 id="alignment">Competency alignment</h2>
+        <p role="status">
+          {candidate.label} shares{' '}
+          <strong>
+            {result.overlap.length} of {target.topics.length}
+          </strong>{' '}
+          selected topics with {target.label}. Unconfirmed topics may still be covered.
+        </p>
+        <div className="differences">
+          {sections.map((s) => (
+            <section key={s.label}>
+              <h3>{s.label}</h3>
+              {s.ids.length ? <Skills ids={s.ids} /> : <p>{s.empty}</p>}
+            </section>
+          ))}
+        </div>
+        <p className="note">
+          There is not enough verified evidence to score assessment depth or recommend a substitute. Check the
+          original objectives and any required practical exams.
+        </p>
+        <a href="#/methodology" className="external mt-3">
+          How we assess alignment
+          <ArrowRight size={16} />
+        </a>
+      </div>
     </section>
   )
 }
@@ -59,7 +121,7 @@ function Comparison({ params }: { params: URLSearchParams }) {
   return (
     <>
       <h1>Compare certifications</h1>
-      <p>Choose the credential you’re aiming for and an alternative to review side by side.</p>
+      <p>Select a target and an alternative to compare topics, prices and exam requirements.</p>
       <div className="comparison">
         <Pick
           item={target}
@@ -83,20 +145,11 @@ function Comparison({ params }: { params: URLSearchParams }) {
           onChange={(v) => setPair(target?.slug, v)}
         />
       </div>
-      {target && other && (
-        <div className="info-box" role="status">
-          <Info size={20} />
-          <div>
-            <h2>Competency alignment</h2>
-            <p>
-              There is not enough verified evidence to calculate how much of {target.label} is covered by{' '}
-              {other.label}.
-            </p>
-            <a href="#/methodology" className="external mt-3">
-              How we assess alignment
-              <ArrowRight size={16} />
-            </a>
-          </div>
+      {target && other && <Alignment target={target} candidate={other} />}
+      {(target || other) && (
+        <div className="pair-details">
+          {target && <CompareFacts item={target} />}
+          {other && <CompareFacts item={other} />}
         </div>
       )}
     </>
@@ -185,43 +238,77 @@ function Resources({ page }: { page: string }) {
             The Atlas asks how much of a target certification’s assessed scope is also covered by another
             credential. Changing the target can change the answer.
           </p>
-          <h2>Reading the preview</h2>
+          <h2>Topic comparison · version {method}</h2>
           <p>
-            These 24 records come from the CyberLAB catalog snapshot reviewed on 22 December 2026. Each
-            credential has a proposed domain. The roadmap groups related domains into broader security areas.
+            We tag a selection of skills described in each issuer’s published materials. Each skill counts
+            once. Open an issuer profile or syllabus to check the original scope. A shared tag indicates a
+            topic in common. It cannot establish the depth of assessment.
           </p>
           <p>
-            Foundational, Professional and Specialist are CyberLAB’s tiers. The Atlas difficulty ratings are
-            pending review. Syllabus objective counts alone cannot determine difficulty or alignment.
+            For a target with six selected topics, a credential sharing three displays “3 of 6”. If the second
+            credential lists four topics, reversing the comparison gives “3 of 4”. An unlisted topic is
+            unknown unless the issuer explicitly rules it out.
           </p>
-          <h2>How we assess alternatives</h2>
+          <h2>Which profiles appear together?</h2>
           <p>
-            Reviewers will match documented exam objectives to shared competencies and compare the required
-            depth. Unknown evidence stays separate from a confirmed gap. Any critical gap prevents a
-            recommendation.
+            In the same domain we show profiles with at least one shared topic. Across domains we require at
+            least three. We order by the number shared, then by provider and short title alphabetically. These
+            are leads for further review. No issuer gets a preference, including CyberLAB Academy, which
+            develops this site.
+          </p>
+          <h2>When can a credential be recommended?</h2>
+          <p>
+            Reviewers must first verify exam editions, objectives, context and assessment format. Depth ranges
+            from 1 for explanation to 2 for application and 3 for analysis or design. Each target skill
+            receives its share of published objective weights, or equal weight when no weights are available.
           </p>
           <p>
-            Each provider follows the same criteria. NICE and ECSF mappings will be shown separately. Similar
-            scope does not establish formal equivalence, endorsement or employer acceptance.
+            Divide candidate depth by required depth and cap each contribution at one. A confirmed gap
+            contributes zero. Unknowns range from zero to one, giving lower and upper bounds. The known share
+            of the target weight measures evidence completeness.
           </p>
-          <External url="https://github.com/AIGlobalCommunity/cyber-certification-atlas/blob/main/docs/stage-01/methodology.md">
-            Detailed methodology
-          </External>
+          <p>
+            Proposed thresholds require independent review, current editions, at least 90% known weight, at
+            least 75% lower-bound coverage, full coverage of critical skills and compatible assessment
+            formats. No pair in this snapshot has passed that review. Neither counts nor scores establish
+            equivalence, endorsement or employer acceptance.
+          </p>
+          <h2>What the price includes</h2>
+          <p>
+            Prices reflect issuer listings reviewed on {signedDate(reviewed)}. We use US or international
+            standard fees where available, before any extra local taxes. We identify training bundles, paid
+            prerequisites and multiple-exam paths separately in the fee notes. Check the issuer’s price before
+            booking. Discounts, regional eligibility and renewal terms vary.
+          </p>
+          <p>
+            ≈ marks an estimate. We multiply the original amount by its PLN rate and divide by {fx.pln.USD}{' '}
+            PLN per USD. One GBP equals {fx.pln.GBP} PLN. Values are rounded to the nearest cent. The exchange
+            rate is fixed to this snapshot.
+          </p>
+          <div className="source-row">
+            <External url={fx.source}>
+              NBP table {fx.table} · {signedDate(fx.date)}
+            </External>
+            <External url="https://github.com/AIGlobalCommunity/cyber-certification-atlas/blob/main/docs/stage-01/methodology.md">
+              Scoring specification
+            </External>
+          </div>
         </article>
       )
     case 'providers':
       return (
         <article>
           <h1>Providers</h1>
-          <h2>CyberLAB Academy</h2>
-          <p>
-            CyberLAB Academy develops the Atlas and provides all 24 credentials in this preview. External
-            providers will be added after source review.
-          </p>
-          <a className="primary" href="#/explore">
-            Explore certifications
-            <ArrowRight size={16} />
-          </a>
+          <p>{issuer} develops the Atlas. The same topic and pricing rules apply to every provider.</p>
+          <div className="providers">
+            {providers.map(({ id }) => (
+              <a key={id} href={link('explore', { provider: id })}>
+                <ListFilter size={16} />
+                {id}
+                <span className="count">{records.filter((c) => c.provider === id).length}</span>
+              </a>
+            ))}
+          </div>
         </article>
       )
     case 'about':
@@ -234,8 +321,8 @@ function Resources({ page }: { page: string }) {
           </p>
           <h2>What this preview includes</h2>
           <p>
-            You can search, filter and compare 24 CyberLAB profiles. Other providers, assessed skills and
-            validated alternatives are outside this preview.
+            Compare {records.length} credentials from {providers.length} providers by selected skills and
+            listed fees. Independent validation of assessment depth is pending.
           </p>
           <h2>Privacy</h2>
           <p>
@@ -251,6 +338,11 @@ function Resources({ page }: { page: string }) {
       return (
         <article>
           <h1>Change log</h1>
+          <h2>International catalog · {signedDate(reviewed)}</h2>
+          <p>
+            Added {records.filter((c) => c.provider !== issuer).length} external credentials, issuer and
+            pricing links, USD conversions and comparisons by selected syllabus topic.
+          </p>
           <h2>Portal preview</h2>
           <p>
             Added the English portal, roadmap, searchable list, saved credentials and a side-by-side view of
