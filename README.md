@@ -25,6 +25,7 @@ Explore certifications by cybersecurity domain, difficulty and provider; select 
 - [Source register and editorial policy](docs/stage-01/sources.md)
 - [CyberLAB draft inventory (24)](data/drafts/cyberlab-inventory.json)
 - [Stage 01 review and acceptance report](docs/stage-01/review.md)
+- [Runnable specification checks](tests/stage-01-validation.mjs) — `node --test tests/stage-01-validation.mjs`
 
 ## Status and boundaries
 

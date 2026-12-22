@@ -1,0 +1,491 @@
+{
+  "schemaVersion": "0.1",
+  "datasetStatus": "draft_not_for_public_scoring",
+  "source": "https://thegenesisera.com/certyfikaty/",
+  "sourceReviewDate": "2026-12-22",
+  "sourceReviewType": "issuer_site_source_snapshot",
+  "liveAvailability": "not_verified",
+  "notes": "Names, issuer tiers, profile URLs and stated syllabus counts are issuer site metadata. Proposed domains are unreviewed editorial classifications. No price, exam mode, level or equivalence score is asserted.",
+  "records": [
+    {
+      "name": "CyberLAB Certified Fundamentals",
+      "provider": "CyberLAB Academy",
+      "slug": "fundamentals",
+      "providerTier": "foundational",
+      "proposedPrimaryDomain": "cybersecurity-foundations",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/fundamentals.html",
+      "syllabusUrl": "https://thegenesisera.com/genesis-certification-fundamentals.html",
+      "statedObjectiveCount": 27,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Network Security",
+      "provider": "CyberLAB Academy",
+      "slug": "network",
+      "providerTier": "foundational",
+      "proposedPrimaryDomain": "network-security",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/network.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/network.html#zakres",
+      "statedObjectiveCount": 40,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Security Operations Foundations",
+      "provider": "CyberLAB Academy",
+      "slug": "security-operations-foundations",
+      "providerTier": "foundational",
+      "proposedPrimaryDomain": "security-operations",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/podstawowe/security-operations-foundations.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/podstawowe/security-operations-foundations.html#zakres",
+      "statedObjectiveCount": 25,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified AI Security Foundations",
+      "provider": "CyberLAB Academy",
+      "slug": "ai-security-foundations",
+      "providerTier": "foundational",
+      "proposedPrimaryDomain": "ai-security",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/ai/ai-security-foundations.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/ai/ai-security-foundations.html#zakres",
+      "statedObjectiveCount": 25,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Threat & Evidence Foundations",
+      "provider": "CyberLAB Academy",
+      "slug": "threat-and-evidence-foundations",
+      "providerTier": "foundational",
+      "proposedPrimaryDomain": "digital-forensics",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/podstawowe/threat-and-evidence-foundations.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/podstawowe/threat-and-evidence-foundations.html#zakres",
+      "statedObjectiveCount": 25,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Secure Design Foundations",
+      "provider": "CyberLAB Academy",
+      "slug": "secure-design-foundations",
+      "providerTier": "foundational",
+      "proposedPrimaryDomain": "security-architecture",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/podstawowe/secure-design-foundations.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/podstawowe/secure-design-foundations.html#zakres",
+      "statedObjectiveCount": 25,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Cyber Risk Foundations",
+      "provider": "CyberLAB Academy",
+      "slug": "cyber-risk-foundations",
+      "providerTier": "foundational",
+      "proposedPrimaryDomain": "cyber-risk-management",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/podstawowe/cyber-risk-foundations.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/podstawowe/cyber-risk-foundations.html#zakres",
+      "statedObjectiveCount": 25,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Security Testing Foundations",
+      "provider": "CyberLAB Academy",
+      "slug": "security-testing-foundations",
+      "providerTier": "foundational",
+      "proposedPrimaryDomain": "penetration-testing",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/podstawowe/security-testing-foundations.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/podstawowe/security-testing-foundations.html#zakres",
+      "statedObjectiveCount": 25,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified SOC Analyst",
+      "provider": "CyberLAB Academy",
+      "slug": "soc-noc",
+      "providerTier": "professional",
+      "proposedPrimaryDomain": "security-operations",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/soc-noc.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/soc-noc.html#zakres",
+      "statedObjectiveCount": 30,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Incident Responder",
+      "provider": "CyberLAB Academy",
+      "slug": "koordynacja-reagowania",
+      "providerTier": "professional",
+      "proposedPrimaryDomain": "incident-response",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/koordynacja-reagowania.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/koordynacja-reagowania.html#zakres",
+      "statedObjectiveCount": 40,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Threat Intelligence Analyst",
+      "provider": "CyberLAB Academy",
+      "slug": "analiza-zagrozen",
+      "providerTier": "professional",
+      "proposedPrimaryDomain": "threat-intelligence",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/analiza-zagrozen.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/analiza-zagrozen.html#zakres",
+      "statedObjectiveCount": 40,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Digital Forensics Analyst",
+      "provider": "CyberLAB Academy",
+      "slug": "dochodzenia-cyfrowe",
+      "providerTier": "professional",
+      "proposedPrimaryDomain": "digital-forensics",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/dochodzenia-cyfrowe.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/dochodzenia-cyfrowe.html#zakres",
+      "statedObjectiveCount": 40,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Security Architect",
+      "provider": "CyberLAB Academy",
+      "slug": "standardy-zabezpieczen",
+      "providerTier": "professional",
+      "proposedPrimaryDomain": "security-architecture",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/standardy-zabezpieczen.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/standardy-zabezpieczen.html#zakres",
+      "statedObjectiveCount": 40,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Security Operations Specialist",
+      "provider": "CyberLAB Academy",
+      "slug": "utrzymanie-systemow",
+      "providerTier": "professional",
+      "proposedPrimaryDomain": "security-operations",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/utrzymanie-systemow.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/utrzymanie-systemow.html#zakres",
+      "statedObjectiveCount": 50,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Risk & Resilience Specialist",
+      "provider": "CyberLAB Academy",
+      "slug": "ryzyko-i-odpornosc",
+      "providerTier": "professional",
+      "proposedPrimaryDomain": "cyber-risk-management",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/ryzyko-i-odpornosc.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/ryzyko-i-odpornosc.html#zakres",
+      "statedObjectiveCount": 50,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Cybersecurity Auditor",
+      "provider": "CyberLAB Academy",
+      "slug": "nadzor-bezpieczenstwa",
+      "providerTier": "professional",
+      "proposedPrimaryDomain": "cybersecurity-audit",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/nadzor-bezpieczenstwa.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/nadzor-bezpieczenstwa.html#zakres",
+      "statedObjectiveCount": 50,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified AI Governance & Risk",
+      "provider": "CyberLAB Academy",
+      "slug": "ai-governance-risk",
+      "providerTier": "professional",
+      "proposedPrimaryDomain": "ai-security",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/ai/ai-governance-risk.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/ai/ai-governance-risk.html#zakres",
+      "statedObjectiveCount": 50,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified LLM & RAG Application Security",
+      "provider": "CyberLAB Academy",
+      "slug": "llm-rag-application-security",
+      "providerTier": "professional",
+      "proposedPrimaryDomain": "application-security",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/ai/llm-rag-application-security.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/ai/llm-rag-application-security.html#zakres",
+      "statedObjectiveCount": 50,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified OT Security Specialist",
+      "provider": "CyberLAB Academy",
+      "slug": "ot",
+      "providerTier": "specialist",
+      "proposedPrimaryDomain": "ot-ics-security",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/ot.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/ot.html#zakres",
+      "statedObjectiveCount": 30,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Cloud Security Analyst",
+      "provider": "CyberLAB Academy",
+      "slug": "cloud",
+      "providerTier": "specialist",
+      "proposedPrimaryDomain": "cloud-security",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/cloud.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/cloud.html#zakres",
+      "statedObjectiveCount": 40,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Application Security Specialist",
+      "provider": "CyberLAB Academy",
+      "slug": "appsec",
+      "providerTier": "specialist",
+      "proposedPrimaryDomain": "application-security",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/appsec.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/appsec.html#zakres",
+      "statedObjectiveCount": 50,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified Identity & Access Specialist",
+      "provider": "CyberLAB Academy",
+      "slug": "iam",
+      "providerTier": "specialist",
+      "proposedPrimaryDomain": "identity-access-management",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/iam.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/iam.html#zakres",
+      "statedObjectiveCount": 50,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified AI Security Architecture",
+      "provider": "CyberLAB Academy",
+      "slug": "ai-security-architecture",
+      "providerTier": "specialist",
+      "proposedPrimaryDomain": "ai-security",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/ai/ai-security-architecture.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/ai/ai-security-architecture.html#zakres",
+      "statedObjectiveCount": 50,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    },
+    {
+      "name": "CyberLAB Certified AI Red Teaming",
+      "provider": "CyberLAB Academy",
+      "slug": "ai-red-teaming",
+      "providerTier": "specialist",
+      "proposedPrimaryDomain": "ai-security",
+      "profileUrl": "https://thegenesisera.com/certyfikaty/ai/ai-red-teaming.html",
+      "syllabusUrl": "https://thegenesisera.com/certyfikaty/ai/ai-red-teaming.html#zakres",
+      "statedObjectiveCount": 50,
+      "sourceReview": {
+        "date": "2026-12-22",
+        "kind": "issuer_site_source_snapshot",
+        "liveAvailability": "not_verified",
+        "profileTitleMatched": true,
+        "detailedScopeLocated": true,
+        "status": "draft_pending_normalization"
+      },
+      "atlasLevel": null,
+      "comparisonStatus": "not_mapped"
+    }
+  ]
+}
