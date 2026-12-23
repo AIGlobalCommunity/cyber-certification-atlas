@@ -11,7 +11,7 @@ nav button.active,nav button:hover{background:#193458;color:white}
 .roadtop,.tools,.legend,.zoom{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .roadtop{justify-content:space-between;margin:12px 0}
 .roadtop h1{font-size:clamp(23px,2vw,32px);letter-spacing:-.8px;margin:0}
-.roadtop p,.legend,.footnote{font-size:13px;margin:4px 0;color:#415575}
+.roadtop p,.legend{font-size:13px;margin:4px 0;color:#415575}
 .legend b{color:#106c72}.tools{margin:0 0 12px}.tools>*{font-size:13px;padding:8px 10px;border-radius:5px}
 .tools .zoom{gap:1px;padding:0}.zoom button{font-weight:bold;font-size:14px;padding:7px 11px;border-radius:4px}
 #canvas{overflow:auto;max-height:calc(100dvh - 236px);min-height:320px;border:1px solid #bdcad9;background:#fff;scrollbar-color:#7a92a8 #edf1f6}
@@ -25,7 +25,7 @@ nav button.active,nav button:hover{background:#193458;color:white}
 .cert{border:none;background:var(--c);color:white;min-width:0;display:grid;align-content:center;justify-items:center;min-height:2.55em;line-height:1.12;padding:.36em .18em;font-size:1em;font-weight:700;border-radius:3px;overflow-wrap:anywhere;box-shadow:inset 0 -2px #0001}
 .cert:hover,.cert:focus-visible{background:#13253d;color:white;outline:2px solid #0e233b;outline-offset:0}
 .cert small{font-size:.92em;color:white;margin-top:3px}
-.footnote{margin:10px 0;line-height:1.55}
+
 #detail{border:none;margin:0 0 0 auto;padding:24px;width:min(460px,100%);height:100dvh;max-height:none;max-width:100%;color:#142c43;background:#f6f9fc;overscroll-behavior:contain}
 #detail::backdrop{background:#10213a88}
 #detail h2{font-size:24px;margin-top:12px;line-height:1.15}
@@ -198,7 +198,7 @@ function roadmap(){
 <details class="manual"><summary>Compare certifications</summary>
 ${['Target','Alternative','Second alternative (optional)'].map((label,n)=>'<select id="pick'+n+'" aria-label="'+label+'"><option value="">'+label+'</option>'+A.map((c,i)=>'<option value="'+i+'">'+esc(c.provider+' · '+c.label)+' — '+cash(money(i))+'</option>').join('')+'</select>').join('')}
 <button id="goCompare">Compare</button><div id="suggest"></div></details><div class="work"> <div id="canvas" tabindex="0" aria-label="Certification map"><div id="matrix"></div></div>
-</div> <div class="footnote">Levels and primary domains are editorial placements. Fees are listed in USD. Select a tile to see the full name, alternative combinations and evidence. Layout inspired by ${ext('https://pauljerimy.com/security-certification-roadmap/','Paul Jerimy’s roadmap')}.</div></section><dialog id="detail"></dialog>`
+</div></section><dialog id="detail"></dialog>`
  function sync(){
  for(let n=0;n<3;n++){let box=el('pick'+n);box.value=picks[n];for(const o of box.options)o.disabled=o.value!==''&&picks.includes(o.value)&&o.value!==box.value;box.onchange=()=>{picks[n]=box.value;sync()}}
  el('goCompare').disabled=!picks[0]||!picks[1]
@@ -413,7 +413,6 @@ function translate(x){
  if(/^Objective \d+\.\d+$/.test(k))return x.replace('Objective ','Cel ')
  if(/^\d+ singles · \d+ pairs$/.test(k))return x.replace(' singles',' pojedynczych').replace(' pairs',' par')
  if(Object.hasOwn(plDict,k))return x.replace(y,plDict[k]+suffix)
- if(y.startsWith('Levels and primary domains'))return 'Poziomy i główne dziedziny przypisała redakcja. Ceny w USD. Wybierz kafelek, aby sprawdzić nazwę, zamienniki i źródła. Inspiracja: '
  if(y.startsWith('Cyber Certification Atlas · Independent'))return 'Cyber Certification Atlas · Niezależne porównania · Ceny w USD z 22 grudnia 2026 r. Przed zakupem sprawdź koszty, wymagania i podatki.'
  if(y.includes(' targets · K ='))return 'Liczba wyników: '+y.split(' ')[0]+' · K – wiedza, S – umiejętności, T – zadania. Kreska oznacza brak danych dla celu.'
  if(y.includes(' · Unrestricted comparison'))return 'Liczba '+(y.includes(' pairs')?'par':'pojedynczych opcji')+': '+y.split(' ')[0]+'. Uwzględniamy także częściową zgodność i powtarzające się zakresy.'
