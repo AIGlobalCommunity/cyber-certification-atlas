@@ -449,13 +449,13 @@ function translate(x){
 const originals=new WeakMap()
 function localize(root){
  if(root.nodeType===3){
- if(!root.parentElement||root.parentElement.closest('script,style'))return
+ if(!root.parentElement||root.parentElement.closest('script,style,[data-atlas-cookie]'))return
  if(!originals.has(root))originals.set(root,root.data)
  const en=originals.get(root),value=lang==='pl'?translate(en):en
  if(root.data!==value)root.data=value
  return
  }
- if(root.nodeType!==1||root.matches('script,style'))return
+ if(root.nodeType!==1||root.matches('script,style,[data-atlas-cookie]'))return
  for(const a of ['placeholder','aria-label']){
  if(!root.hasAttribute(a))continue
  const key='data-original-'+a
@@ -465,14 +465,14 @@ function localize(root){
  }
  for(const child of root.childNodes)localize(child)
 }
-function language(v){
+function language(v,persist=true){
  lang=v;document.documentElement.lang=v
- try{localStorage.setItem('atlas.lang',v)}catch{}
+ if(persist)try{localStorage.setItem('atlas.lang',v)}catch{}
  for(const id of ['en','pl']){el(id).setAttribute('aria-pressed',v===id);el(id).onclick=()=>language(id)}
  if(location.hash==="#academy")academyTable();localize(document.body)
 }
-language(lang)
+language(lang,false)
 new MutationObserver(events=>{if(lang==='pl')for(const e of events)for(const child of e.addedNodes)localize(child)}).observe(document.body,{childList:true,subtree:true})
 
 window.onhashchange=render;render()
-</script></html>
+</script><script defer src="./atlas-privacy.js?v=1"></script></html>
