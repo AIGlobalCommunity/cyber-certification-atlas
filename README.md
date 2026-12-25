@@ -45,4 +45,4 @@ Explore certifications by cybersecurity domain, difficulty and provider; select 
 
 ## Status and boundaries
 
-No database or Academy integration is required. Topic matches do not establish equivalence.
+Browsing the catalogue does not require a database or Academy account. Optional, consent-based visit statistics use a separately namespaced aggregate counter on shared infrastructure; the catalogue remains usable without it. Topic matches do not establish equivalence.
