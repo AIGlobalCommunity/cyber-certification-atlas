@@ -1,8 +1,9 @@
 (() => {
  'use strict';
  // The Atlas is served as a GitHub Pages project, not the entire owner's origin.
- const root='/cyber-certification-atlas/';
- if (window.top!==window.self || location.origin!=='https://aiglobalcommunity.github.io' || !location.pathname.startsWith(root) || document.querySelector('[data-atlas-cookie="footer"]'))return;
+ const roots={'https://aiglobalcommunity.github.io':'/cyber-certification-atlas/','https://cybercertatlas.com':'/','https://www.cybercertatlas.com':'/'};
+ const root=roots[location.origin];
+ if (window.top!==window.self || !root || !location.pathname.startsWith(root) || document.querySelector('[data-atlas-cookie="footer"]'))return;
  const policy=location.pathname===root+'cookies.html';
  const roadmap=location.pathname===root+'roadmap.html';
  const classic=(location.pathname===root||location.pathname===root+'index.html')&&location.hash&&location.hash!=='#/';

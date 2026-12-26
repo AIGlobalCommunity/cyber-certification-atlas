@@ -20,7 +20,7 @@ function asset(ext) {
 const font = asset('woff2')
 const bytes = readFileSync(new URL('assets/' + font, folder)).toString('base64')
 const css = read('assets/' + asset('css')).replace(
-  '/cyber-certification-atlas/assets/' + font,
+  './' + font,
   'data:font/woff2;base64,' + bytes,
 )
 const js = read('assets/' + asset('js'))

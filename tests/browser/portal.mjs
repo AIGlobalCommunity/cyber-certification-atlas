@@ -10,7 +10,7 @@ import rankings from '../../data/syllabi/results.json' with { type: 'json' }
 let server, browser, base
 before(async () => {
   server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
-  base = 'http://127.0.0.1:' + server.httpServer.address().port + '/cyber-certification-atlas/'
+  base = 'http://127.0.0.1:' + server.httpServer.address().port + '/'
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
 })
 after(async () => {

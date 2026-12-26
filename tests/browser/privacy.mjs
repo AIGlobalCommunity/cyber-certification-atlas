@@ -3,14 +3,14 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 let server,browser,local
-const base='https://aiglobalcommunity.github.io/cyber-certification-atlas/'
+const bases=['https://cybercertatlas.com/','https://www.cybercertatlas.com/','https://aiglobalcommunity.github.io/cyber-certification-atlas/']
 before(async()=>{
  server=await preview({preview:{host:'127.0.0.1',port:0,open:false}})
- local='http://127.0.0.1:'+server.httpServer.address().port+'/cyber-certification-atlas/'
+ local='http://127.0.0.1:'+server.httpServer.address().port+'/'
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']})
 })
 after(async()=>{await browser?.close();await server?.close()})
-for(const width of [320,390,1440])test('Atlas privacy consent and document visits '+width,async t=>{
+for(const base of bases)for(const width of [320,390,1440])test('Atlas privacy consent and document visits '+base+' '+width,async t=>{
  const context=await browser.newContext({viewport:{width,height:900}})
  t.after(()=>context.close())
  const requests=[]

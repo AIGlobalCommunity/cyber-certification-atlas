@@ -3,7 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 
 const dist = new URL('../../dist/', import.meta.url)
-const site = new URL('https://aiglobalcommunity.github.io/cyber-certification-atlas/')
+const sites = ['https://cybercertatlas.com/', 'https://www.cybercertatlas.com/', 'https://aiglobalcommunity.github.io/cyber-certification-atlas/'].map(url => new URL(url))
+const site = sites[0]
 const read = (file) => readFileSync(new URL(file, dist), 'utf8')
 const html = read('index.html')
 const assets = readdirSync(dist, { recursive: true, withFileTypes: true })
@@ -11,10 +12,16 @@ const tags = html.match(/<(?:script|link)\b[^>]*>/gi) ?? []
 
 // Resolve references as a browser would on a project site, including CSS-relative fonts.
 function checkAsset(ref, from = site) {
-  const url = new URL(ref, from)
-  assert.ok(url.href.startsWith(site.href), `Outside Pages project: ${ref}`)
-  const file = url.pathname.slice(site.pathname.length)
-  assert.ok(readFileSync(new URL(file, dist)).length > 0, `Empty asset: ${file}`)
+  const relativeFrom = from.href.slice(site.href.length)
+  let file
+  for (const deployment of sites) {
+    const url = new URL(ref, new URL(relativeFrom, deployment))
+    assert.ok(url.href.startsWith(deployment.href), `Outside Pages project: ${ref} at ${deployment.href}`)
+    const resolved = url.pathname.slice(deployment.pathname.length)
+    assert.ok(readFileSync(new URL(resolved, dist)).length > 0, `Empty asset: ${resolved}`)
+    if (file !== undefined) assert.equal(resolved, file)
+    file = resolved
+  }
   return file
 }
 

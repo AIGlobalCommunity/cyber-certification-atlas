@@ -2,11 +2,11 @@
 
 An English-language, vendor-neutral cybersecurity certification roadmap and evidence-based comparison project, developed by CyberLAB Academy.
 
-**[Cyber Certification Atlas](https://aiglobalcommunity.github.io/cyber-certification-atlas/)** — [Catalog and methodology](docs/stage-03/README.md) · [USD prices and official links](docs/stage-03/prices.md) · [Tests](docs/stage-03/review.md)
+**[Cyber Certification Atlas](https://cybercertatlas.com/)** — [Catalog and methodology](docs/stage-03/README.md) · [USD prices and official links](docs/stage-03/prices.md) · [Tests](docs/stage-03/review.md)
 
-Browse 135 entries from 21 providers across 20 domains. Compare selected syllabus topics and prices for one or two alternatives, then save credentials locally. [View the PNPT, PJPT and PORP example](https://aiglobalcommunity.github.io/cyber-certification-atlas/#/compare?target=tcm-pnpt&candidate=tcm-pjpt&second=tcm-porp&mode=pair).
+Browse 135 entries from 21 providers across 20 domains. Compare selected syllabus topics and prices for one or two alternatives, then save credentials locally. [View the PNPT, PJPT and PORP example](https://cybercertatlas.com/#/compare?target=tcm-pnpt&candidate=tcm-pjpt&second=tcm-porp&mode=pair).
 
-See the [syllabus coverage review](docs/syllabus-coverage.md) for [live results](https://aiglobalcommunity.github.io/cyber-certification-atlas/#/coverage) and reproduction steps.
+See the [syllabus coverage review](docs/syllabus-coverage.md) for [live results](https://cybercertatlas.com/#/coverage) and reproduction steps.
 
 ## Quick start
 
@@ -18,7 +18,7 @@ npm run check
 npm run dev
 ```
 
-Open the project URL printed by Vite. Its default path is `/cyber-certification-atlas/`. The [Stage 02 guide](docs/stage-02/README.md) covers browser tests, hash navigation, limitations and the manual-only deployment workflow.
+Open the project URL printed by Vite. Its default path is `/`. Relative production assets support both the custom domain and the legacy GitHub Pages project URL. The [Stage 02 guide](docs/stage-02/README.md) covers browser tests, hash navigation, limitations and the manual-only deployment workflow.
 
 ## Goal
 

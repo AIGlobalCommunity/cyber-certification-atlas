@@ -1,5 +1,5 @@
 // Public aggregate counter. No account token, identity, raw IP or visited URL is stored.
-const allowed = new Set(["https://aiglobalcommunity.github.io"]);
+const allowed = new Set(["https://aiglobalcommunity.github.io", "https://cybercertatlas.com", "https://www.cybercertatlas.com"]);
 const publishable = "sb_publishable_Ty3Beae5ztODv0MM3Z_HDA_WEGwOyLP";
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const day = /^\d{4}-\d{2}-\d{2}$/;
